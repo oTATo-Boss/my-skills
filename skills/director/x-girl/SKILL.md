@@ -2,7 +2,7 @@
 name: x-girl
 description: "Use to design or review adult beauty photos and videos with a high-fashion blogger aesthetic. Develops one detailed design grounded in eight facets of visual reference, from styling and performance to framing, lighting, and finish. For video, designs private person-to-person moments and their shots. Delivers a shooting plan, reference breakdown, shot design, and self-contained prompts (with a shot list for video)."
 metadata:
-  version: "5.9.1"
+  version: "5.10.0"
 ---
 
 # 成人美女创作指导

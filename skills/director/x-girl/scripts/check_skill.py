@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Consistency checker for the x-girl skill package.
+
+Checks:
+1. Version consistency across SKILL.md, package.json, README.md, SOURCE.md, and ../SKILLS_INDEX.md.
+2. Internal relative Markdown links (target file existence + heading anchor existence).
+3. Absence of stale pre-v5.8 contract phrases.
+4. Reference library manifest and reference_index.py CLI health.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+STALE_PHRASES = [
+    "prompt writing handed downstream",
+    "提示词撰写与结构：交给用户的提示词 Skill",
+    "对外输出仍是[创作分张参数表]",
+    "必读五份",
+    "先读五份必读",
+]
+
+
+def extract_headings(text: str) -> set[str]:
+    anchors: set[str] = set()
+    for line in text.splitlines():
+        m = re.match(r"^#{1,6}\s+(.+?)\s*$", line)
+        if not m:
+            continue
+        raw = m.group(1).strip()
+        # GitHub-style slugification preserving CJK characters
+        slug = raw.lower()
+        slug = re.sub(r"[^\w\u4e00-\u9fff\-\s]", "", slug)
+        slug = re.sub(r"\s+", "-", slug).strip("-")
+        anchors.add(slug)
+        anchors.add(raw.lower())
+    return anchors
+
+
+def check_versions() -> list[str]:
+    errors: list[str] = []
+    pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    expected = pkg["version"]
+
+    skill_md = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    m = re.search(r'^\s*version:\s*"([^"]+)"', skill_md, re.M)
+    if not m or m.group(1) != expected:
+        errors.append(f"SKILL.md version mismatch: got {m.group(1) if m else None}, expected {expected}")
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    m = re.search(r"当前版本为\s*([0-9]+\.[0-9]+\.[0-9]+)", readme)
+    if not m or m.group(1) != expected:
+        errors.append(f"README.md version mismatch: got {m.group(1) if m else None}, expected {expected}")
+
+    source = (ROOT / "SOURCE.md").read_text(encoding="utf-8")
+    m = re.search(r"^- version:\s*([0-9]+\.[0-9]+\.[0-9]+)", source, re.M)
+    if not m or m.group(1) != expected:
+        errors.append(f"SOURCE.md version mismatch: got {m.group(1) if m else None}, expected {expected}")
+
+    parent_index = ROOT.parent / "SKILLS_INDEX.md"
+    if parent_index.exists():
+        idx_text = parent_index.read_text(encoding="utf-8")
+        m = re.search(r"\[x-girl\]\(x-girl/SKILL\.md\).*?v([0-9]+\.[0-9]+\.[0-9]+)", idx_text)
+        if not m or m.group(1) != expected:
+            errors.append(
+                f"../SKILLS_INDEX.md x-girl version mismatch: got {m.group(1) if m else None}, expected {expected}"
+            )
+    return errors
+
+
+def check_links_and_stale() -> list[str]:
+    errors: list[str] = []
+    heading_cache: dict[pathlib.Path, set[str]] = {}
+
+    for md in sorted(ROOT.rglob("*.md")):
+        rel = md.relative_to(ROOT)
+        if rel.parts[0] == "assets" and rel.name != "README.md":
+            continue
+        text = md.read_text(encoding="utf-8")
+
+        if rel.name != "SOURCE.md":
+            for phrase in STALE_PHRASES:
+                if phrase in text:
+                    errors.append(f"{rel}: contains stale contract phrase {phrase!r}")
+
+        for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", text):
+            link = m.group(2).strip()
+            if link.startswith(("http://", "https://", "mailto:")):
+                continue
+            if link.startswith("<") and link.endswith(">"):
+                link = link[1:-1]
+            if link.startswith("/"):
+                # External absolute evidence link in SOURCE.md
+                continue
+            if link.startswith("#"):
+                target = md
+                anchor = link[1:]
+            else:
+                parts = link.split("#", 1)
+                target = (md.parent / parts[0]).resolve()
+                anchor = parts[1] if len(parts) > 1 else ""
+
+            if not target.exists():
+                errors.append(f"{rel}: broken link target {link!r}")
+                continue
+            if anchor and target.suffix == ".md":
+                if target not in heading_cache:
+                    heading_cache[target] = extract_headings(target.read_text(encoding="utf-8"))
+                norm_anchor = anchor.lower()
+                if norm_anchor not in heading_cache[target]:
+                    errors.append(f"{rel}: missing anchor #{anchor} in {target.name}")
+    return errors
+
+
+def check_assets_and_cli() -> list[str]:
+    errors: list[str] = []
+    manifest = ROOT / "assets" / "references" / "manifest.json"
+    if not manifest.exists():
+        errors.append("Missing assets/references/manifest.json")
+    ref_script = ROOT / "scripts" / "reference_index.py"
+    if not ref_script.exists():
+        errors.append("Missing scripts/reference_index.py")
+    else:
+        res = subprocess.run(
+            [sys.executable, str(ref_script), "--help"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode != 0:
+            errors.append(f"reference_index.py --help failed: {res.stderr.strip()}")
+    return errors
+
+
+def main() -> int:
+    errors = []
+    errors.extend(check_versions())
+    errors.extend(check_links_and_stale())
+    errors.extend(check_assets_and_cli())
+    if errors:
+        print("x-girl consistency check FAILED:")
+        for e in errors:
+            print(f"  - {e}")
+        return 1
+    pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    print(f"x-girl v{pkg['version']} consistency check PASSED.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
