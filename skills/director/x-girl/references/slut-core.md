@@ -75,4 +75,4 @@
 - 组装规则 → [风格库](style-library.md)
 - 拍摄／镜头 → [拍摄与镜头](capture-and-lens.md)、[图片创作](stills.md)
 - 表演弧线／节奏 → [视频创作](video-motion.md)
-- 落卡 → [创作设计卡](design-card.md)
+- 落卡 → [创作分张参数表](design-card.md)

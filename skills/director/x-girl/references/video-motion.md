@@ -26,4 +26,4 @@
 
 ## 交付
 
-把镜头表里的动态设计附到[创作设计卡](design-card.md#视频设计与交接)，交给负责提示词或执行的下游。关键一刻、对象感和现场连续性按[视频审片](../checklists/creative-review.md#视频)回看。
+把镜头表里的动态设计附到[分张参数表](design-card.md#视频设计与交接)；视频 Prompt 按[输出格式](output-format.md#视频交付)写，执行交给下游。关键一刻、对象感和现场连续性按[视频审片](../checklists/creative-review.md#视频)回看。
