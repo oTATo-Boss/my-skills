@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.1",
+  "project": {
+    "id": "P001",
+    "title": "最后一通电话",
+    "format": "short_drama",
+    "language": "zh-CN",
+    "status": "partial",
+    "author": "示例编剧",
+    "version": "1.0",
+    "total_episodes": 6,
+    "synopsis": "一份离婚协议引出身份疑云。",
+    "dialogue_languages": [
+      "zh-CN"
+    ]
+  },
+  "characters": [
+    {
+      "id": "C001",
+      "name": "林晚",
+      "profile": "准备结束婚姻的女性。",
+      "color": "#F8D7E2"
+    },
+    {
+      "id": "C002",
+      "name": "陈默",
+      "profile": "林晚的丈夫。",
+      "color": "#D8E9FF"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "EP001",
+      "number": 1,
+      "status": "complete",
+      "scenes": [
+        {
+          "id": "SC001",
+          "number": "1",
+          "setting": "INT",
+          "location": "林晚公寓·客厅",
+          "time_of_day": "NIGHT",
+          "character_ids": [
+            "C001",
+            "C002"
+          ],
+          "cast_status": "known",
+          "elements": [
+            {
+              "id": "EL001",
+              "type": "action",
+              "text": "窗外暴雨倾盆。林晚坐在沙发上，手中攥着一张离婚协议书。"
+            },
+            {
+              "id": "EL002",
+              "type": "action",
+              "text": "陈默推门而入。"
+            },
+            {
+              "id": "EL003",
+              "type": "dialogue",
+              "character_id": "C001",
+              "voice": "on_screen",
+              "source_language": "zh-CN",
+              "texts": {
+                "zh-CN": "你终于回来了。"
+              }
+            },
+            {
+              "id": "EL004",
+              "type": "dialogue",
+              "character_id": "C002",
+              "voice": "on_screen",
+              "parenthetical": "疑惑",
+              "source_language": "zh-CN",
+              "texts": {
+                "zh-CN": "怎么了？"
+              }
+            },
+            {
+              "id": "EL005",
+              "type": "action",
+              "text": "林晚把离婚协议书推到陈默面前。"
+            },
+            {
+              "id": "EL006",
+              "type": "dialogue",
+              "character_id": "C001",
+              "voice": "on_screen",
+              "source_language": "zh-CN",
+              "texts": {
+                "zh-CN": "签字吧。"
+              }
+            },
+            {
+              "id": "EL007",
+              "type": "action",
+              "text": "陈默撕掉协议书。"
+            },
+            {
+              "id": "EL008",
+              "type": "dialogue",
+              "character_id": "C002",
+              "voice": "on_screen",
+              "source_language": "zh-CN",
+              "texts": {
+                "zh-CN": "我不同意。"
+              }
+            },
+            {
+              "id": "EL009",
+              "type": "sfx",
+              "text": "手机铃声。"
+            },
+            {
+              "id": "EL010",
+              "type": "on_screen_text",
+              "presentation": "diegetic",
+              "source_language": "zh-CN",
+              "texts": {
+                "zh-CN": "来电人：陈默。"
+              }
+            },
+            {
+              "id": "EL011",
+              "type": "action",
+              "text": "林晚抬头，看向陈默。"
+            },
+            {
+              "id": "EL012",
+              "type": "dialogue",
+              "character_id": "C001",
+              "voice": "on_screen",
+              "parenthetical": "颤抖",
+              "source_language": "zh-CN",
+              "texts": {
+                "zh-CN": "你到底是谁？"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

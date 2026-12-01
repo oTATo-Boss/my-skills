@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FinalDraft DocumentType="Script" Template="No" Version="1">
+  <Content>
+    <Paragraph Type="Scene Heading" Number="1-1">
+      <Text>INT. 林晚公寓·客厅 - NIGHT</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>窗外暴雨倾盆。林晚坐在沙发上，手中攥着一张离婚协议书。</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>陈默推门而入。</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>林晚</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>你终于回来了。</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>陈默</Text>
+    </Paragraph>
+    <Paragraph Type="Parenthetical">
+      <Text>(疑惑)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>怎么了？</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>林晚把离婚协议书推到陈默面前。</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>林晚</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>签字吧。</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>陈默撕掉协议书。</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>陈默</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>我不同意。</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>音效：手机铃声。</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>字幕：画面内文字：来电人：陈默。</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>林晚抬头，看向陈默。</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>林晚</Text>
+    </Paragraph>
+    <Paragraph Type="Parenthetical">
+      <Text>(颤抖)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>你到底是谁？</Text>
+    </Paragraph>
+  </Content>
+</FinalDraft>
