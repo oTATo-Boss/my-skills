@@ -14,11 +14,11 @@ import sys
 NEGATION_ZH = ("无", "不", "没有", "避免", "禁止", "不要", "拒绝", "零")
 NEGATION_EN = ("no ", "zero ", "without ", "avoid ", "not ", "never ")
 
-BANNED_ZH = ("奶油虚化", "慢门", "光轨", "拖影", "百叶窗", "超广角", "0.5x", "电影感", "大片感",
+BANNED_ZH = ("奶油虚化", "慢门", "光轨", "拖影", "电影感", "大片感",
              "杰作", "8K", "8k", "冷白荧光", "影棚背景")
 BANNED_EN = ("8k", "masterpiece", "cinematic", "editorial photography", "atmospheric lighting",
-             "f/1.4", "f1.4", "creamy bokeh", "bokeh", "light trails", "venetian blind",
-             "ultra-wide", "0.5x", "best quality", "award-winning")
+             "f/1.4", "f1.4", "creamy bokeh", "bokeh", "light trails",
+             "best quality", "award-winning")
 FAIL_PHRASES = ("同上", "其余同上", "保持前一张", "保持原身材比例", "原身材比例", "same as above",
                 "original body proportions", "same body proportions")
 PLACEHOLDERS = (r"\{\{", r"\}\}", r"TODO", r"XXX", r"_{3,}", r"【[^】]*】", r"<[^>]*填[^>]*>")
@@ -26,12 +26,16 @@ VAGUE_ZH = ("精致妆容", "穿着漂亮", "氛围感", "高级感", "微笑看
 
 CAMERA = ("手机", "前置", "后置", "主摄", "卡片机", "CCD", "相机", "镜头", "自拍", "对镜",
           "smartphone", "phone", "camera", "selfie", "compact")
-DEPTH = ("景深", "背景可辨", "清晰可辨", "自然减弱", "depth of field", "deep focus", "in focus",
-         "readable", "sharp background")
+BG_TREATMENT = (
+    "景深", "背景可辨", "清晰可辨", "自然减弱", "压暗", "暗背景", "黑背景", "纯黑", "暗底",
+    "柔光", "朦胧", "光晕", "留白", "高反差", "硬影", "直闪", "闪光",
+    "depth of field", "deep focus", "in focus", "readable", "sharp background",
+    "dark background", "flash", "high contrast", "soft glow", "negative space",
+)
 LIGHT = ("光", "灯", "闪", "sun", "light", "flash", "lamp", "window")
-DIRECTION = ("左", "右", "侧", "前方", "后方", "身后", "顶", "上方", "斜", "背光", "逆光",
-             "left", "right", "side", "behind", "overhead", "above", "from the front", "backlit")
-EYES = ("眼", "视线", "直视", "看向", "望向", "gaze", "eyes", "looking", "stare")
+DIRECTION = ("左", "右", "侧", "前", "后", "顶", "上方", "斜", "背光", "逆光", "正面", "直闪", "机顶",
+             "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash")
+EYES = ("眼", "视线", "直视", "看向", "望向", "抬眼", "斜睨", "gaze", "eyes", "looking", "stare")
 
 
 def negated(text, start, english):
@@ -65,8 +69,8 @@ def measure(text):
     cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
     words = len(re.findall(r"[A-Za-z][A-Za-z'\-/]*", text))
     if words > cjk / 2:
-        return "en", words, (150, 300)
-    return "zh", cjk + words, (300, 600)
+        return "en", words, (120, 260)
+    return "zh", cjk + words, (220, 480)
 
 
 def lint(text):
@@ -88,8 +92,8 @@ def lint(text):
         warns.append(f"长度 {size}{unit}，建议范围 {low}–{high}{unit}")
     if not has_any(text, CAMERA):
         fails.append("没有写谁在用什么拍（手机／卡片机／自拍／对镜等）")
-    if not has_any(text, DEPTH):
-        fails.append("没有写景深或背景清晰程度")
+    if not has_any(text, BG_TREATMENT):
+        fails.append("没有写背景或光影处理方式（如暗底直闪压暗、柔光光晕、留白或景深等）")
     if not (has_any(text, LIGHT) and has_any(text, DIRECTION)):
         fails.append("没有写光源以及它从哪个方向照来")
     if not has_any(text, EYES):

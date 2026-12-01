@@ -18,14 +18,12 @@ SCENE_CLASSES = ("室内", "室外", "车内")
 
 # role: (facets that must be visible, facets reported to the agent, what to borrow)
 ROLES = {
-    "主参考": (("scene", "background", "lighting"), ("scene", "background", "lighting", "finish"),
-             "定场景类型、背景层次和主光关系；按自己的人物重新设计，不复制原图人物与穿搭"),
+    "主参考": (("scene", "background", "lighting"), ("scene", "background", "lighting", "finish", "composition"),
+             "定全片主基调（场景、光影反差、质感与视角张力）；顺着它原本最抓人的氛围放大，不洗成平光"),
     "造型参考": (("styling",), ("styling",),
-             "只借妆发、配色、剪裁或饰品中的一两处关系，与主参考的场景光色协调"),
+             "只借 1–2 个炸眼的核心视觉符号（配饰／发饰／单品剪裁或配色），与主参考氛围协调，不硬缝不搭的外套"),
     "姿态表情参考": (("pose", "expression"), ("pose", "expression", "composition"),
-               "只借身体支撑、手的位置、视线和表情状态，不借原场景"),
-    "质感参考": (("finish", "lighting"), ("finish", "lighting"),
-             "只借色彩、反差、颗粒与皮肤反射，和主参考同属室内／室外／车内"),
+               "只借生动姿态、手势互动、偏头角度与眼神张力，不借原场景与原光色"),
 }
 
 
@@ -46,8 +44,6 @@ def eligible(record, role, primary_class=None):
         return scene_class(record) is not None and record.get("partial") is not True
     if role == "姿态表情参考":
         return record.get("partial") is not True
-    if role == "质感参考":
-        return scene_class(record) == primary_class
     return True
 
 
@@ -72,6 +68,10 @@ def draw(records, rng, exclude=()):
     primary_class = None
     for role in ROLES:
         pool = [r for r in records if r["id"] not in used and eligible(r, role, primary_class)]
+        if role != "主参考" and primary_class is not None:
+            same_scene = [r for r in pool if scene_class(r) == primary_class]
+            if same_scene:
+                pool = same_scene
         if not pool:
             if role == "主参考":
                 raise ValueError("No eligible primary reference; reduce --exclude")

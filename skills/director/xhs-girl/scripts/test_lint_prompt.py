@@ -60,6 +60,17 @@ class LintPromptTests(unittest.TestCase):
         _, warns = self.engine.lint(GOOD_ZH + "精致妆容，氛围感。")
         self.assertTrue(any("空泛" in w for w in warns))
 
+    def test_high_contrast_flash_and_wide_angle_pass(self):
+        flash_prompt = (
+            "3:4竖幅，图1保持她的五官、脸型、原肤色和酒红长卷发。极近距离0.5x超广角手机前置微微俯拍，"
+            "脸和伸向镜头的手占满大半画面。她穿黑色蕾丝拼接修身上衣，颈间戴一条细黑蕾丝颈链和银色小十字架，"
+            "右手做了黑长美甲轻轻比在眼角旁，微微歪头抬眼直视镜头，眼周水光微亮，腮红从眼下扫到鼻梁，"
+            "嘴唇微张带清透水光。正面机顶强直闪直接打亮脸庞、锁骨与发丝，身后室内环境压暗成深黑高反差，"
+            "保留轻微闪光高光晕染与细腻胶片颗粒，画面通透吸睛。"
+        )
+        fails, _ = self.engine.lint(flash_prompt)
+        self.assertEqual(fails, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -37,14 +37,16 @@ class DrawRefsTests(unittest.TestCase):
         for seed in range(20):
             self.assertEqual(self.engine.draw(rows, random.Random(seed))[0]["id"], "R04")
 
-    def test_finish_reference_matches_primary_scene_class(self):
-        rows = [record("R01", "室外"), record("R02", "室内"), record("R03", "室内"), record("R04", "室外")]
+    def test_secondary_references_prefer_primary_scene_class(self):
+        rows = [record("R01", "室外"), record("R02", "室内"), record("R03", "室内"),
+                record("R04", "室外"), record("R05", "室内"), record("R06", "室外")]
         for seed in range(20):
             picks = {p["role"]: p for p in self.engine.draw(rows, random.Random(seed))}
-            if "质感参考" in picks:
-                primary = next(r for r in rows if r["id"] == picks["主参考"]["id"])
-                finish = next(r for r in rows if r["id"] == picks["质感参考"]["id"])
-                self.assertEqual(self.engine.scene_class(primary), self.engine.scene_class(finish))
+            primary = next(r for r in rows if r["id"] == picks["主参考"]["id"])
+            for role in ("造型参考", "姿态表情参考"):
+                if role in picks:
+                    other = next(r for r in rows if r["id"] == picks[role]["id"])
+                    self.assertEqual(self.engine.scene_class(primary), self.engine.scene_class(other))
 
     def test_exclude_is_respected_and_empty_pool_fails(self):
         rows = [record("R01"), record("R02")]
