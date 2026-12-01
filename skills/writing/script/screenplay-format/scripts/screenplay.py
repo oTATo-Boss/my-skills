@@ -46,7 +46,7 @@ def validate_analysis(data):
     if errors:
         return errors
 
-    labels = {('market', data['market']), ('productionType', data['productionType'])}
+    labels = {('market', data['market'])}
     for field in ('audiences', 'genres'):
         labels.update((field, value) for value in data[field])
         if '待确认' in data[field]:

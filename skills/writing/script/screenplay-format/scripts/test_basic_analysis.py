@@ -7,7 +7,7 @@ class BasicAnalysisTests(unittest.TestCase):
     def setUp(self):
         self.data = load(ROOT / 'assets' / 'example-basic-analysis.json')
 
-    def test_example_with_explicit_inferred_and_unknown_labels(self):
+    def test_example_with_explicit_and_inferred_labels(self):
         self.assertEqual(validate_analysis(self.data), [])
 
     def test_missing_unknown_evidence(self):
@@ -19,16 +19,19 @@ class BasicAnalysisTests(unittest.TestCase):
         self.assertTrue(validate_analysis(self.data))
 
     def test_mislabeled_uncertainty(self):
-        self.data['classificationEvidence'][0]['basis'] = 'explicit'
+        self.data['classificationEvidence'][0]['basis'] = 'unknown'
         self.assertTrue(validate_analysis(self.data))
 
     def test_no_targeting_information(self):
         self.data.update(market='待确认', audiences=[], genres=[], declaredEpisodes=None)
         self.data['classificationEvidence'] = [
-            self.data['classificationEvidence'][0],
             dict(field='market', value='待确认', basis='unknown', evidence='第一集未说明目标市场。'),
         ]
         self.assertEqual(validate_analysis(self.data), [])
+
+    def test_excludes_production_type(self):
+        self.data['productionType'] = '真人'
+        self.assertTrue(validate_analysis(self.data))
 
     def test_excludes_screenplay_payload(self):
         self.data['episodes'] = []

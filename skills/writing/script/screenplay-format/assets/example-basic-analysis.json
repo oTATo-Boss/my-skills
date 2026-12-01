@@ -1,6 +1,5 @@
 {
   "title": "最后一通电话",
-  "productionType": "待确认",
   "market": "海外",
   "audiences": [
     "成人观众"
@@ -22,16 +21,9 @@
     }
   ],
   "openQuestions": [
-    "请确认采用真人、漫剧还是 AI 制作。",
     "请补充第 2 至第 6 集正文。"
   ],
   "classificationEvidence": [
-    {
-      "field": "productionType",
-      "value": "待确认",
-      "basis": "unknown",
-      "evidence": "项目简报与第一集均未说明实际制作方式。"
-    },
     {
       "field": "market",
       "value": "海外",

@@ -1,6 +1,6 @@
 # screenplay-format · 影视剧本格式 Skill
 
-版本 1.2.0（剧本正文 JSON Schema 1.1、基础分析 JSON Schema v1）。统一影视剧本的写作、整理、审核、多语言、人物色块和交付。
+版本 1.3.0（剧本正文 JSON Schema 1.1、基础分析 JSON Schema v2）。统一影视剧本的写作、整理、审核、多语言、人物色块和交付。
 
 ## 安装与运行
 

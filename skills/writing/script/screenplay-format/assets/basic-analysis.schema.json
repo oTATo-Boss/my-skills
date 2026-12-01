@@ -1,11 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Screenplay Workbench Basic Analysis v1",
+  "title": "Screenplay Workbench Basic Analysis v2",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "title",
-    "productionType",
     "market",
     "audiences",
     "genres",
@@ -18,15 +17,6 @@
   "properties": {
     "title": {
       "$ref": "#/$defs/text"
-    },
-    "productionType": {
-      "type": "string",
-      "enum": [
-        "真人",
-        "漫剧",
-        "AI",
-        "待确认"
-      ]
     },
     "market": {
       "type": "string",
@@ -101,7 +91,6 @@
           "field": {
             "type": "string",
             "enum": [
-              "productionType",
               "market",
               "audiences",
               "genres"
