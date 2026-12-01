@@ -1,8 +1,8 @@
 ---
 name: screenplay-format
-description: 统一电影、电视剧、微短剧、网络短剧、AI影视、动画及互动影视的线性剧本编写、分集分场、格式整理、剧本规范审核、多语言对白、人物色块标注和结构化交付。Use when asked to write, format, normalize, review, adapt or export a screenplay, Chinese scene script, multilingual dialogue, character-colored DOCX/HTML, Fountain or Final Draft FDX; also when converting outlines, transcripts or existing scripts into scene-based screenplay data. 支持工作台整批收稿、规范化和基础分类分析。不用于独立分镜、拍摄技术参数或视频生成提示词的编写。
+description: 整理既有剧本的分集、分场、元素、多语言对白和人物色块，校验结构并输出供前端展示或导出的规范正文。
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   language: "zh-CN"
 ---
 
@@ -14,14 +14,7 @@ metadata:
 
 先遵循用户明确指定的平台、制片方、征稿方或项目格式；本 Skill 的规范用于未指定部分。国际格式、国内惯例和本 Skill 自定义规则应明确区分。
 
-工作台收稿（导入或粘贴剧本并入库）按 [收稿与基础分析](references/workbench-intake.md) 合并全部材料，返回 v1.1 规范化正文与独立的 [基础分析对象](assets/basic-analysis.schema.json)。目标市场、受众与题材的每个标签应附依据；无证据时保留待确认。
-
-区分工作模式：
-- **创作**：根据要求创作故事、场次、人物动作和对白；缺少非关键设定时采用合理假设。
-- **格式标准化**：只重组现有内容，不擅自改剧情、对白、情节顺序、角色关系或结局。未明确的信息标为待确认；保留无法归类的原文并说明。
-- **改编/扩写**：在用户授权的范围内修改内容；将新增内容和格式调整分开判断。
-- **审核**：默认检查结构、格式、字段、可视听性、人物一致性及内容缺失；只有明确要求时评价商业潜力、叙事质量或进行改写。
-- **导出**：以已确认的结构化内容为依据；禁止因排版而改变故事。
+工作台收稿按[格式整理](references/workbench-intake.md)合并材料并输出 v1.1 正文。忠实保留剧情、台词、角色关系及叙事顺序。
 
 区分剧本、分镜、制作任务三个数据层：剧本描述场内发生什么；分镜描述如何拍摄；制作任务记录资产、模型、生成和剪辑操作。机位、焦段、运镜、视频提示词、模型参数默认不进入文学剧本。源文中有叙事必要的视角或技术要求时保留其意义，不擅自删除。
 
@@ -75,7 +68,7 @@ metadata:
 - DOCX/HTML 默认在人物清单、对白角色名、动作与括注中可明确匹配的人名上使用浅色色块（保留文字），仅标姓名、不染整行，不用颜色代替名字。`speaker` 模式仅标图例、人物清单、对白角色名；`none` 关闭所有色块。色块文字根据背景自动采用黑或白以保持可读性；共同别名/歧义名称保持普通文本。对白内容中的称呼不标其他人物颜色，避免误判说话者。TXT/Fountain/FDX 保留纯文本/标准段落，不写颜色控制码。PDF 可由带色块的 DOCX/HTML 实际渲染，需验证。
 - 完整规则、例子和边界见 [多语言及人物色块](references/multilingual-colors.md)。
 
-## 5. 编写工作流
+## 5. 格式整理流程
 
 1. 识别任务模式、作品类型、语言、交付范围及明确要求的格式。优先直接完成可处理的内容。
 2. 读取完整输入；如果只拿到节选，标注范围，不推测缺失剧情。保留来源顺序、原文对白、叙事细节与必要标记。
@@ -98,7 +91,6 @@ python3 -m pip install -r scripts/requirements.txt
 在 Skill 根目录执行：
 
 ```bash
-python3 scripts/screenplay.py validate-analysis assets/example-basic-analysis.json
 python3 scripts/screenplay.py validate script.json
 python3 scripts/screenplay.py export script.json --format chinese --output script.txt
 python3 scripts/screenplay.py export script.json --format fountain --episode 1 --output episode-01.fountain

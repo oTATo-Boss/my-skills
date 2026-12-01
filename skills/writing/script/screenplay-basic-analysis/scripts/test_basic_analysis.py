@@ -1,6 +1,6 @@
 import unittest
 
-from screenplay import ROOT, load, validate_analysis
+from validate_analysis import ROOT, load, validate_analysis
 
 
 class BasicAnalysisTests(unittest.TestCase):

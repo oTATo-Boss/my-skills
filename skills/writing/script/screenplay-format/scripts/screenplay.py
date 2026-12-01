@@ -36,37 +36,6 @@ def load(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'), object_pairs_hook=no_duplicates, parse_constant=bad_constant)
 
 
-def validate_analysis(data):
-    schema = load(ROOT / 'assets' / 'basic-analysis.schema.json')
-    Draft202012Validator.check_schema(schema)
-    errors = [
-        f'{error.json_path}: {error.message}'
-        for error in Draft202012Validator(schema).iter_errors(data)
-    ]
-    if errors:
-        return errors
-
-    labels = {('market', data['market'])}
-    for field in ('audiences', 'genres'):
-        labels.update((field, value) for value in data[field])
-        if '待确认' in data[field]:
-            errors.append(f'{field}: 无依据的标签应省略。')
-
-    seen = set()
-    for row in data['classificationEvidence']:
-        key = row['field'], row['value']
-        if key not in labels:
-            errors.append(f'{key}: 依据引用了未选择的标签。')
-        if key in seen:
-            errors.append(f'{key}: 标签依据重复。')
-        if (row['value'] == '待确认') != (row['basis'] == 'unknown'):
-            errors.append(f'{key}: 待确认值与 unknown 依据须配对。')
-        seen.add(key)
-    for key in sorted(labels - seen):
-        errors.append(f'{key}: 缺少分类依据。')
-    return errors
-
-
 def validate(data):
     errors, warnings = [], []
     schema = load(SCHEMA)
@@ -303,8 +272,6 @@ def fdx(data,ep,language=None):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     sub=ap.add_subparsers(dest='command',required=True)
-    analysis = sub.add_parser('validate-analysis', help='校验工作台基础分析及其分类依据')
-    analysis.add_argument('input', type=Path)
     migration=sub.add_parser('migrate'); migration.add_argument('input',type=Path); migration.add_argument('--output',type=Path,required=True); migration.add_argument('--dialogue-languages',help='逗号分隔的语言标签'); migration.add_argument('--mapping',type=Path); migration.add_argument('--overwrite',action='store_true')
     colors=sub.add_parser('colors'); colors.add_argument('input',type=Path); colors.add_argument('--output',type=Path,required=True); colors.add_argument('--overwrite',action='store_true')
     for cmd in ('validate','export'):
@@ -315,14 +282,6 @@ def main():
     a=ap.parse_args()
     try:
         d=load(a.input)
-        if a.command == 'validate-analysis':
-            errors = validate_analysis(d)
-            for error in errors:
-                print('ERROR:', error, file=sys.stderr)
-            if errors:
-                return 1
-            print('PASS: 基础分析及分类依据有效')
-            return 0
         if a.command in ('migrate','colors'):
             if a.output.suffix.lower()!='.json' or a.output.resolve()==a.input.resolve(): raise ValueError('请指定不同于输入的 .json 输出文件。')
             if a.command=='migrate': d=migrate(d,a.dialogue_languages.split(',') if a.dialogue_languages else None,load(a.mapping) if a.mapping else None)
