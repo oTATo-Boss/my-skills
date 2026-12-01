@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Screenplay Workbench Basic Analysis v2",
+  "title": "Screenplay Workbench Basic Analysis v3",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -22,23 +22,24 @@
       "type": "string",
       "enum": [
         "国内",
-        "海外",
-        "待确认"
+        "海外"
       ]
     },
     "audiences": {
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "$ref": "#/$defs/text"
-      }
+        "$ref": "#/$defs/label"
+      },
+      "minItems": 1
     },
     "genres": {
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "$ref": "#/$defs/text"
-      }
+        "$ref": "#/$defs/label"
+      },
+      "minItems": 1
     },
     "declaredEpisodes": {
       "type": [
@@ -103,8 +104,7 @@
             "type": "string",
             "enum": [
               "explicit",
-              "inferred",
-              "unknown"
+              "inferred"
             ]
           },
           "evidence": {
@@ -119,6 +119,18 @@
       "type": "string",
       "minLength": 1,
       "pattern": "\\S"
+    },
+    "label": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "not": {
+            "pattern": "^\\s*(?:[-—–－]+|待确认|未知|不明|未定|待定|不确定|暂无|未提供|无|N/?A)\\s*$"
+          }
+        }
+      ]
     }
   }
 }

@@ -36,8 +36,6 @@ def validate_analysis(data):
     labels = {('market', data['market'])}
     for field in ('audiences', 'genres'):
         labels.update((field, value) for value in data[field])
-        if '待确认' in data[field]:
-            errors.append(f'{field}: 无依据的标签应省略。')
 
     seen = set()
     for row in data['classificationEvidence']:
@@ -46,8 +44,6 @@ def validate_analysis(data):
             errors.append(f'{key}: 依据引用了未选择的标签。')
         if key in seen:
             errors.append(f'{key}: 标签依据重复。')
-        if (row['value'] == '待确认') != (row['basis'] == 'unknown'):
-            errors.append(f'{key}: 待确认值与 unknown 依据须配对。')
         seen.add(key)
     for key in sorted(labels - seen):
         errors.append(f'{key}: 缺少分类依据。')

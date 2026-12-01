@@ -22,12 +22,17 @@ class BasicAnalysisTests(unittest.TestCase):
         self.data['classificationEvidence'][0]['basis'] = 'unknown'
         self.assertTrue(validate_analysis(self.data))
 
-    def test_no_targeting_information(self):
-        self.data.update(market='待确认', audiences=[], genres=[], declaredEpisodes=None)
-        self.data['classificationEvidence'] = [
-            dict(field='market', value='待确认', basis='unknown', evidence='第一集未说明目标市场。'),
-        ]
-        self.assertEqual(validate_analysis(self.data), [])
+    def test_requires_decisions_for_each_classification(self):
+        for field, value in [('market', '待确认'), ('audiences', []), ('genres', []),
+                             ('audiences', [' — ']), ('genres', ['未知'])]:
+            with self.subTest(field=field, value=value):
+                data = {**self.data, field: value}
+                data['classificationEvidence'] = [row for row in self.data['classificationEvidence']
+                                                  if row['field'] != field]
+                for label in value if isinstance(value, list) else [value]:
+                    data['classificationEvidence'].append(dict(field=field, value=label,
+                        basis='inferred', evidence='样稿第一场。'))
+                self.assertTrue(validate_analysis(data))
 
     def test_excludes_production_type(self):
         self.data['productionType'] = '真人'
