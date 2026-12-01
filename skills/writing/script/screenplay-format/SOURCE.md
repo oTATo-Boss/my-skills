@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 用户提供的 `screenplay-format-v1.1.0.zip`。
-- version: `1.1.0`，见 `SKILL.md` 元数据及包内 README。
+- version: `1.2.0`，见 `SKILL.md` 元数据及包内 README。
 - author: 用户本人，已在导入请求中明确确认。
 - license: `unknown`，原包未附许可证。
 - collected_at: `2026-12-01`
@@ -14,3 +14,7 @@
 ## 导入范围
 
 保留原包的入口、参考资料、模板、示例、脚本和测试。包内引用的格式标准见 [跨格式规范](references/formats.md)。
+
+## 工作台扩展
+
+2026-12-01 在开发仓库加入工作台多材料收稿模式、基础分析 v1 Schema、示例和校验。正文 Schema 维持 1.1。

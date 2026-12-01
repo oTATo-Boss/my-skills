@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenplay Workbench Basic Analysis v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "productionType",
+    "market",
+    "audiences",
+    "genres",
+    "declaredEpisodes",
+    "synopsis",
+    "mainCharacters",
+    "openQuestions",
+    "classificationEvidence"
+  ],
+  "properties": {
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "productionType": {
+      "type": "string",
+      "enum": [
+        "真人",
+        "漫剧",
+        "AI",
+        "待确认"
+      ]
+    },
+    "market": {
+      "type": "string",
+      "enum": [
+        "国内",
+        "海外",
+        "待确认"
+      ]
+    },
+    "audiences": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "genres": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "declaredEpisodes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "synopsis": {
+      "type": "string"
+    },
+    "mainCharacters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "classificationEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "value",
+          "basis",
+          "evidence"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "productionType",
+              "market",
+              "audiences",
+              "genres"
+            ]
+          },
+          "value": {
+            "$ref": "#/$defs/text"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "inferred",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  }
+}

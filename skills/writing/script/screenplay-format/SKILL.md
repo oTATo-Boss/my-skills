@@ -1,8 +1,8 @@
 ---
 name: screenplay-format
-description: 统一电影、电视剧、微短剧、网络短剧、AI影视、动画及互动影视的线性剧本编写、分集分场、格式整理、剧本规范审核、多语言对白、人物色块标注和结构化交付。Use when asked to write, format, normalize, review, adapt or export a screenplay, Chinese scene script, multilingual dialogue, character-colored DOCX/HTML, Fountain or Final Draft FDX; also when converting outlines, transcripts or existing scripts into scene-based screenplay data. 不用于独立分镜、拍摄技术参数或视频生成提示词的编写。
+description: 统一电影、电视剧、微短剧、网络短剧、AI影视、动画及互动影视的线性剧本编写、分集分场、格式整理、剧本规范审核、多语言对白、人物色块标注和结构化交付。Use when asked to write, format, normalize, review, adapt or export a screenplay, Chinese scene script, multilingual dialogue, character-colored DOCX/HTML, Fountain or Final Draft FDX; also when converting outlines, transcripts or existing scripts into scene-based screenplay data. 支持工作台整批收稿、规范化和基础分类分析。不用于独立分镜、拍摄技术参数或视频生成提示词的编写。
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   language: "zh-CN"
 ---
 
@@ -13,6 +13,8 @@ metadata:
 以影视文学剧本（Screenplay）的分场结构为基础，以中文分场剧本作为中文默认交付格式，以本 Skill 的版本化 JSON Schema 作为机器交换格式。适用于电影、长短剧、微短剧、动画及 AI 影视。互动影视的每条线性剧情路径可按本规范编写，分支图需由独立规范表达。
 
 先遵循用户明确指定的平台、制片方、征稿方或项目格式；本 Skill 的规范用于未指定部分。国际格式、国内惯例和本 Skill 自定义规则应明确区分。
+
+工作台收稿（导入或粘贴剧本并入库）按 [收稿与基础分析](references/workbench-intake.md) 合并全部材料，返回 v1.1 规范化正文与独立的 [基础分析对象](assets/basic-analysis.schema.json)。制作类型、目标市场、受众与题材的每个标签应附依据；无证据时保留待确认。
 
 区分工作模式：
 - **创作**：根据要求创作故事、场次、人物动作和对白；缺少非关键设定时采用合理假设。
@@ -96,6 +98,7 @@ python3 -m pip install -r scripts/requirements.txt
 在 Skill 根目录执行：
 
 ```bash
+python3 scripts/screenplay.py validate-analysis assets/example-basic-analysis.json
 python3 scripts/screenplay.py validate script.json
 python3 scripts/screenplay.py export script.json --format chinese --output script.txt
 python3 scripts/screenplay.py export script.json --format fountain --episode 1 --output episode-01.fountain
