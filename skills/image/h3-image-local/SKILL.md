@@ -2,12 +2,12 @@
 name: h3-image-local
 description: 用已安装在 Apple Silicon Mac 上的 MiniMax H3 Image MLX 本地生成或按参考图编辑 PNG。用户指定本地 H3 Image、MiniMax H3 本机生图或 h3-image-local 时使用。
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 本地 H3 Image
 
-直接调用本机安装的 `h3-image-mlx`，使用 **MiniMax H3 Image INT8 ConvRot 原版 6 步**。默认运行目录是 `$HOME/Desktop/AI/minimax h3 image`。目录位置已调整时，用 `H3_IMAGE_LOCAL_ROOT` 指向实际运行目录。目录中有 `.venv/bin/h3-image-mlx`、`models/` 和 `outputs/`。
+直接调用本机安装的 `h3-image-mlx`，使用 **MiniMax H3 Image INT8 ConvRot 原版 6 步**。默认运行目录是 `$HOME/Desktop/AI/model/minimax h3 image`。目录位置已调整时，用 `H3_IMAGE_LOCAL_ROOT` 指向实际运行目录。目录中有 `.venv/bin/h3-image-mlx`、`models/` 和 `outputs/`。
 
 ## 生成与编辑
 
@@ -16,7 +16,7 @@ metadata:
 3. 编辑时按参考图的实际顺序重复传入 `--reference "/绝对路径/参考图.png"`，在提示词用 `<Picture 1>`、`<Picture 2>` 指明各图用途，并交代要改什么、保留什么。CLI 支持 PNG、JPEG、WebP，最多 16 张有序参考图。
 
 ```bash
-h3_root="${H3_IMAGE_LOCAL_ROOT:-$HOME/Desktop/AI/minimax h3 image}"
+h3_root="${H3_IMAGE_LOCAL_ROOT:-$HOME/Desktop/AI/model/minimax h3 image}"
 h3_output="$h3_root/outputs/h3-$(date +%Y%m%d-%H%M%S)-$$.png"
 h3_prompt='A photorealistic studio photograph of a matte blue ceramic cup on a light gray surface, lit by a large soft window.'
 

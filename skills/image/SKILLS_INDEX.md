@@ -14,7 +14,7 @@
 - [portrait-art-direction](portrait-art-direction/SKILL.md) — 为手机、复古 CCD 与直闪人像设计妆造、光学质感和连贯三张组图，并编写自然语言提示词。
 - [Character Design（character-design）](character-design/SKILL.md) — 完成角色参考板、服装造型与状态裂变；v1.7.1，五模式各五模板；可扩充的文字预设模块含“正常人体比例3D动画预设”1.0.1，已修正偏写实倾向；宫格3:4、独立全身9:16横向三视。
 - [codex-imagegen](codex-imagegen/SKILL.md) — 供其他 Agent 通过本机已登录的 Codex CLI 调用生图与图片编辑能力。
-- [h3-image-local](h3-image-local/SKILL.md) — 通过本机 MiniMax H3 Image MLX 原版六步生成 PNG 和参考图编辑。
+- [h3-image-local](h3-image-local/SKILL.md) — 通过本机 MiniMax H3 Image MLX 原版六步生成 PNG 和参考图编辑。v1.0.1，默认运行目录为 `~/Desktop/AI/model/minimax h3 image`。
 
 ## Midjourney 执行
 
