@@ -1,6 +1,6 @@
 # screenplay-format · 影视剧本格式 Skill
 
-版本 1.5.1（剧本正文 JSON Schema 1.1）。统一影视剧本的格式整理、结构校验、多语言、人物色块和交付。
+版本 1.6.0（剧本正文 JSON Schema 1.1）。统一影视剧本的格式整理、结构校验、多语言、人物色块和交付。
 
 ## 安装与运行
 
@@ -21,7 +21,7 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 
 ## 工作台收稿
 
-按[格式整理](references/workbench-intake.md)处理多份材料，输出供前端展示的 v1.1 正文。
+按[材料分类](references/material-classification.md)为每份原稿输出完整的[行号范围](assets/material-ranges.schema.json)。只对正文范围执行[格式整理](references/workbench-intake.md)，输出供编辑器展示的 v1.1 正文；其余资料供助手参考。
 
 ## 剧本正文 v1.1 功能
 

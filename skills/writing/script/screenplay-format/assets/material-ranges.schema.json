@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenplay intake material ranges",
+  "description": "Classify every supplied target line exactly once in source order, using the host's 1-based inclusive line numbers. Adjacent ranges must meet without gaps or overlap.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ranges"],
+  "properties": {
+    "ranges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "startLine", "endLine"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["cover", "character_bio", "episode_outline", "screenplay", "other_reference"] },
+          "startLine": { "type": "integer", "minimum": 1 },
+          "endLine": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}
