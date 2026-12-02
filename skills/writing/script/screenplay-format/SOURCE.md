@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 用户提供的 `screenplay-format-v1.1.0.zip`。
-- version: `1.5.0`，见 `SKILL.md` 元数据及包内 README。
+- version: `1.5.1`，见 `SKILL.md` 元数据及包内 README。
 - author: 用户本人，已在导入请求中明确确认。
 - license: `unknown`，原包未附许可证。
 - collected_at: `2026-12-01`
@@ -24,3 +24,5 @@
 2026-12-01 发布 v1.4.0，基础分析移至独立的 screenplay-basic-analysis，保留正文结构、渲染与导出。
 
 2026-12-02 发布 v1.5.0，新增工作台分段映射 Schema、行号范围与纠错约定。
+
+2026-12-02 发布 v1.5.1，区分文档附件占位符与剧中使用的文件名，补充收稿边界与示例。
