@@ -2,7 +2,7 @@
 name: screenplay-format
 description: 识别混合来稿中的正文与参考资料，整理既有剧本的分集、分场、元素、多语言对白和人物色块，校验结构并输出供前端展示或导出的规范正文。
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
   language: "zh-CN"
 ---
 

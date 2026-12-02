@@ -12,7 +12,9 @@
 | `screenplay` | 剧本中即时发生的可见、可听内容及其结构标记，包括真实集标题、场头、当场人物、动作、对白、画面文字、镜头提示和本集完。没有场号的连续动作与发言也可以成立。 |
 | `other_reference` | 项目简报、整体故事梗概、创作阐述、制作清单、批注、后记等其余辅助资料，以及独立的文档附件占位符。 |
 
-判断依据是段落在上下文中的作用。分集简介里的“第三集”只标记摘要。“第一集”后接场头、当场动作及对话时，真实集标题与后续正文同属 `screenplay`。场内“人物：阿晴、老周”、镜头编号、旁白、字幕及角色念出的小传或文件名都属于叙事。独立的制作镜头清单、人物设定表则是参考资料。文档导出生成的独立附件占位符单列为 `other_reference`，即使它夹在两段正文之间也一样。宿主保留原件，在送给助手的参考文本中跳过此类占位符；若文件名承接上一行的发言或屏显提示，则按剧内内容保留。
+独立成行、只用于目录导航的“剧本正文”“SCREENPLAY”等区块标签归入 `other_reference`。其后的真实集标题、场头归入 `screenplay`，编辑器从真实正文起排。
+
+判断依据是段落在上下文中的作用。分集简介里的“第三集”只标记摘要。“第一集”后接场头、当场动作及对话时，真实集标题与后续正文同属 `screenplay`。场内“人物：阿晴、老周”、镜头编号、旁白、字幕及角色念出的小传或文件名都属于叙事。独立的制作镜头清单、人物设定表则是参考资料。宿主提供的目标行中若有文档导出生成的独立附件占位符，按该行的宿主编号归为 `other_reference`，即使它夹在两段正文之间也一样。宿主已移除的占位符不占目标行号。宿主保留原件，在送给助手的参考文本中跳过此类占位符；若文件名承接上一行的发言或屏显提示，则按剧内内容保留。
 
 正文开始后仍可出现资料。遇到插入的说明页、人物表或末尾大纲、附录时重新判断边界，资料结束后可以再次回到正文。跨块时结合宿主给出的邻接上下文判断延续关系，只输出目标块的行号。空行归入相邻段；标题及其段落保持一起。
 
@@ -25,7 +27,7 @@
 ```text
 21 分集大纲
 22 第三集：老周找到证人，案情反转。
-23 第一集
+23 剧本正文
 24 1-1 内 档案室 夜
 25 人物：阿晴、老周
 26 镜头推近。阿晴翻开信封。
@@ -37,5 +39,5 @@
 ```
 
 ```json
-{"ranges":[{"kind":"episode_outline","startLine":21,"endLine":22},{"kind":"screenplay","startLine":23,"endLine":26},{"kind":"other_reference","startLine":27,"endLine":27},{"kind":"screenplay","startLine":28,"endLine":28},{"kind":"other_reference","startLine":29,"endLine":29},{"kind":"character_bio","startLine":30,"endLine":31}]}
+{"ranges":[{"kind":"episode_outline","startLine":21,"endLine":22},{"kind":"other_reference","startLine":23,"endLine":23},{"kind":"screenplay","startLine":24,"endLine":26},{"kind":"other_reference","startLine":27,"endLine":27},{"kind":"screenplay","startLine":28,"endLine":28},{"kind":"other_reference","startLine":29,"endLine":29},{"kind":"character_bio","startLine":30,"endLine":31}]}
 ```
