@@ -3,6 +3,8 @@ import importlib.util
 import json
 from pathlib import Path
 import random
+import subprocess
+import sys
 import unittest
 
 ENGINE = Path(__file__).with_name("draw_refs.py")
@@ -24,11 +26,23 @@ class DrawRefsTests(unittest.TestCase):
         self.engine = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.engine)
 
-    def test_default_returns_next_primary_only(self):
-        rows = [record(f"R{i:02d}") for i in range(1, 9)]
-        picks = self.engine.draw(rows, random.Random(1))
-        self.assertEqual([p["role"] for p in picks], ["主参考"])
-        self.assertTrue(picks[0]["file"].endswith(".jpg"))
+    def test_default_cli_draws_distinct_roles_before_design(self):
+        command = [sys.executable, str(ENGINE), "--seed", "7"]
+        result = json.loads(subprocess.check_output(command, text=True))
+        picks = result["references"]
+        self.assertEqual({p["role"] for p in picks}, {"环境参考", "造型参考", "姿态表情参考", "光影质感参考"})
+        self.assertEqual(len({p["id"] for p in picks}), 4)
+        self.assertTrue(all(Path(p["file"]).is_file() for p in picks))
+        self.assertEqual(picks, json.loads(subprocess.check_output(command, text=True))["references"])
+
+    def test_group_can_borrow_across_scenes_without_a_primary_anchor(self):
+        rows = [record("R01", "室内", hidden=("styling", "expression", "finish")),
+                record("R02", "室外", hidden=("expression", "finish")),
+                record("R03", "车内", hidden=("styling", "finish")),
+                record("R04", "室外", hidden=("styling", "expression"))]
+        picks = self.engine.draw_group(rows, random.Random(7), scenes=("室内",))
+        self.assertEqual({p["role"]: p["id"] for p in picks}, {
+            "环境参考": "R01", "造型参考": "R02", "姿态表情参考": "R03", "光影质感参考": "R04"})
 
     def test_explicit_batch_can_exceed_old_role_count(self):
         rows = [record(f"R{i:02d}") for i in range(1, 9)]

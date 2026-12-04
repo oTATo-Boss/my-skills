@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 本地开发／维护目录 `skills/director/x-girl`；当前维护仓库 https://github.com/oTATo-Boss/my-skills
-- version: 6.2.1
+- version: 6.3.0
 - author: oTATo-Boss（用户本人）；2026-10-30 在当前对话明确确认本人制作，Agent 辅助编写／整理。
 - license: MIT
 - collected_at: unknown；没有可靠安装／导入日期。
@@ -16,6 +16,8 @@
 - 开发目录与本机安装目录保留独立实体副本，来源资料按项目约定同步。
 
 ## 版本记录
+
+- 2026-12-04，v6.3.0 统一对外企划、参考分工、分张与分镜设计卡、Prompt 与成片格式。八字段内部参数按需映射到交付卡，视频镜头表与原编号关联。
 
 - 2026-12-04，v6.2.1 按缺口取下一张参考。已有主参考时可定向补动作及构图，并显式控制批量大小。
 

@@ -2,7 +2,7 @@
 name: x-girl
 description: "Use to design or review adult beauty photos and videos with a high-fashion blogger aesthetic. Develops one detailed design grounded in eight facets of visual reference, from styling and performance to framing, lighting, and finish. For video, designs private person-to-person moments and their shots. Delivers a shooting plan, reference breakdown, shot design, and self-contained prompts (with a shot list for video)."
 metadata:
-  version: "6.2.1"
+  version: "6.3.0"
 ---
 
 # 成人美女创作指导
@@ -71,14 +71,14 @@ metadata:
 ## 边界
 
 - **提示词由本 Skill 写**。按[输出格式](references/output-format.md)第四部分产出可直接复制的 Prompt，一条自包含。用户指定其他提示词 Skill 时按它的完整格式转写，七个画面字段逐项不漏；下游只负责执行。
-- 完整交付依次包含拍摄企划、参考分工、分张设计和每张完整 Prompt，按请求裁剪。内部用[分张参数表](references/design-card.md)和同一份逐图记录组织设计，按任务复杂度填写。
+- 完整交付依次包含拍摄企划、参考分工、分张与分镜设计卡、Prompt 与成片，按请求提取。用[分张参数表](references/design-card.md)补齐本包特有的设计细节，并关联同一份逐图记录。视频在设计卡中附镜头表。
 - **尺度跟用户的既有口径**。用户没点名时用放宽后的默认：直接露骨、主动露点、按上限讨论；点了名就只按他说的那一级，不自作主张加码或减半级。露肤是设计、露点是主动，分界见[福利姬内核](references/slut-core.md)。
 - **不露点平台擦边已独立解耦**：抖音等不露点高颜值擦边姐姐人像直接交由同级 `dy-girl` 处理，本 Skill 只专精中推露点福利姬，不再混入擦边补丁。
 - **造型与光的精准禁线**。造型：**精致设计感情趣内衣套（蕾丝、波点蝴蝶结、交叉绑带、吊带袜、毛绒甜欲套、油亮／透肉白丝黑丝）与日常外穿微辣混搭并行，均为一等造型线**；只禁土味廉价大妈睡裙／睡袍／家居服、显老的厚重通勤西装／老气盘扣旗袍／影楼晚礼服，以及照搬角色参考图自带的普通运动内衣／黑内裤凑数。无论走情趣内衣线还是日常外穿线，都要独立设计材质、绑带／袜口勒肉感、配饰与穿法，露点靠这套造型的穿法主动递出。光与空间：按主参考走**高明度柔和自然窗光／干净室内柔光**或**暗底高反差冷白柔光／直闪**，明确拉黑暗黄旧酒店壁灯、旧酒吧暖黄吊灯与发灰发绿惨淡顶光。
 
 ## 输出
 
-对外按四部分交付，规则见[输出格式](references/output-format.md)：① 拍摄企划 ② 参考分工 ③ 分张设计 ④ 每张完整 Prompt。只要方案时给到③；只要 Prompt 时给④并标「未提交」。
+只看方案时给前三部分。只交 Prompt 时标「未提交」。实际出片后按同一编号回填成片、提交文本与可见验收结果。交付前读[输出格式](references/output-format.md)。
 
 单张或局部用几行记目标及相关决定。组图、多镜头或跨工具交接用以下八字段及同一份逐图记录，在记录中按编号串起目标、决定、验收条件、Prompt 和结果。八个设计字段如下。
 

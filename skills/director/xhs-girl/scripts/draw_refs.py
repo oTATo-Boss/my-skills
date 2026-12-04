@@ -1,8 +1,8 @@
 """Draw real library references for zero-input briefs; the agent still designs from the images.
 
 Run from the skill root:
-    python3 scripts/draw_refs.py              # next primary reference
-    python3 scripts/draw_refs.py --seed 7     # reproducible draw
+    python3 scripts/draw_refs.py              # one candidate per reference role
+    python3 scripts/draw_refs.py --seed 7     # reproducible group
     python3 scripts/draw_refs.py --role 造型参考 --anchor R12 --exclude R40
 
 Use to explore a direction or fill a named reference gap. Library images are for
@@ -19,12 +19,17 @@ SCENE_CLASSES = ("室内", "室外", "车内")
 # role: (facets that must be visible, facets reported to the agent, what to borrow)
 ROLES = {
     "主参考": (("scene", "background", "lighting"), ("scene", "background", "lighting", "finish", "composition"),
-             "定全片主基调（场景、光影反差、质感与视角张力）；顺着它原本最抓人的氛围放大，不洗成平光"),
+             "为已有方向定向查找能同时交代场景、光影与视点的实图"),
+    "环境参考": (("scene", "background"), ("scene", "background", "composition"),
+             "借可用的空间结构、人物与背景的距离或背景层次"),
     "造型参考": (("styling",), ("styling",),
-             "只借 1–2 个炸眼的核心视觉符号（配饰／发饰／单品剪裁或配色），与主参考氛围协调，不硬缝不搭的外套"),
+             "借妆发、剪裁、衣料、配色或配饰中能决定画面的一处关系"),
     "姿态表情参考": (("pose", "expression"), ("pose", "expression", "composition"),
-               "只借生动姿态、手势互动、偏头角度与眼神张力，不借原场景与原光色"),
+               "借身体支撑、姿态、视线或表情，以及使它成立的机位关系"),
+    "光影质感参考": (("lighting", "finish"), ("lighting", "finish"),
+               "借可迁移的光源落点、人物与背景的明暗关系或手机成像质感"),
 }
+GROUP_ROLES = ("环境参考", "造型参考", "姿态表情参考", "光影质感参考")
 
 
 def scene_class(record):
@@ -40,7 +45,7 @@ def eligible(record, role):
     required = ROLES[role][0]
     if not visible(record, required):
         return False
-    if role == "主参考":
+    if role in ("主参考", "环境参考"):
         return scene_class(record) is not None and record.get("partial") is not True
     if role == "姿态表情参考":
         return record.get("partial") is not True
@@ -77,13 +82,24 @@ def draw(records, rng, exclude=(), scenes=(), *, role="主参考", anchor=None, 
         if row["id"] not in used and eligible(row, role)
         and (not allowed_scenes or scene_class(row) in allowed_scenes)
     ]
-    if not pool and role == "主参考":
-        raise ValueError("No eligible primary reference; reduce --exclude or relax --scene")
+    if not pool and role in ("主参考", "环境参考"):
+        raise ValueError(f"没有可选的{role}，请检查 --exclude 或 --scene")
     rng.shuffle(pool)
     anchor_scene = scene_class(anchor_record) if anchor_record else None
     if anchor_scene and role != "主参考":
         pool.sort(key=lambda row: scene_class(row) != anchor_scene)
     return [describe(row, role) for row in pool[:limit]]
+
+
+def draw_group(records, rng, exclude=(), scenes=()):
+    used = set(exclude)
+    picks = []
+    for role in GROUP_ROLES:
+        role_scenes = scenes if role == "环境参考" else ()
+        selected = draw(records, rng, used, scenes=role_scenes, role=role)
+        picks.extend(selected)
+        used.update(item["id"] for item in selected)
+    return picks
 
 
 def main():
@@ -92,26 +108,35 @@ def main():
     parser.add_argument("--exclude", action="append", default=[], metavar="R_ID",
                         help="Skip a rejected reference; repeatable")
     parser.add_argument("--scene", action="append", default=[], choices=SCENE_CLASSES,
-                        help="Restrict scene class (repeatable)")
-    parser.add_argument("--role", choices=ROLES, default="主参考", help="Reference contribution to look for")
+                        help="Restrict the environment pool in a group, or the requested role in a targeted draw")
+    parser.add_argument("--role", choices=ROLES, help="Draw only the requested reference role")
     parser.add_argument("--anchor", metavar="R_ID", help="Prefer the same scene class when supplementing")
-    parser.add_argument("--limit", type=int, default=1, help="Explicit number for this request")
+    parser.add_argument("--limit", type=int, help="Number for a targeted draw (defaults to 主参考 when --role is omitted)")
     args = parser.parse_args()
     records = json.loads((ROOT / "assets/reference-covers/manifest.json").read_text())
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
+    rng = random.Random(seed)
+    targeted = args.role is not None or args.anchor is not None or args.limit is not None
     try:
-        picks = draw(records, random.Random(seed), args.exclude, scenes=args.scene,
-                     role=args.role, anchor=args.anchor, limit=args.limit)
+        if targeted:
+            picks = draw(records, rng, args.exclude, scenes=args.scene, role=args.role or "主参考",
+                         anchor=args.anchor, limit=args.limit if args.limit is not None else 1)
+        else:
+            picks = draw_group(records, rng, args.exclude, scenes=args.scene)
     except ValueError as exc:
         parser.error(str(exc))
+    picked_roles = {pick["role"] for pick in picks}
+    missing_roles = [] if targeted else [role for role in GROUP_ROLES if role not in picked_roles]
+    first_step = ("逐张打开 file，判断能否落实到指定职责，同时保留已确认的画面条件。" if targeted else
+                  "逐张打开所有 file。看完这轮候选再定画面中心，参考顺序只表示取材分工。")
     print(json.dumps({
         "seed": seed,
         "next_steps": [
-            "用读图工具逐张打开下面每个 file，亲眼确认再使用；文字观察只帮助定位。",
-            "打开后先判断已有依据是否够用。需要比较或补足缺口时，用 --role 指定贡献，--anchor 关联主参考，--exclude 跳过已看图。",
-            "画面中心和主导气质从这几张图里看出来，不另编咖啡馆、窗边等默认场景。",
-            "库图只用于分析，不上传给生图工具。",
+            first_step,
+            "给每张留用图写出实际改变的设计决定。冲突或缺少证据时，用 --role 和 --exclude 补查对应职责。",
+            "场景、造型、姿态、机位和光色共同决定方案。库图供视觉分析；生成附件按用户授权使用。",
         ],
+        "missing_roles": missing_roles,
         "references": picks,
     }, ensure_ascii=False, indent=2))
 

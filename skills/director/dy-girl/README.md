@@ -1,6 +1,6 @@
 # dy-girl
 
-抖音高颜值美女手机自拍与随手拍视频导演 Skill，当前版本为 2.2.1。
+抖音高颜值美女手机自拍与随手拍视频导演 Skill，当前版本为 2.3.0。
 
 ## 定位与职责
 
@@ -10,19 +10,20 @@
 - 彻底与中推露点福利姬 `x-girl` 解耦，也不照搬小红书 `xhs-girl` 套路；保持通用性，不绑定单一角色或固定单品。
 - **完全自包含独立图库**：自带 `assets/references/`（209 张人工精选竖版实图＋完整八维视觉标注 `manifest.json`），零跨 Skill 依赖。
 
-图片与视频先看已有参考。取图库候选时按缺口逐张补看，并用[同一份内部记录](references/aesthetic-method.md#七目标设计与验收记录)贯通画面目标、设计决定、Prompt 和成片核对。
+图片与视频使用统一的[输出格式](references/output-format.md)。先看已有参考。取图库候选时按缺口逐张补看，并用[同一份内部记录](references/aesthetic-method.md#七目标设计与验收记录)贯通画面目标、设计决定、Prompt 和成片核对。
 
 ## 目录结构
 
 ```text
 dy-girl/
 ├── SKILL.md                      # 入口、图片与视频双路径导航及第一原则
-├── package.json                  # 包元数据（v2.2.1）
+├── package.json                  # 包元数据（v2.3.0）
 ├── README.md                     # 本说明
 ├── SOURCE.md                     # 来源与版本记录
 ├── assets/
 │   └── references/               # 209 张独立精选图库与 manifest.json
 ├── references/
+│   ├── output-format.md        # 企划、参考分工、设计卡与 Prompt 及成片
 │   ├── aesthetic-method.md       # 图片方法论：读图拆动机、全维度对齐、7 槽位与 4 项核对
 │   └── video-method.md           # 视频方法论：三大反 AI 铁律、六维正交随手拍基因库与 8 秒变速写法
 └── scripts/

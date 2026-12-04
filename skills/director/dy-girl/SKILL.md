@@ -2,10 +2,10 @@
 name: dy-girl
 description: "Use to design Douyin high-aesthetic alluring sister phone self-shots (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 209-image standalone library, a 6-axis orthogonal candid-video engine (fast whip/sweep openings, varied spaces/moods, 8s 1x pacing, zero slow-mo), and prompt linting."
 metadata:
-  version: "2.2.1"
+  version: "2.3.0"
 ---
 
-# 抖音高颜值美女手机自拍与随手拍视频导演（v2.2.1）
+# 抖音高颜值美女手机自拍与随手拍视频导演（v2.3.0）
 
 专为**抖音 9:16 竖版不露点美女图片与随手拍短视频**打造的意图驱动型导演 Skill。
 
@@ -41,7 +41,12 @@ metadata:
 |---|---|
 | [references/aesthetic-method.md](references/aesthetic-method.md) | 图片导演手册：读图拆动机、卖点组合、全维度反向对齐、7 槽位公式与 4 项硬核对 |
 | [references/video-method.md](references/video-method.md) | 视频导演手册：三大反 AI 铁律、六维正交随手拍基因库、8 秒变速时间轴写法与 4 项视频核对 |
+| [references/output-format.md](references/output-format.md) | 拍摄企划、参考分工、分张与分镜设计卡、Prompt 与成片的交付格式 |
 | [scripts/pick_refs.py](scripts/pick_refs.py) | 自有图库按需取下一张，可定向筛选 |
 | [scripts/pick_video_plan.py](scripts/pick_video_plan.py) | 视频用：同时抽取实图候选与 6 维正交「随手拍」动态基因组合卡 |
 | [scripts/lint_prompt.py](scripts/lint_prompt.py) | 图片（默认）与视频（`--mode video`）提示词机械检查脚本 |
 | [scripts/check_skill.py](scripts/check_skill.py) | 本 Skill 包版本一致性、文档链接、图库完整性与双脚本健康检查 |
+
+## 交付
+
+按用户请求从同一份记录提取拍摄企划、参考分工、分张与分镜设计卡、Prompt 与成片。只看方案时给前三部分。图片用 P 编号，视频用镜号或时间段关联参考、实际提交文本与成片验收。交付前读[输出格式](references/output-format.md)。
