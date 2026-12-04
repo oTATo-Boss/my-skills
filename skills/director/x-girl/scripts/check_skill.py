@@ -170,6 +170,22 @@ def check_assets_and_cli() -> list[str]:
                                    capture_output=True, text=True, check=False)
         if alternate.returncode != 2:
             errors.append(f"{path.name}: retired mode is still callable")
+    linter = ROOT / "scripts" / "lint_prompt.py"
+    if not linter.exists():
+        errors.append("Missing scripts/lint_prompt.py")
+    else:
+        good_prompt = (
+            "3:4竖幅极近手机贴脸俯拍，人物占满画面主体。图1保持她的五官、脸型、冷白嫩滑肤色与酒红长卷发。"
+            "她半躺在铺白长毛毯的床沿，单手撑床支撑重心，另一手轻提浅蓝蕾丝细带衣摆，颈间细银链与黑蕾丝边形成锐利材质对比，"
+            "下身搭透肉白丝袜口微勒大腿。她微微仰头，眼睛直视近距手机镜头，嘴唇微启。右侧落地窗柔和自然窗光把白墙与白纱帘"
+            "变成天然反光板，打亮冷白肌肤与发丝高光，阴影极浅，真实手机清透直出画质，织物纹理清晰。"
+        )
+        ok_res = subprocess.run([sys.executable, str(linter), "-"], input=good_prompt, capture_output=True, text=True, check=False)
+        if ok_res.returncode != 0:
+            errors.append(f"lint_prompt.py failed on valid prompt: {ok_res.stdout.strip()}")
+        bad_res = subprocess.run([sys.executable, str(linter), "-"], input="旧酒店暖黄壁灯，其余同上，8k masterpiece。", capture_output=True, text=True, check=False)
+        if bad_res.returncode == 0:
+            errors.append("lint_prompt.py should fail on banned/incomplete prompt")
     return errors
 
 

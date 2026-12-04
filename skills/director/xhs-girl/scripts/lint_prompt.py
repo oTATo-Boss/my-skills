@@ -37,6 +37,25 @@ LIGHT = ("光", "灯", "闪", "sun", "light", "flash", "lamp", "window")
 DIRECTION = ("左", "右", "侧", "前", "后", "顶", "上方", "斜", "背光", "逆光", "正面", "直闪", "机顶",
              "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash")
 EYES = ("眼", "视线", "直视", "看向", "望向", "抬眼", "斜睨", "gaze", "eyes", "looking", "stare")
+MATERIALS = (
+    "蕾丝", "针织", "毛呢", "牛仔", "皮", "缎", "丝", "纱", "棉", "麻", "罗纹", "褶皱", "粗花呢",
+    "毛绒", "金属", "银", "金", "珍珠", "格纹", "条纹", "亮片", "雪纺", "灯芯绒", "绒面",
+    "lace", "knit", "wool", "denim", "leather", "satin", "silk", "ribbed", "ruched", "plush", "metal", "silver",
+)
+ACTIONS_PROPS = (
+    "拿着", "举着", "扶", "撑", "拎", "挎", "拨", "撩", "挽", "托", "比", "整理", "放进", "端着", "咬",
+    "相机", "CCD", "DV", "咖啡", "杯", "包", "墨镜", "耳机", "手机", "挂件", "书", "花", "美甲",
+    "holding", "resting", "tucking", "touching", "camera", "bag", "sunglasses", "cup", "coffee", "phone",
+)
+FRAMING_DEPTH = (
+    "前景", "俯拍", "仰拍", "斜", "侧身", "微倾", "对镜", "超广角", "0.5x", "裁切", "反光", "遮挡",
+    "光晕", "颗粒", "直闪", "侧光", "逆光", "坐", "靠", "蹲", "卧", "趴",
+    "foreground", "high-angle", "low-angle", "mirror", "wide-angle", "reflection", "grain", "flash",
+)
+SURVEY_METRIC_RE = re.compile(
+    r"(?:约|距[离镜人]?|离她)\s*[一二三四五六七八九十百半\d.]+\s*(?:厘米|公分|cm|米|度)|(?:左|右)倾几度|倾斜\s*[几\d]+\s*度",
+    re.IGNORECASE,
+)
 
 
 def negated(text, start, english):
@@ -65,6 +84,11 @@ def find_banned(text):
 def has_any(text, words):
     lower = text.lower()
     return any(word.lower() in lower for word in words)
+
+
+def count_hits(text, words):
+    lower = text.lower()
+    return sum(1 for word in words if word.lower() in lower)
 
 
 def measure(text):
@@ -107,6 +131,15 @@ def lint(text):
     vague = [p for p in VAGUE_ZH if p in text]
     if vague:
         warns.append("空泛词需要换成具体可见描写：" + "、".join(vague))
+    if count_hits(text, MATERIALS) < 2:
+        warns.append("信息密度提醒：材质描写偏单薄，建议至少写出 2 种可见材质碰撞（如毛呢／针织／蕾丝／金属／皮质等）")
+    if not has_any(text, ACTIONS_PROPS):
+        warns.append("信息密度提醒：缺少正在发生的手部微动作或博主单品交互（如拿相机、拎包、整理发丝／衣襟、端饮品等）")
+    if not has_any(text, FRAMING_DEPTH):
+        warns.append("信息密度提醒：构图与光学层次偏平，建议补充前景遮挡、侧身／俯仰机位、闪光光晕或细微颗粒")
+    survey_hits = sorted(set(m.group(0) for m in SURVEY_METRIC_RE.finditer(text)))
+    if survey_hits:
+        warns.append("测绘说明书提醒：建议删去厘米／度数等测绘词（" + "、".join(survey_hits) + "），改用直观机位词并把篇幅留给妆发气色、材质光泽与光色反差")
     return fails, warns
 
 

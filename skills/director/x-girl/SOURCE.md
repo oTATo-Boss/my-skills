@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 本地开发／维护目录 `skills/director/x-girl`；当前维护仓库 https://github.com/oTATo-Boss/my-skills
-- version: 6.5.0
+- version: 6.6.0
 - author: oTATo-Boss（用户本人）；2026-10-30 在当前对话明确确认本人制作，Agent 辅助编写／整理。
 - license: MIT
 - collected_at: unknown；没有可靠安装／导入日期。
@@ -16,6 +16,8 @@
 - 开发目录与本机安装目录保留独立实体副本，来源资料按项目约定同步。
 
 ## 版本记录
+
+- 2026-12-04，v6.6.0 **上游取材去标签锚定＋下游视角与校验升级**：明确 `scripts/draw_refs.py` 只做随机挑选候选、不做最终参考分工，输出放开全部可见八维观察并补充 `role_note`，AI 开图后按每张图最出彩的强项自主重分工（可换维度、一图担多维、淘汰弱图、缺口补查并作为灵感源延伸）；在 `SKILL.md` 新增「极近视角侵略性与材质边界密度」要求；新增独立 `scripts/lint_prompt.py` 图片提示词机械校验脚本并接入 `scripts/check_skill.py` 自动测试。
 
 - 2026-12-04，v6.5.0 抽样与定向检索使用同一活动图库，退役旧的非露骨模式入口，保留原资料与版本历史。采用统一图片 Prompt、单镜和多镜模板，以及空结果提示。
 

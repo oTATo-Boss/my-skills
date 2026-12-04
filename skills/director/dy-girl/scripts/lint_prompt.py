@@ -47,6 +47,28 @@ DIRECTION = ("左", "右", "侧", "前", "后", "顶", "上方", "斜", "背光"
 EYES = ("眼", "视线", "直视", "看向", "望向", "抬眼", "抬眸", "垂眸", "斜睨",
         "不露整张脸", "不露整脸", "不露脸", "裁切在下颌", "裁切在下巴", "脖子以下", "锁骨以下",
         "gaze", "eyes", "looking", "stare", "wink")
+MATERIALS = (
+    "蕾丝", "针织", "毛呢", "牛仔", "皮", "缎", "丝", "纱", "棉", "罗纹", "褶皱", "毛绒",
+    "丝袜", "过膝袜", "白袜", "黑丝", "白丝", "网纱", "金属", "银", "金", "珍珠", "格纹",
+    "lace", "knit", "leather", "satin", "silk", "stockings", "plush", "metal", "silver",
+)
+HOOK_SYMBOLS = (
+    "发箍", "猫耳", "兔耳", "眼镜", "手机壳", "美甲", "耳饰", "耳圈", "锁骨链", "项链", "choker", "项圈",
+    "袜口", "勒肉", "蝴蝶结", "挂件", "发夹", "墨镜", "耳机", "纹身",
+    "headband", "glasses", "phone case", "nails", "necklace", "choker", "bow", "stocking",
+)
+MICRO_ACTIONS = (
+    "勾", "扯", "拉", "撩", "拨", "按", "撑", "扶", "托", "捏", "搭", "拎", "举", "遮", "咬", "歪头", "前倾", "吐舌", "wink",
+    "tugging", "resting", "leaning", "holding", "tilting", "covering", "touching",
+)
+DYNAMIC_ANGLES = (
+    "俯拍", "仰拍", "高位", "低位", "对镜", "斜", "前景", "半遮", "超广角", "0.5x", "蹲", "跪", "卧", "趴", "交叠",
+    "high-angle", "low-angle", "mirror", "foreground", "wide-angle", "kneeling", "lying",
+)
+SURVEY_METRIC_RE = re.compile(
+    r"(?:约|距[离镜人]?|离她)\s*[一二三四五六七八九十百半\d.]+\s*(?:厘米|公分|cm|米|度)|(?:左|右)倾几度|倾斜\s*[几\d]+\s*度",
+    re.IGNORECASE,
+)
 
 
 def negated(text, start, english):
@@ -76,6 +98,11 @@ def find_terms(text, zh_terms, en_terms=()):
 def has_any(text, words):
     lower = text.lower()
     return any(word.lower() in lower for word in words)
+
+
+def count_hits(text, words):
+    lower = text.lower()
+    return sum(1 for word in words if word.lower() in lower)
 
 
 def front_selfie_arm_hits(text):
@@ -142,6 +169,17 @@ def lint_image(text):
     vague = [p for p in VAGUE_ZH if p in text]
     if vague:
         warns.append("空泛词需要换成具体可见描写：" + "、".join(vague))
+    if count_hits(text, MATERIALS) < 2:
+        warns.append("信息密度提醒：材质对比偏少，建议至少写出 2 种异质材质碰撞（如针织／蕾丝／皮质／丝袜／金属配饰等）")
+    if not has_any(text, HOOK_SYMBOLS):
+        warns.append("强钩子提醒：缺少高辨识度反差符号（如发箍、眼镜、玩偶手机壳、丝袜勒肉边界、长美甲或反差配饰）")
+    if not has_any(text, MICRO_ACTIONS):
+        warns.append("活人感提醒：缺少进行时手部或肢体微动作（如轻勾衣摆／袜口、拨发、对镜遮半脸、前倾撑扶等）")
+    if not has_any(text, DYNAMIC_ANGLES):
+        warns.append("机位压迫提醒：建议打破平拍居中，补充俯拍／仰拍、对镜、前景压近或坐跪卧姿态")
+    survey_hits = sorted(set(m.group(0) for m in SURVEY_METRIC_RE.finditer(text)))
+    if survey_hits:
+        warns.append("测绘说明书提醒：建议删去厘米／度数等测绘词（" + "、".join(survey_hits) + "），改用直观机位词并把篇幅留给妆发气色、材质光泽与光色反差")
     return fails, warns
 
 

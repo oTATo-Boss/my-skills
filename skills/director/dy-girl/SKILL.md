@@ -2,10 +2,10 @@
 name: dy-girl
 description: "Use to design Douyin high-aesthetic alluring sister phone portraits (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 209-image standalone library, a 6-axis orthogonal candid-video engine (fast whip/sweep openings, varied spaces/moods, 8s 1x pacing, zero slow-mo), and prompt linting."
 metadata:
-  version: "2.5.0"
+  version: "2.6.0"
 ---
 
-# 抖音高颜值美女手机人像与随手拍视频导演（v2.5.0）
+# 抖音高颜值美女手机人像与随手拍视频导演（v2.6.0）
 
 专为**抖音 9:16 竖版不露点美女图片与随手拍短视频**打造的意图驱动型导演 Skill。
 
@@ -26,7 +26,7 @@ metadata:
 | 图片（单张／组图） | 打开用户参考。待补维度用 `python3 scripts/pick_refs.py --query 关键词` 定向筛选。 | 用 `python3 scripts/pick_refs.py` 一次取环境、造型、姿态表情、光影质感四类候选，看完整组再定方向。 |
 | 随手拍短视频 | 先读[视频手册](references/video-method.md)，从已定画面或首帧设计动态。参考缺口按关键词补查，动态缺口可从 `pick_video_plan.py` 的候选中选择。 | 用 `python3 scripts/pick_video_plan.py` 取同样四类实图与动态候选。看完整组，再结合画面选定可实现的动态方案。参考已足时用 `--refs 0` 单取动态候选。 |
 
-锁定的参考足够时直接用它。零输入先看完分工候选，再定场景、拍法和逐张的看点。每张留用参考都要改变一个可见的设计决定，同一维度可以比较或组合多张。有具体缺口时，用 `pick_refs.py --role 职责`、`--query 关键词` 或 `--pool` 定向补查，用 `--exclude 图号` 跳过已看图。显式 `--limit` 与 `--refs` 按池计数，带 `--role` 的 `--limit` 按指定职责计数。无匹配时调整筛选或明记缺口。只审阅或只改一处时从现有画面与对应的目标入手，设计和核对限于本次任务。两条取材路径都接到[同一份内部设计记录](references/aesthetic-method.md#七目标设计与验收记录)，记下逐张或关键时段的目标、可见证据与拍法。写 Prompt 时定位原句，有成片时回填证据。需要提示词时，图片运行 `lint_prompt.py prompt.txt`，视频运行 `lint_prompt.py --mode video prompt.txt`。
+锁定的参考足够时直接用它。**脚本只负责随机挑选候选，不做最终参考分工决定**：零输入抽出的 4 个栏位只是把候选带进来的入口，必须先逐张打开整组原图，由 AI 按每张图**最出彩的强项**自主重新分工——允许换维度（绝不为了迁就抽样标签去借一张图最平庸的维度）、允许一图担多维或同一维度用多张、弱图直接淘汰，缺口再用 `pick_refs.py --role 职责`、`--query 关键词` 或 `--pool` 定向补查，用 `--exclude 图号` 跳过已看图。**把留用参考当作灵感与信息源**：提炼它最抓人的机制后，允许结合角色与本片目标主动延伸、放大亮点，不机械照搬原图。显式 `--limit` 与 `--refs` 按池计数，带 `--role` 的 `--limit` 按指定职责计数。无匹配时调整筛选或明记缺口。只审阅或只改一处时从现有画面与对应的目标入手，设计和核对限于本次任务。两条取材路径都接到[同一份内部设计记录](references/aesthetic-method.md#七目标设计与验收记录)，记下逐张或关键时段的目标、可见证据与拍法。写 Prompt 时定位原句，有成片时回填证据。需要提示词时，图片运行 `lint_prompt.py prompt.txt`，视频运行 `lint_prompt.py --mode video prompt.txt`。
 
 ## 第一原则：先美到绝、再擦边、再动起来（拒绝稀释美学）
 
@@ -36,6 +36,7 @@ metadata:
    - **底层严禁缩水**：动笔前必须完整走完 [aesthetic-method.md](references/aesthetic-method.md) 的造型、多层材质碰撞、1–2 件高记忆点配饰符号（随实图与方案自由变化，禁止连续复用同一配饰）、微醺妆发细节、高级现场光比与拿捏气场——**绝不因为拍视频就把人物美感和氛围稀释成两句干瘪标签**；
    - **上层克制加动态**：在 95 分画面密度 100% 保留的前提下，再按 [video-method.md](references/video-method.md) 与 `scripts/pick_video_plan.py` 组织 **「随手拍」** 默认 8 秒的自然运镜（快甩／快扫或状态流行进／俯拍），动作描写服务画面目标。单镜用 `single-shot-prompt`，多镜用 `multi-shot-prompt`，按用户已定的拍法、镜数、时长和节奏执行。
 4. **抖音公开过审与性感分寸（「两侧包稳有层次，中间留沟有张力」）**：乳头、乳晕、阴唇、穴口绝不出现也不透色；避开毫无设计感、大半个胸球快掉出来像只穿内衣的“胸快露光”廉价背心，但**绝不矫枉过正封死领口**——大方允许并鼓励用开衫半扣叠穿、方领／心形领／微 V 领／挂脖罩衫等有层次的设计自然秀出饱满事业线（乳沟）与锁骨，与修身紧裹款、露腰美腿款自由轮换；前置自拍持机手必留画外。
+5. **0.5 秒强视觉钩子与活人微失控感（拒绝规矩模特照）**：大方向立住后必须补足信息流第一眼刹车点——① **必带 1 个高辨识度反差符号**（发箍、眼镜、立体玩偶手机壳、丝袜袜口勒肉边界、长美甲、夸张耳饰、choker 或反差撞色，禁止退回“纯白衬衫＋黑百褶”安全牌且不连续复用）；② **打破正面端坐平拍**，优先用极高俯拍、极低仰拍、对镜手机半遮脸、膝盖／手臂压近前景或手指轻勾衣摆／袜口的进行时微动作，保留“刚举起手机咔嚓一下”的松弛微失控感；③ **保留真实房间烟火气**（散落抱枕、床尾褶皱、镜边反光、椅角／衣架一角），不把室内抹成精装酒店样板房；④ **反测绘说明书写法**：禁写“约半米、左倾几度、一米处”等厘米／度数测绘词，把字数全砸在年轻清透妆发、时髦单品材质碰撞、冷暖光色反差和有钩子的眼神神态上。
 
 ---
 

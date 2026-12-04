@@ -76,6 +76,28 @@ class LintPromptTests(unittest.TestCase):
         fails, _ = self.engine.lint(flash_prompt)
         self.assertEqual(fails, [])
 
+    def test_density_warnings_fire_on_flat_prompt_and_stay_quiet_on_rich_prompt(self):
+        flat_prompt = (
+            "3:4竖幅，图1保持她的五官、脸型、原肤色和长发。朋友拿镜头在她正前方平拍，取景从头顶到膝盖。"
+            "她站在浅色墙边穿一件纯白上衣和一条黑色短裙，双手自然垂在身侧，正面直视镜头，表情平静。"
+            "背景是浅色墙面和街道，背景可辨，左侧日光均匀照亮人物，整体清晰自然，肤色柔和，光线均匀。"
+            "画面干净整洁，构图端正，人物位于画面正中央，没有杂物干扰，色彩淡雅，整体看着清爽舒适。"
+            "她站在原地面朝镜头，衣服平整，头发顺滑垂落，背景线条平直，整体保持简单耐看的日常记录效果。"
+        )
+        fails, warns = self.engine.lint(flat_prompt)
+        self.assertEqual(fails, [])
+        joined = " ".join(warns)
+        self.assertIn("材质", joined)
+        self.assertIn("手部微动作", joined)
+        self.assertIn("构图与光学层次", joined)
+
+        _, rich_warns = self.engine.lint(GOOD_ZH)
+        self.assertFalse(any("信息密度提醒" in w for w in rich_warns))
+        self.assertFalse(any("测绘说明书提醒" in w for w in rich_warns))
+
+        _, survey_warns = self.engine.lint(GOOD_ZH + " 距她约七十厘米，画面往左倾几度。")
+        self.assertTrue(any("测绘说明书提醒" in w for w in survey_warns))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -69,7 +69,11 @@ def select_pool(records, pool_name, rng, limit, exclude, query, role=None):
     picks = [format_item(r) for r in pool[:limit]]
     if role:
         for pick in picks:
-            pick.update(role=role, borrow=borrow)
+            pick.update(
+                role=role,
+                role_note="仅作首轮随机抽样栏位，不做最终参考分工；开图后请按该图最出彩的强项自主决定学什么，可换维度、身兼多维、淘汰或延伸。",
+                borrow="先看原图再定：优先提炼这张图最出彩的视觉强项作灵感与信息源，允许换维度或在其基础上延伸，不强制按抽样栏位照搬",
+            )
     return picks
 
 
@@ -109,17 +113,17 @@ def main():
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
     rng = random.Random(seed)
     group = not (args.query or args.role or args.pool != "all" or args.limit is not None)
-    first_step = ("逐张打开整组选出的实图，看完后再定画面中心。参考顺序只表示取材分工。" if group else
-                  "打开返回的实图，判断它能否补足本次画面目标。")
+    first_step = ("脚本只负责随机带入候选，不做最终参考决定。先逐张打开整组实图，按每张图最出彩的强项重新分工：允许换维度、一图担多维、直接淘汰弱图，缺口再定向补查。" if group else
+                  "打开返回的实图，判断这张图最出彩的强项能否补足本次画面目标，也允许改用到更合适的维度。")
     out = {
         "seed": seed,
         "query": args.query,
         "library_size": len(records),
         "next_steps": [
             first_step,
-            "每张留用图都要改变一个可见的设计决定。按 --role 或 --query 补图，用 --exclude 跳过已看图。",
-            "看图时先拆解「这张擦边图为什么会这么拍、它拿什么让人起反应」，再定下本组与逐张的勾人目的（单点或多点组合）。",
-            "把留用的环境、光线、造型、动作和机位关系放在同一个画面里协调。",
+            "把留用参考当灵感与信息源：提炼它最抓人的机制后可结合角色主动延伸，绝不为了迁就抽样栏位去借一张图最平庸的维度。",
+            "每张留用图都要改变或延伸出一个可见的设计决定；弱图直接淘汰，按 --role 或 --query 补图，用 --exclude 跳过已看图。",
+            "看图时先拆解「这张图靠什么一眼让人停住」，再把留用强项协调进同一个自洽画面。",
             "库图只用于分析，绝不上传给生图工具。",
         ],
     }

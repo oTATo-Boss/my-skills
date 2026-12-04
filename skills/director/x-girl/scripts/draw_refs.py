@@ -76,14 +76,15 @@ def describe(record, role):
     facets = record["visual"]["facets"]
     return {
         "role": role,
+        "role_note": "仅作首轮随机抽样栏位，不做最终参考分工；开图后请按该图最出彩的强项自主决定学什么，可换维度、身兼多维、淘汰或延伸。",
         "id": record["id"],
         "mode": record.get("mode", ""),
         "title": record["title"],
         "file": str((ROOT / record["file"]).resolve()),
-        "borrow": ROLES[role][2],
+        "borrow": "先看原图再定：优先提炼这张图最出彩的视觉强项作灵感与信息源，允许换维度或在其基础上延伸，不强制按抽样栏位照搬",
         "observations": {
             name: facets[name]["observation"]
-            for name in ROLES[role][1]
+            for name in facets
             if facets[name]["evidence"] != "not_visible"
         },
         "transferable_mechanism": record["visual"]["transferable_mechanism"],
@@ -160,8 +161,8 @@ def main():
     expected_roles = (role,) if targeted else GROUP_ROLES
     expected_count = limit if targeted else len(GROUP_ROLES)
     status = "ready" if len(picks) == expected_count else "partial" if picks else "empty"
-    first_step = ("逐张打开返回的 file，核对指定职责和已有的画面锁定项。" if targeted else
-                  "逐张打开整组 file，看完再定画面中心。参考顺序只表示分工。")
+    first_step = ("逐张打开返回的 file，判断这张图最出彩的地方能否补足本次画面缺口，也允许改用到更合适的维度。" if targeted else
+                  "脚本只负责随机带入候选，不做最终参考决定。先逐张打开整组 file，按每张图最出彩的强项重新分工：允许换维度、一图担多维、直接淘汰弱图，缺口再用 --role 补图。")
     print(
         json.dumps(
             {
@@ -172,8 +173,9 @@ def main():
                 "missing_roles": [role for role in expected_roles if role not in picked_roles],
                 "next_steps": [
                     first_step,
-                    "每张留用图写出实际改变的设计决定。用 --role 补职责，--exclude 跳过已看图。",
-                    "场景、造型、姿态、机位和光色共同定案。库图供视觉分析；生成附件按用户授权使用。",
+                    "把留用参考当灵感与信息源：提炼它最强的一处视觉机制后可结合角色主动延伸，绝不为了迁就抽样栏位去借一张图最平庸的维度。",
+                    "每张留用图写出实际改变或延伸出的设计决定；弱图直接淘汰，用 --exclude 跳过已看图。",
+                    "库图只用于视觉分析；生成附件按用户授权使用。",
                 ],
                 "references": picks,
             },

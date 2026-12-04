@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 2.5.0
+- version: 2.6.0
 - author: 用户确定创作方向并提供参考，Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
@@ -12,6 +12,8 @@
 - evidence: [包版本](package.json)及 [209 张图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
 
 ## 版本记录
+
+- 2026-12-04，v2.6.0 **上游取材去标签锚定＋下游信息密度升级**：明确 `scripts/pick_refs.py` 只做随机挑选候选、不做最终参考分工，AI 开图后按每张图最出彩的强项自主重分工（允许换维度、一图担多维、淘汰弱图、缺口补查并作为灵感源延伸）；同步在 `SKILL.md` 新增「0.5 秒强视觉钩子与活人微失控感」及画面信息密度四件套，并升级 `scripts/lint_prompt.py` 图片模式加入材质对比、强钩子符号、手部微动作与机位压迫提醒。
 
 - 2026-12-04，v2.5.0 已指定的拍法优先，单镜和多镜使用各自提示词模板。图片 Prompt 采用统一篇幅及字段顺序。抽图按状态标记缺口，提示词检查支持他拍高机位及无附件的有效视频模板。
 
