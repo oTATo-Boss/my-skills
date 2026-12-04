@@ -1,6 +1,6 @@
 # x-girl
 
-当前版本为 6.0.0。成人美女图片和视频创作指导，覆盖自拍、镜拍、他拍、固定机位与第一人称。按 xhs-girl 的方法先定这张为什么好看，再按八维取材；对外交付拍摄企划、参考分工、分张设计与每张完整 Prompt。视频加镜头表。
+当前版本为 6.1.0。成人美女图片和视频创作指导，覆盖自拍、镜拍、他拍、固定机位与第一人称。按 xhs-girl 的方法先定这张为什么好看，再按八维取材；对外交付拍摄企划、参考分工、分张设计与每张完整 Prompt。视频加镜头表。
 
 按问题取用：福利姬内核、造型库、创作方向、风格库、分张参数表与输出格式是必读，拍摄与画面读一份，图片或视频只读相关的那份。默认值只是起点，用户说了别的就跟用户走。
 
@@ -9,6 +9,10 @@
 有入选参考时附[逐图简表](references/director-method.md#逐图核对)，说明它实际改变了哪项设计，以及该决定写入哪项参数。生成后回填实际 Prompt 原句和成片兑现证据。
 
 视频强调私下交流和观看距离。用[视频方法](references/video-motion.md)决定表演、机位、剪辑和声音，并将镜头方案随分张参数表交接。
+
+## 参考检索
+
+常规设计使用 `scripts/reference_index.py` 按画面维度检索。`scripts/draw_refs.py` 是独立的图库取样工具，默认抽取标注为「擦边」的资料，也可显式指定 `--mode`。平台向不露点的设计入口是同级 `dy-girl`。
 
 ## 结构
 
@@ -26,7 +30,6 @@ skills/director/x-girl/
 │   ├── output-format.md          # 必读⑥ 对外四部分交付与 Prompt 写法
 │   ├── finish-formulas.md        # 完整原创必读：执行层（向量×四轴、三层、光、服装执行、小心机、看点、质感地板、裁切、槽位）
 │   ├── director-method.md        # 完整原创必读：八维取材、深化方案、验收条件
-│   ├── safe-mode.md              # 擦边模式（不漏点，单独一套完整模式）
 │   ├── capture-and-lens.md       # 按需：拍摄与镜头
 │   ├── stills.md                 # 按需：图片
 │   └── video-motion.md           # 按需：视频
@@ -38,7 +41,7 @@ skills/director/x-girl/
 
 - **入口 `SKILL.md`**：只做「怎么接话 + 去哪读」——讨论方式、判断顺序、边界、路由。
 - **必读六份（每次都读）**：`slut-core.md`（创作基准）＋ `lookbook.md`（造型语言）＋ `direction-core.md`（画面判断）＋ `style-library.md`（人设、服装原料与氛围）＋ `design-card.md`（内部八字段与自检）＋ `output-format.md`（对外四部分交付与 Prompt 写法）。完整原创另加 `director-method.md` 与 `finish-formulas.md`。
-- **按需（按问题取一份到两份）**：谈拍摄读 `capture-and-lens.md`（五种拍摄方式），谈图读 `stills.md`，谈片读 `video-motion.md`，要判断行不行读 `creative-review.md`，要进不漏点／擦边读 `safe-mode.md`（擦边模式，单独一套完整模式）。
+- **按需（按问题取一份到两份）**：谈拍摄读 `capture-and-lens.md`（五种拍摄方式），谈图读 `stills.md`，谈片读 `video-motion.md`，要判断行不行读 `creative-review.md`。不露点抖音擦边已拆至同级 `dy-girl`。
 
 | 文件 | 职责 | 层级 |
 |---|---|---|
@@ -51,7 +54,6 @@ skills/director/x-girl/
 | `references/output-format.md` | 企划／参考分工／分张设计／每张 Prompt 四部分、按请求裁剪、Prompt 八点顺序 | 必读 |
 | `references/finish-formulas.md` | 三档向量×四轴、私密空间三层、相机与直闪、质感地板四条、构图裁切、300–600 字优先级、四项核对、12 槽位 | 必读（完整原创） |
 | `references/director-method.md` | 八维参考贡献、深化一个设计及验收条件 | 完整原创 |
-| `references/safe-mode.md` | 擦边模式（不漏点）：边界、七个杠杆、卖／要／发落点、造型、拍摄、判断顺序、分张参数表适配 | 按需（擦边时必读） |
 | `references/capture-and-lens.md` | 五种拍摄方式、手机物理、手部契约、画幅、机位、焦段、手机画质、穿帮 | 按需 |
 | `references/stills.md` | 单张、一组图、封面、姿势、构图、光比、皮肤、质感、发布形态 | 按需 |
 | `references/video-motion.md` | 私下观看关系、表演与镜头设计、声画、镜头表和审片 | 按需 |

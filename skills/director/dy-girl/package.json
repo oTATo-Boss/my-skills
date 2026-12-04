@@ -1,0 +1,7 @@
+{
+  "name": "dy-girl",
+  "version": "2.1.0",
+  "category": "director",
+  "description": "Intent-driven Douyin alluring sister phone self-shot & candid short-video director skill (v2.1.0) with a 209-image standalone library, 6-axis orthogonal candid video engine, and image/video prompt linter.",
+  "entry": "SKILL.md"
+}

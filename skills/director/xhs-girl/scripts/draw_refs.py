@@ -62,19 +62,22 @@ def describe(record, role):
     }
 
 
-def draw(records, rng, exclude=()):
+def draw(records, rng, exclude=(), scenes=()):
     used = set(exclude)
+    allowed_scenes = set(scenes)
     picks = []
     primary_class = None
     for role in ROLES:
         pool = [r for r in records if r["id"] not in used and eligible(r, role, primary_class)]
+        if role == "主参考" and allowed_scenes:
+            pool = [r for r in pool if scene_class(r) in allowed_scenes]
         if role != "主参考" and primary_class is not None:
             same_scene = [r for r in pool if scene_class(r) == primary_class]
             if same_scene:
                 pool = same_scene
         if not pool:
             if role == "主参考":
-                raise ValueError("No eligible primary reference; reduce --exclude")
+                raise ValueError("No eligible primary reference; reduce --exclude or relax --scene")
             continue
         chosen = rng.choice(pool)
         used.add(chosen["id"])
@@ -89,11 +92,13 @@ def main():
     parser.add_argument("--seed", type=int, help="Repeat a previous draw")
     parser.add_argument("--exclude", action="append", default=[], metavar="R_ID",
                         help="Skip a rejected reference; repeatable")
+    parser.add_argument("--scene", action="append", default=[], choices=SCENE_CLASSES,
+                        help="Restrict primary reference scene class (e.g. --scene 室内 --scene 车内); repeatable")
     args = parser.parse_args()
     records = json.loads((ROOT / "assets/reference-covers/manifest.json").read_text())
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
     try:
-        picks = draw(records, random.Random(seed), args.exclude)
+        picks = draw(records, random.Random(seed), args.exclude, scenes=args.scene)
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps({

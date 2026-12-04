@@ -1,0 +1,199 @@
+"""Mechanical pre-submit check for dy-girl image or video prompts. Exit 1 on any FAIL.
+
+Run from the skill root:
+    python3 scripts/lint_prompt.py prompt.txt
+    python3 scripts/lint_prompt.py --mode video prompt.txt
+    python3 scripts/lint_prompt.py - < prompt.txt
+
+This catches mechanical problems only. Passing does not mean the picture/video is great;
+the director checks in references/aesthetic-method.md (image) or references/video-method.md (video) still apply.
+"""
+import argparse
+import re
+import sys
+
+NEGATION_ZH = ("无", "不", "没有", "避免", "禁止", "不要", "拒绝", "零", "严禁", "绝无", "杜绝", "而非")
+NEGATION_EN = ("no ", "zero ", "without ", "avoid ", "not ", "never ")
+
+BANNED_IMAGE_ZH = ("奶油虚化", "慢门", "光轨", "拖影", "电影感", "大片感",
+                   "杰作", "8K", "8k", "冷白荧光", "影棚背景")
+# Hard-fail slow-mo / cinematic rail terms for video
+VIDEO_HARD_BANNED_ZH = ("慢动作", "慢镜头", "升格慢放", "电影感", "大片感", "匀速上移", "匀速平推", "奶油虚化", "影棚背景", "杰作", "8K", "8k")
+# Soft-warn words in video: allowed occasionally for breathing, but warn if overused for actions
+VIDEO_SOFT_WARN_ZH = ("缓缓", "慢慢", "缓慢", "轻柔地")
+
+BANNED_EN = ("8k", "masterpiece", "cinematic", "editorial photography", "atmospheric lighting",
+             "f/1.4", "f1.4", "creamy bokeh", "bokeh", "light trails",
+             "best quality", "award-winning", "slow motion", "slow-mo")
+FAIL_PHRASES = ("同上", "其余同上", "保持前一张", "保持原身材比例", "原身材比例", "same as above",
+                "original body proportions", "same body proportions")
+LONG_ARM_PHRASES = ("手臂高举", "高举手机", "前臂伸向画", "手臂伸向画")
+IMAGE_PLACEHOLDERS = (r"\{\{", r"\}\}", r"TODO", r"XXX", r"_{3,}", r"【[^】]*】", r"<[^>]*填[^>]*>")
+VIDEO_PLACEHOLDERS = (r"\{\{", r"\}\}", r"TODO", r"XXX", r"_{3,}", r"<[^>]*填[^>]*>")
+VAGUE_ZH = ("精致妆容", "穿着漂亮", "氛围感", "高级感", "微笑看镜头", "美丽的", "完美身材")
+
+CAMERA = ("手机", "前置", "后置", "主摄", "卡片机", "CCD", "相机", "镜头", "自拍", "对镜", "随手拍",
+          "smartphone", "phone", "camera", "selfie", "compact")
+BG_TREATMENT = (
+    "景深", "背景可辨", "清晰可辨", "自然减弱", "压暗", "暗背景", "黑背景", "纯黑", "暗底",
+    "柔光", "朦胧", "光晕", "留白", "高反差", "硬影", "直闪", "闪光", "自然光", "逆光", "暖暗", "日光",
+    "depth of field", "deep focus", "in focus", "readable", "sharp background",
+    "dark background", "flash", "high contrast", "soft glow", "negative space",
+)
+LIGHT = ("光", "灯", "闪", "日", "阳", "晴", "暗", "sun", "light", "flash", "lamp", "window", "daylight")
+DIRECTION = ("左", "右", "侧", "前", "后", "顶", "上方", "斜", "背光", "逆光", "正面", "直闪", "机顶", "窗", "自然",
+             "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash", "natural")
+EYES = ("眼", "视线", "直视", "看向", "望向", "抬眼", "抬眸", "垂眸", "斜睨",
+        "不露整张脸", "不露整脸", "不露脸", "裁切在下颌", "裁切在下巴", "脖子以下", "锁骨以下",
+        "gaze", "eyes", "looking", "stare", "wink")
+
+
+def negated(text, start, english):
+    # Check up to the nearest clause boundary within 28 chars so list negations like "严禁A、B或C" are respected
+    window = text[max(0, start - 28):start].lower()
+    clause = re.split(r"[。！？；\n]", window)[-1]
+    marks = NEGATION_EN if english else NEGATION_ZH
+    return any(mark in clause for mark in marks)
+
+
+def find_terms(text, zh_terms, en_terms=()):
+    hits = []
+    lower = text.lower()
+    for term in en_terms:
+        for match in re.finditer(re.escape(term), lower):
+            if not negated(lower, match.start(), True):
+                hits.append(term)
+                break
+    for term in zh_terms:
+        for match in re.finditer(re.escape(term), text):
+            if not negated(text, match.start(), False):
+                hits.append(term)
+                break
+    return sorted(set(hits))
+
+
+def has_any(text, words):
+    lower = text.lower()
+    return any(word.lower() in lower for word in words)
+
+
+def is_allowed_video_bracket(tag):
+    inner = tag[1:-1].strip()
+    if inner in {"视频梗概", "参考素材", "内容", "影片质感", "素材锁定", "分镜", "30秒分镜"}:
+        return True
+    if re.match(r"^第[一二三四1-4]部分", inner) or re.match(r"^镜头\s*\d+", inner):
+        return True
+    return False
+
+
+def measure(text, mode="image"):
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
+    words = len(re.findall(r"[A-Za-z][A-Za-z'\-/]*", text))
+    if mode == "video":
+        is_multishot = ("素材锁定" in text and "影片质感" in text)
+        if words > cjk / 2:
+            return "en", words, (160, 900 if is_multishot else 560)
+        return "zh", cjk + words, (260, 2200 if is_multishot else 1050)
+    if words > cjk / 2:
+        return "en", words, (120, 260)
+    return "zh", cjk + words, (220, 480)
+
+
+def lint_image(text):
+    fails, warns = [], []
+    banned = find_terms(text, BANNED_IMAGE_ZH, BANNED_EN)
+    if banned:
+        fails.append("禁用词或 AI 味写法未删除：" + "、".join(banned))
+    phrases = [p for p in FAIL_PHRASES if p.lower() in text.lower()]
+    if phrases:
+        fails.append("不自包含或越界的身材写法：" + "、".join(phrases))
+    arm_hits = [p for p in LONG_ARM_PHRASES if p in text and not negated(text, text.find(p), False)]
+    if arm_hits:
+        fails.append("前置自拍禁止描写伸入画面的长臂：" + "、".join(arm_hits))
+    marks = [p for p in IMAGE_PLACEHOLDERS if re.search(p, text)]
+    if marks:
+        fails.append("残留占位符或模板标记，请填成真实内容")
+    lang, size, (low, high) = measure(text, "image")
+    unit = "词" if lang == "en" else "字"
+    if size < low * 0.8 or size > high * 1.3:
+        fails.append(f"长度 {size}{unit}，远离建议范围 {low}–{high}{unit}")
+    elif size < low or size > high:
+        warns.append(f"长度 {size}{unit}，建议范围 {low}–{high}{unit}")
+    if not has_any(text, CAMERA):
+        fails.append("没有写谁在用什么拍（手机／卡片机／自拍／对镜等）")
+    if not has_any(text, BG_TREATMENT):
+        fails.append("没有写背景或光影处理方式（如暗底直闪压暗、柔光光晕、留白或景深等）")
+    if not (has_any(text, LIGHT) and has_any(text, DIRECTION)):
+        fails.append("没有写光源以及它从哪个方向照来")
+    if not has_any(text, EYES):
+        fails.append("没有写眼睛看向哪里")
+    vague = [p for p in VAGUE_ZH if p in text]
+    if vague:
+        warns.append("空泛词需要换成具体可见描写：" + "、".join(vague))
+    return fails, warns
+
+
+def lint_video(text):
+    fails, warns = [], []
+    banned = find_terms(text, VIDEO_HARD_BANNED_ZH, BANNED_EN)
+    if banned:
+        fails.append("禁用词或慢动作／电影慢摇词未删除：" + "、".join(banned))
+    soft_slow = find_terms(text, VIDEO_SOFT_WARN_ZH)
+    if soft_slow:
+        warns.append("发现慢节奏修饰词（" + "、".join(soft_slow) + "）：请确认未用于主体动作，以免触发 AI 慢动作")
+    phrases = [p for p in FAIL_PHRASES if p.lower() in text.lower()]
+    if phrases:
+        fails.append("不自包含或越界的身材写法：" + "、".join(phrases))
+    arm_hits = [p for p in LONG_ARM_PHRASES if p in text and not negated(text, text.find(p), False)]
+    if arm_hits:
+        fails.append("前置自拍禁止描写伸入画面的长臂：" + "、".join(arm_hits))
+    if "随手拍" not in text:
+        fails.append("视频提示词必须显式包含「随手拍」关键词，以唤醒真实手机原生录屏质感")
+    marks = [p for p in VIDEO_PLACEHOLDERS if re.search(p, text)]
+    extra_brackets = [m for m in re.findall(r"【[^】]*】", text) if not is_allowed_video_bracket(m)]
+    if marks or extra_brackets:
+        fails.append("残留占位符或未替换模板标记：" + "、".join(extra_brackets or ["占位符"]))
+    if not re.search(r"@[^\s：:，,）)]+\.[A-Za-z0-9]+", text):
+        fails.append("缺少真实参考素材引用（如 @文件名.png）")
+    # Support -, –, — (em-dash used by multi-shot-prompt), ~, 至, 到
+    segments = re.findall(r"\d+(?:\.\d+)?\s*[—–\-~至到]\s*\d+(?:\.\d+)?\s*秒", text)
+    if len(segments) < 2:
+        fails.append("缺少连续时间轴分段（至少写出 2 段以上如 0–1.5秒、1.5–8秒 或 0—2秒 的时间推进）")
+    lang, size, (low, high) = measure(text, "video")
+    unit = "词" if lang == "en" else "字"
+    if size < low * 0.75 or size > high * 1.3:
+        fails.append(f"长度 {size}{unit}，远离视频建议范围 {low}–{high}{unit}")
+    elif size < low or size > high:
+        warns.append(f"长度 {size}{unit}，建议范围 {low}–{high}{unit}")
+    if not has_any(text, CAMERA):
+        fails.append("没有写手机拍摄视角（前置／对镜／随手拍等）")
+    if not has_any(text, LIGHT):
+        fails.append("没有交代现场光线或环境明暗")
+    elif not has_any(text, DIRECTION):
+        warns.append("建议补充光线来源方向或环境光性质（如侧光、顶光、逆光、户外自然光）")
+    if not has_any(text, EYES):
+        fails.append("没有写视线互动或无脸裁切说明（如直视镜头、wink、或不露整脸／裁切在下巴以下）")
+    return fails, warns
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--mode", choices=("image", "video"), default="image", help="Check mode: image (default) or video")
+    parser.add_argument("path", help="Prompt file, or - for stdin")
+    args = parser.parse_args()
+    text = sys.stdin.read() if args.path == "-" else open(args.path, encoding="utf-8").read()
+    fails, warns = lint_video(text) if args.mode == "video" else lint_image(text)
+    for item in fails:
+        print("FAIL", item)
+    for item in warns:
+        print("WARN", item)
+    if fails:
+        target = "生成视频" if args.mode == "video" else "生图"
+        print(f"结果：未通过。修改提示词后重新运行，通过前不要提交{target}。")
+        sys.exit(1)
+    guide = "references/video-method.md 第四节" if args.mode == "video" else "references/aesthetic-method.md 第六节"
+    print(f"结果：机械检查通过。仍需完成 {guide} 的四项导演硬核对。")
+
+
+if __name__ == "__main__":
+    main()

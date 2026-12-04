@@ -4,11 +4,11 @@
 - kind: `local`
 - status: `confirmed`
 - source: 本地开发／维护目录 `skills/director/x-girl`；当前维护仓库 https://github.com/oTATo-Boss/my-skills
-- version: 6.0.0
+- version: 6.1.0
 - author: oTATo-Boss（用户本人）；2026-10-30 在当前对话明确确认本人制作，Agent 辅助编写／整理。
 - license: MIT
 - collected_at: unknown；没有可靠安装／导入日期。
-- recorded_at: `2026-11-27`
+- recorded_at: `2026-12-04`
 - evidence: [SOURCE_NOTES.md](</Users/griffith/Desktop/AI/我的项目/my skills/SOURCE_NOTES.md>)、[INSTALL_MAP.json](</Users/griffith/Desktop/AI/我的项目/my skills/INSTALL_MAP.json>)、包内声明 [package.json](<package.json>)。历史 v4.1.0 入口快照 SHA-256 为 `ea04e4beaedcc41269ee7cae7106b3e1e79762dd554362bff08a63dfe50241f4`。
 
 ## 本地调整与边界
@@ -16,6 +16,8 @@
 - 开发目录与本机安装目录保留独立实体副本，来源资料按项目约定同步。
 
 ## 版本记录
+
+- 2026-12-04，v6.1.0：同步已独立到 `dy-girl` 的抖音图片与短视频路线，更新本包的主入口、设计卡、质感公式、图库导航和视频说明。加入独立图库取样脚本，保留既有分批素材与检索。
 
 - 2026-11-30，v6.0.0：基于本地 MiniMax H3 实测失败诊断与用户提供的 6 张中推／日推福利姬标杆图，完成审美底座全面校准（保持满尺度「露点必达＋玩自己」不降级）。① 解除对成套情趣内衣与白床浅底的一刀切禁令，将蕾丝／波点／交叉绑带／吊带袜／毛绒甜欲套／油亮湿白丝黑丝扶正为一等造型线，与日常微辣外穿并行；② 将肤质与光色从“毛孔细纹暗部噪点强硬影”改回“冷白嫩滑通透＋高明度柔和自然光＋干净私密床品／窗帘底色”，禁止在正向 Prompt 堆显老显糙词；③ 正式放开切下巴／唇下纯身材近拍、湿白丝足底特写与贴脸大眼俯拍；④ 新增单张「一手承重或持机／一手核心动作」与完成态露点写法，解决双手并发动作放飞穿帮。
 
