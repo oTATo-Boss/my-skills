@@ -2,7 +2,7 @@
 name: x-girl
 description: "Use to design or review adult beauty photos and videos with a high-fashion blogger aesthetic. Develops one detailed design grounded in eight facets of visual reference, from styling and performance to framing, lighting, and finish. For video, designs private person-to-person moments and their shots. Delivers a shooting plan, reference breakdown, shot design, and self-contained prompts (with a shot list for video)."
 metadata:
-  version: "6.1.0"
+  version: "6.2.0"
 ---
 
 # 成人美女创作指导
@@ -44,15 +44,14 @@ metadata:
 
 先读[导演方法](references/director-method.md)；按[八维视觉索引](references/visual-index.md)找图、打开图片，明确每个来源借什么、舍弃什么、怎样适配。设计感来自人物状态、剪裁、姿态、空间与光影之间的具体关系，避免反复退回端正站姿、礼貌微笑或同一套房间。
 
-## 零输入快速路径
+## 按产物与输入选择路径
 
-用户没有给出场景、穿搭、气质或拍法（例如只说"出片""走一遍设计流程"）时，严格按下面顺序做。用户给了任何有效画面信息时不走这里。
+先确定图片、视频、造型或审阅／局部任务，写一句每张或每镜的画面目标。视频先读[视频方法](references/video-motion.md)，把已有首帧、人物、造型、场景和拍法锁定后再设计动态。没有具体方向时暂记产物和表达范围，打开实图后确定目标。
 
-1. **检索**：运行 `python3 scripts/reference_index.py --query 关键词`（或按 `--facet` 收窄），得到候选图号。不要自己编卧室、浴室或试衣间。
-2. **看图**：用读图工具逐张打开候选原图，至少覆盖场景与光、造型、姿态三处。主参考不衬人时换一张再看。
-3. **定中心**：只根据看到的图，写一句「画面中心＋主导气质」和一句「这张为什么好看」，再按每张图写一句借了什么。
-4. **做设计**：读[导演方法](references/director-method.md)前四节把八维写成可验收条件；用[网黄质感公式](references/finish-formulas.md)定向量、四轴、光与质感地板、裁切与长度；按[分张参数表](references/design-card.md)逐格填。
-5. **核对**：按[导演方法](references/director-method.md#逐图核对)填逐图简表，过五条自检；按[输出格式](references/output-format.md)组装四部分。
+- **有明确方向或参考。** 先核对用户参考，用 `python3 scripts/reference_index.py --query 关键词` 或 `--facet 维度=关键词` 为缺口定向找图，按脚本给出的相对本包路径打开原图。用户参考已够时直接深化，局部或审阅按现有画面和锁定项执行。
+- **只有「出片」或「做个视频」。** 从本 Skill 根目录运行 `python3 scripts/draw_refs.py --mode 露点`，记住 `seed`，逐张打开返回的 `file`，先确定一个方向。候选不适用时用 `--exclude 图号` 换图，缺失维度再定向找。视频用看过的实图建立画面锚点，再按视频方法设计时间轴。
+
+两条路径都汇入下面的八维设计流程。每张或每镜先写画面目标，再将选中的关系、主要设计决定及可见验收条件落在[分张参数表](references/design-card.md)。Prompt 原句和实际成片按[逐图核对](references/director-method.md#逐图核对)回填同一份记录。
 
 ## 流程
 
@@ -72,7 +71,7 @@ metadata:
 ## 边界
 
 - **提示词由本 Skill 写**。按[输出格式](references/output-format.md)第四部分产出可直接复制的 Prompt，一条自包含。用户指定其他提示词 Skill 时按它的完整格式转写，七个画面字段逐项不漏；下游只负责执行。
-- **固定交付四部分**：拍摄企划 → 参考分工 → 分张设计 → 每张完整 Prompt，按请求裁剪。内部先把[分张参数表](references/design-card.md)填全，它不是交付物。
+- 完整交付依次包含拍摄企划、参考分工、分张设计和每张完整 Prompt，按请求裁剪。内部用[分张参数表](references/design-card.md)和同一份逐图记录组织设计，按任务复杂度填写。
 - **尺度跟用户的既有口径**。用户没点名时用放宽后的默认：直接露骨、主动露点、按上限讨论；点了名就只按他说的那一级，不自作主张加码或减半级。露肤是设计、露点是主动，分界见[福利姬内核](references/slut-core.md)。
 - **不露点平台擦边已独立解耦**：抖音等不露点高颜值擦边姐姐人像直接交由同级 `dy-girl` 处理，本 Skill 只专精中推露点福利姬，不再混入擦边补丁。
 - **造型与光的精准禁线**。造型：**精致设计感情趣内衣套（蕾丝、波点蝴蝶结、交叉绑带、吊带袜、毛绒甜欲套、油亮／透肉白丝黑丝）与日常外穿微辣混搭并行，均为一等造型线**；只禁土味廉价大妈睡裙／睡袍／家居服、显老的厚重通勤西装／老气盘扣旗袍／影楼晚礼服，以及照搬角色参考图自带的普通运动内衣／黑内裤凑数。无论走情趣内衣线还是日常外穿线，都要独立设计材质、绑带／袜口勒肉感、配饰与穿法，露点靠这套造型的穿法主动递出。光与空间：按主参考走**高明度柔和自然窗光／干净室内柔光**或**暗底高反差冷白柔光／直闪**，明确拉黑暗黄旧酒店壁灯、旧酒吧暖黄吊灯与发灰发绿惨淡顶光。
@@ -81,11 +80,11 @@ metadata:
 
 对外按四部分交付，规则见[输出格式](references/output-format.md)：① 拍摄企划 ② 参考分工 ③ 分张设计 ④ 每张完整 Prompt。只要方案时给到③；只要 Prompt 时给④并标「未提交」。
 
-内部先把下面八个字段填全，再组装成四部分，不散装：
+单张或局部用几行记目标及相关决定。组图、多镜头或跨工具交接用以下八字段及同一份逐图记录，在记录中按编号串起目标、决定、验收条件、Prompt 和结果。八个设计字段如下。
 
 1. 调子句　2. 人设　3. 造型　4. 场景与光　5. 拍摄关系　6. 骚四变量　7. 尺度　8. 记忆点
 
-再加五条自检：露点必达＋玩自己（先查）、造型骚感（删掉人设标签还有没有人这么穿）、露点方式（布在哪、露点前面有没有布）、博主感＋高级感、防重复（色系／材质／单品品类／服装状态不跟上一条撞；首条写下本条基准）。字段与填写规则见[分张参数表](references/design-card.md)（必读）。有入选参考时附逐图核对简表。下游有真实 Prompt 或成片时回填原句与兑现证据，当前只交设计时标记待转写、待审片。
+字段、填写规则与既有五项自检见[分张参数表](references/design-card.md)（必读）。逐图记录随实际阶段补齐。只交设计标「待写 Prompt」「待审片」。只交 Prompt 摘录交付稿并标「未提交」，实际提交或出片按本次版本回填。
 
 ## 按需参考
 

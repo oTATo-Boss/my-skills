@@ -2,10 +2,10 @@
 name: dy-girl
 description: "Use to design Douyin high-aesthetic alluring sister phone self-shots (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 209-image standalone library, a 6-axis orthogonal candid-video engine (fast whip/sweep openings, varied spaces/moods, 8s 1x pacing, zero slow-mo), and prompt linting."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
-# 抖音高颜值美女手机自拍与随手拍视频导演（v2.1.0）
+# 抖音高颜值美女手机自拍与随手拍视频导演（v2.2.0）
 
 专为**抖音 9:16 竖版不露点美女图片与随手拍短视频**打造的意图驱动型导演 Skill。
 
@@ -13,19 +13,21 @@ metadata:
 
 ---
 
-## 按任务类型直达对应导演路径
+## 按产物与输入选择路径
 
-| 目标产物 | 核心参考手册 | 取材／抽签脚本 | 提交前机械检查 |
-|---|---|---|---|
-| **抖音 9:16 图片（单张／组图）** | [references/aesthetic-method.md](references/aesthetic-method.md) | `python3 scripts/pick_refs.py` | `python3 scripts/lint_prompt.py prompt.txt` |
-| **抖音 9:16 随手拍短视频（默认 8 秒）** | **先读 [aesthetic-method.md](references/aesthetic-method.md) 打满 95 分造型与氛围地基，再叠加 [video-method.md](references/video-method.md) 动态层** | `python3 scripts/pick_video_plan.py` | `python3 scripts/lint_prompt.py --mode video prompt.txt` |
+先识别本次是图片、视频，还是对现有结果做审阅或局部修改。确认人物、服装、地点、拍法、首帧等已有锁定项，再用一句话暂定每张图或视频关键一刻的画面目标。缺少具体方向时，先用候选探索，打开实图后确定目标。有明确方向时按锁定项和目标找参考。
 
----
+| 产物 | 有明确方向或参考 | 只有「出片」一类简短要求 |
+|---|---|---|
+| 图片（单张／组图） | 打开用户参考。待补维度用 `python3 scripts/pick_refs.py --query 关键词` 定向筛选。 | 用 `python3 scripts/pick_refs.py` 从双池抽候选，打开实图再确定一个方向。 |
+| 随手拍短视频 | 先读[视频手册](references/video-method.md)，从已定画面或首帧设计动态。参考缺口按关键词补查，动态缺口可从 `pick_video_plan.py` 的候选中选择。 | 用 `python3 scripts/pick_video_plan.py` 抽实图与动态候选，打开实图后选择一套可实现的动态方案。 |
+
+锁定的参考足够时直接用它。只审阅或只改一处时从现有画面与对应的目标入手，设计和核对限于本次任务。两条取材路径都接到[同一份内部设计记录](references/aesthetic-method.md#七目标设计与验收记录)，记下逐张或关键时段的目标、可见证据与拍法。写 Prompt 时定位原句，有成片时回填证据。需要提示词时，图片运行 `lint_prompt.py prompt.txt`，视频运行 `lint_prompt.py --mode video prompt.txt`。
 
 ## 第一原则：先美到绝、再擦边、再动起来（拒绝稀释美学）
 
 1. **读参考图先拆「为什么这么拍」**：打开实图后先拆解它**靠什么让人一眼惊艳并起反应**——剪裁、多层材质对比、反差配饰、肢体重心、机位高低、画框裁切与现场光影是如何合谋把高级感与诱惑点同时推到极致的。
-2. **图片路径（静态极值）**：锁定本组与逐张勾人目的，按 [aesthetic-method.md](references/aesthetic-method.md) 七槽位写 220–480 字高密度自然语言提示词，顺着选中实图原本的真实房间与现场光无损放大。
+2. **图片路径。** 锁定本组与逐张勾人目的，按 [aesthetic-method.md](references/aesthetic-method.md) 七槽位写 220–480 字高密度自然语言提示词，顺着选中实图原本的真实房间与现场光无损放大，并按实际阶段回填对应的设计记录。
 3. **视频路径（「95 分图片美学地基 × 8 秒随手拍动态」叠加，绝不二选一）**：
    - **底层严禁缩水**：动笔前必须完整走完 [aesthetic-method.md](references/aesthetic-method.md) 的造型、多层材质碰撞、1–2 件高记忆点配饰符号（随实图与方案自由变化，禁止连续复用同一配饰）、微醺妆发细节、高级现场光比与拿捏气场——**绝不因为拍视频就把人物美感和氛围稀释成两句干瘪标签**；
    - **上层克制加动态**：在 95 分画面密度 100% 保留的前提下，再按 [video-method.md](references/video-method.md) 与 `scripts/pick_video_plan.py` 叠加 **「随手拍」** 8 秒正常 1 倍速自然运镜（快甩／快扫或状态流行进／俯拍），动作描写精炼不喧宾夺主，严禁慢动作与滑轨匀速平推。
