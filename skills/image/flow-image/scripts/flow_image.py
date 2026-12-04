@@ -354,6 +354,59 @@ def composer_lock():
         fcntl.flock(lock,fcntl.LOCK_EX)
         yield
 
+UPSCALE_RPC = 'SPrCad'
+
+def upscale_requests(page):
+    for row in network_requests(page,timeout=6):
+        url=urllib.parse.urlsplit(row['url'])
+        if (row.get('method')=='POST' and url.hostname=='flow.google.com'
+                and url.path.endswith('/batchexecute')
+                and UPSCALE_RPC in urllib.parse.parse_qs(url.query).get('rpcids',[])):
+            yield row
+
+def upscale_error(page,media_id,ignored):
+    for row in reversed(list(upscale_requests(page))):
+        request_id=row['requestId']
+        if request_id in ignored:
+            continue
+        detail=run_cli('get_network_request',page,'--reqid',request_id,timeout=6)
+        if isinstance(detail,list):
+            detail=detail[0] if detail else {}
+        detail=detail.get('networkRequest') or {}
+        request=detail.get('requestBody')
+        if not request:
+            continue
+        try:
+            calls=json.loads(urllib.parse.parse_qs(request)['f.req'][0])[0]
+            matches=any(call[0]==UPSCALE_RPC and json.loads(call[1])[:2]==[media_id,1] for call in calls)
+        except (KeyError,ValueError,IndexError,TypeError):
+            matches=False
+        if not matches:
+            ignored.add(request_id)
+            continue
+        http_status=str(row.get('status',''))
+        if http_status.isdigit() and int(http_status)>=400:
+            return 'Flow 2K request failed (HTTP '+http_status+')'
+        # A successful image body can be megabytes long. The short error frame
+        # fits in the CLI's inline response; let the Blob receiver handle success.
+        for line in (detail.get('responseBody') or '').splitlines():
+            try:
+                frames=json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(frames,list):
+                continue
+            for frame in frames:
+                if not isinstance(frame,list) or frame[:3]!=['wrb.fr',UPSCALE_RPC,None] or len(frame)<6:
+                    continue
+                rpc_status=frame[5]
+                if isinstance(rpc_status,list) and rpc_status and isinstance(rpc_status[0],int) and rpc_status[0]>0:
+                    reason=re.search(r'\bPUBLIC_ERROR_[A-Z][A-Z0-9_]*\b',json.dumps(rpc_status))
+                    code=reason.group() if reason else 'RPC status '+str(rpc_status[0])
+                    return 'Flow rejected this 2K request ('+code+')'
+        # The newest matching request owns the result, even if it is still pending.
+        return None
+
 def download_2k(media_id,output):
     media_id=media_id.lower()
     if not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',media_id):
@@ -368,8 +421,8 @@ def download_2k(media_id,output):
             raise FileExistsError('Output already exists')
         page=page_id()
 
-        def capture(action):
-            params=json.dumps({'action':action,'mediaId':media_id,'projectUrl':PROJECT_URL})
+        def capture(action,**options):
+            params=json.dumps({'action':action,'mediaId':media_id,'projectUrl':PROJECT_URL,**options})
             source=f"""async () => {{
               try {{ return await ({browser_function})({params}); }}
               catch (error) {{ return {{captureError: error.message}}; }}
@@ -383,10 +436,19 @@ def download_2k(media_id,output):
             state=evaluate(page,STATE_JS)
             if state['url'].rstrip('/')!=PROJECT_URL or not state['account_ok']:
                 raise RuntimeError('Open the fixed Flow project in your bahadir Chrome')
-            capture('start')
+            try:
+                before=[row['requestId'] for row in upscale_requests(page)]
+            except (RuntimeError,subprocess.TimeoutExpired):
+                before=None
+            attempt=capture('start',beforeRequests=before)
 
-        deadline=time.monotonic()+120
-        while time.monotonic()<deadline:
+        before=attempt.get('beforeRequests')
+        ignored=set(before or [])
+        started_at=attempt.get('startedAt')
+        # Legacy receivers have no reliable clock. Check their latest matching request once.
+        remaining=max(0,120-(time.time()-started_at)) if started_at else 0
+        deadline=time.monotonic()+remaining
+        while True:
             result=capture('read')
             if result:
                 if 'error' in result:
@@ -396,8 +458,19 @@ def download_2k(media_id,output):
                 capture('finish')
                 return {'ok':True,'media_id':media_id,'output':str(actual),
                         'width':result['width'],'height':result['height']}
+            if before is not None or started_at is None:
+                try:
+                    error=upscale_error(page,media_id,ignored)
+                except (RuntimeError,subprocess.TimeoutExpired):
+                    error=None  # Losing request diagnostics does not invalidate a pending Blob.
+                if error:
+                    capture('finish')
+                    raise RuntimeError(error)
+            if time.monotonic()>=deadline:
+                break
             time.sleep(1)
-        raise TimeoutError('Flow 2K is still pending. Run download-2k again for the same media ID to resume.')
+        raise TimeoutError('No Flow 2K image or confirmed failure was received in the original wait window. '
+                           'Run download-2k again for the same media ID to check for a late result.')
 
 def job_path(job_id):
     if not re.fullmatch(r'[0-9a-f]{32}',job_id):raise ValueError('Invalid job ID')
@@ -418,10 +491,10 @@ def append_history(job):
         fcntl.flock(lock,fcntl.LOCK_EX)
         with (ROOT/'history.jsonl').open('a') as f:f.write(json.dumps(job,ensure_ascii=False)+'\n')
 
-def network_requests(page):
+def network_requests(page,*,timeout=90):
     rows=[];index=0
     while True:
-        result=run_cli('list_network_requests',page,'--resourceTypes','fetch','--pageSize',100,'--pageIdx',index)
+        result=run_cli('list_network_requests',page,'--resourceTypes','fetch','--pageSize',100,'--pageIdx',index,timeout=timeout)
         rows.extend(result.get('networkRequests',[]))
         if not result.get('pagination',{}).get('hasNextPage'):return rows
         index+=1

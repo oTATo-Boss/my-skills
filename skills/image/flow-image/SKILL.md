@@ -1,8 +1,8 @@
 ---
 name: flow-image
-description: "Generate and edit images with Nano Banana 2.1 in Google Flow through the existing Chrome session. Use for Flow/Nano Banana image requests and multiple references; refresh and retry unusual-traffic failures until success, then deliver Flow's 2K download."
+description: "Generate and edit images with Nano Banana 2.1 in Google Flow through the existing Chrome session. Use for Flow/Nano Banana image requests and multiple references; recover generation failures and deliver Flow's native 2K download with per-image error reporting."
 metadata:
-  version: "1.2.6"
+  version: "1.2.7"
 ---
 
 # Flow 图片生成与编辑
@@ -99,8 +99,9 @@ metadata:
    ~/.local/bin/flow-image download-2k '<成功 JSON 的 media_id>' --output '/绝对路径/成品.jpg'
    ```
 
-3. 超时后保持当前页面，用同一个媒体 ID 重跑命令继续接收。若确认 2K 阶段报流量异常，按上方流程刷新后，在**已生成的同一张图片**上重新打开菜单并重试 2K。菜单关闭、菜单归属错误或选项不可用时，根据错误重新定位，或如实报告未完成。
-4. 成功 JSON 返回成品真实路径及像素尺寸。输出后缀按图片内容确定，已有文件时选用另一个约定路径（例如 `-2K`）。查看画面后交付该 2K 文件。2K 像素尺寸随比例变化，实测 3:4 样本为 **1792×2400 JPEG**。
+3. CLI 会核对该媒体的 2K 请求。Flow 明确拒绝时立即返回错误并释放下载锁；批次中先下载其余图片。需要恢复异常流量失败项时，按上方流程在**已生成的同一张图片**上重试 2K。菜单关闭、菜单归属错误或选项不可用时，按错误提示重新定位。
+4. 没有收到文件、也没有明确失败时，保持当前页，用同一个媒体 ID 查询迟到结果。续收沿用首次触发的 120 秒等待窗口，窗口结束后只检查当前结果。收到明确拒绝或超时时，保留该媒体 ID 和错误回执。
+5. 成功 JSON 返回成品真实路径及像素尺寸。输出后缀按图片内容确定，已有文件时选用另一个约定路径（例如 `-2K`）。查看画面后交付该 2K 文件。2K 像素尺寸随比例变化，实测 3:4 样本为 **1792×2400 JPEG**。
 
 ## 维护与配置
 

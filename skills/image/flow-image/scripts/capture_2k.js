@@ -1,4 +1,4 @@
-async ({action, mediaId, projectUrl}) => {
+async ({action, mediaId, projectUrl, beforeRequests}) => {
   if (location.origin + location.pathname.replace(/\/$/, '') !== projectUrl) {
     throw new Error('The Flow project changed');
   }
@@ -39,7 +39,7 @@ async ({action, mediaId, projectUrl}) => {
   }
 
   // A previous invocation may have timed out while Flow was still upscaling.
-  if (entry) return 'resumed';
+  if (entry) return {startedAt: entry.startedAt, beforeRequests: entry.beforeRequests};
   const owners = [...document.querySelectorAll('flow-grid-tile-container button[aria-expanded="true"]')]
     .filter(button => /^(更多选项|More options)$/i.test(button.getAttribute('aria-label') || ''));
   const owner = owners.length === 1
@@ -77,7 +77,8 @@ async ({action, mediaId, projectUrl}) => {
     HTMLAnchorElement.prototype.click = capture;
   }
 
-  globalThis[key].entries.set(prefix, {mediaId});
+  const startedAt = Date.now() / 1000;
+  globalThis[key].entries.set(prefix, {mediaId, startedAt, beforeRequests});
   choices[0].click();
-  return 'started';
+  return {startedAt, beforeRequests};
 }

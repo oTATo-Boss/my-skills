@@ -1,6 +1,7 @@
 import importlib.util,unittest,tempfile,contextlib,io,sys,json,subprocess
 from unittest.mock import patch
 from pathlib import Path
+from urllib.parse import urlencode
 class DriverTests(unittest.TestCase):
  def dom(self,source,ambiguous=False,**options):
   fixture=Path(__file__).with_name('dom_fixture.cjs')
@@ -352,10 +353,43 @@ class DriverTests(unittest.TestCase):
    m.ROOT=Path(d)
    output=m.ROOT/'delivery'/'image.jpg'
    artifact={'data':base64.b64encode(jpeg).decode(),'width':1792,'height':2400}
-   with patch.object(m,'evaluate',side_effect=[{'url':m.PROJECT_URL,'account_ok':True},'started',artifact,True]) as script:
+   attempt={'startedAt':m.time.time(),'beforeRequests':[]}
+   with patch.object(m,'network_requests',return_value=[]), patch.object(m,'evaluate',side_effect=[{'url':m.PROJECT_URL,'account_ok':True},attempt,artifact,True]) as script:
     result=m.download_2k(media,output)
     self.assertEqual(output.read_bytes(),jpeg)
     self.assertEqual(result,{'ok':True,'media_id':media,'output':str(output),'width':1792,'height':2400})
     with self.assertRaises(FileExistsError):m.download_2k(media,output)
     self.assertEqual(script.call_count,4)
+ def test_2k_service_rejection_of_exact_media_ends_wait(self):
+  m=self.load()
+  media='87723799-ba98-46a3-936b-3b702b5ddde8'
+  other='cd82b996-cc81-40f8-bd2a-fee0f96556f0'
+  url='https://flow.google.com/_/AiSandboxAngularFrontend/data/batchexecute?rpcids=SPrCad'
+  rows=[{'method':'POST','status':'200','url':url,'requestId':n} for n in (40,41,42)]
+  def detail(command,page,flag,request_id,**kwargs):
+   self.assertEqual((command,page,flag),('get_network_request',142,'--reqid'))
+   self.assertIn(request_id,(41,42))
+   media_id=media if request_id==41 else other
+   request=urlencode({'f.req':json.dumps([[['SPrCad',json.dumps([media_id,1,[]]),None,'generic']]])})
+   response=")]}'\n\n230\n"+json.dumps([['wrb.fr','SPrCad',None,None,None,[7,'PUBLIC_ERROR_UNUSUAL_ACTIVITY']]])
+   return {'networkRequest':{'requestBody':request,'responseBody':response}}
+  with tempfile.TemporaryDirectory() as d:
+   m.ROOT=Path(d)
+   attempt={'startedAt':m.time.time(),'beforeRequests':[40]}
+   state={'url':m.PROJECT_URL,'account_ok':True}
+   with patch.object(m,'page_id',return_value=142), patch.object(m,'evaluate',side_effect=[state,attempt,None,True]) as browser, patch.object(m,'network_requests',side_effect=[rows[:1],rows]), patch.object(m,'run_cli',side_effect=detail), patch.object(m.time,'sleep',side_effect=AssertionError('A rejected 2K request should stop immediately')):
+    with self.assertRaisesRegex(RuntimeError,'PUBLIC_ERROR_UNUSUAL_ACTIVITY'):
+     m.download_2k(media,m.ROOT/'image.jpg')
+    self.assertIn('"action": "finish"',browser.call_args.args[1])
+    self.assertFalse((m.ROOT/'image.jpg').exists())
+ def test_2k_resume_does_not_restart_expired_wait(self):
+  m=self.load()
+  media='87723799-ba98-46a3-936b-3b702b5ddde8'
+  with tempfile.TemporaryDirectory() as d:
+   m.ROOT=Path(d)
+   attempt={'startedAt':m.time.time()-121,'beforeRequests':[]}
+   state={'url':m.PROJECT_URL,'account_ok':True}
+   with patch.object(m,'page_id',return_value=142), patch.object(m,'evaluate',side_effect=[state,attempt,None]), patch.object(m,'network_requests',return_value=[]), patch.object(m.time,'sleep',side_effect=AssertionError('An expired 2K request started a new wait')):
+    with self.assertRaisesRegex(TimeoutError,'original wait window'):
+     m.download_2k(media,m.ROOT/'image.jpg')
 if __name__=='__main__' :unittest.main()
