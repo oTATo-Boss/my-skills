@@ -95,9 +95,10 @@ def check_assets_and_cli() -> list[str]:
             errors.append(f"Missing {req}")
 
     for script_name, args, expected in (
-        ("pick_refs.py", [], 1),
+        ("pick_refs.py", [], 4),
         ("pick_refs.py", ["--limit", "2"], 4),
-        ("pick_video_plan.py", [], 1),
+        ("pick_refs.py", ["--role", "造型参考"], 1),
+        ("pick_video_plan.py", [], 4),
         ("pick_video_plan.py", ["--plans", "2", "--refs", "2"], 4),
         ("pick_video_plan.py", ["--refs", "0"], 0),
     ):
@@ -115,6 +116,18 @@ def check_assets_and_cli() -> list[str]:
         references = pools.get("scene_atmosphere_candidates", []) + pools.get("pose_styling_candidates", [])
         if len(references) != expected:
             errors.append(f"{script_name} {args}: expected {expected} references, got {len(references)}")
+        if not args:
+            roles = {ref.get("role") for ref in references}
+            if roles != {"环境参考", "造型参考", "姿态表情参考", "光影质感参考"}:
+                errors.append(f"{script_name}: missing distinct default reference roles")
+            if {ref["id"] for ref in pools.get("references", [])} != {ref["id"] for ref in references}:
+                errors.append(f"{script_name}: legacy pools should match the default reference group")
+            if len({ref["id"] for ref in references}) != expected or any(
+                not pathlib.Path(ref["file"]).is_file() for ref in references
+            ):
+                errors.append(f"{script_name}: default references must be distinct local images")
+        if args[:1] == ["--role"] and [ref.get("role") for ref in references] != [args[1]]:
+            errors.append(f"{script_name}: targeted draw should return only {args[1]}")
     return errors
 
 

@@ -139,7 +139,7 @@ def check_assets_and_cli() -> list[str]:
     if not drawer.exists():
         errors.append("Missing scripts/draw_refs.py")
         return errors
-    for args, expected in (([], 1), (["--limit", "5"], 5)):
+    for args, expected in (([], 4), (["--limit", "5"], 5), (["--role", "光影质感参考"], 1)):
         res = subprocess.run(
             [sys.executable, str(drawer), "--mode", "露点", "--seed", "7", *args],
             capture_output=True, text=True, check=False,
@@ -148,8 +148,14 @@ def check_assets_and_cli() -> list[str]:
             errors.append(f"draw_refs.py failed: {res.stderr.strip()}")
             continue
         refs = json.loads(res.stdout)["references"]
-        if len(refs) != expected or any(not pathlib.Path(ref["file"]).is_file() for ref in refs):
+        if len({ref["id"] for ref in refs}) != expected or any(
+            not pathlib.Path(ref["file"]).is_file() or ref["mode"] != "露点" for ref in refs
+        ):
             errors.append(f"draw_refs.py {args}: expected {expected} valid references")
+        if not args and {ref["role"] for ref in refs} != {"环境参考", "造型参考", "姿态表情参考", "光影质感参考"}:
+            errors.append("draw_refs.py: missing distinct default reference roles")
+        if args[:1] == ["--role"] and [ref["role"] for ref in refs] != [args[1]]:
+            errors.append(f"draw_refs.py: targeted draw should return only {args[1]}")
     return errors
 
 

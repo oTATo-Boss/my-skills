@@ -120,7 +120,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--query", default="", help="Optional keyword passed to pick_refs.py")
     parser.add_argument("--plans", type=int, default=3, help="Number of orthogonal video plans to draw")
-    parser.add_argument("--refs", type=int, help="Explicit candidates per pool. Omit to fetch the next single reference; use 0 for plans only")
+    parser.add_argument("--refs", type=int, help="Explicit candidates per pool; default draws one per role. Use 0 for plans only")
     parser.add_argument("--seed", type=int, default=None, help="Optional RNG seed")
     args = parser.parse_args()
     if args.refs is not None and args.refs < 0:
@@ -178,6 +178,9 @@ def main() -> int:
         ],
         "candid_video_plan_candidates": plans,
         "visual_reference_candidates": {
+            "references": ref_data.get("references", []),
+            "missing_roles": ref_data.get("missing_roles", []),
+            "next_steps": ref_data.get("next_steps", []),
             "scene_atmosphere_candidates": ref_data.get("scene_atmosphere_candidates", []),
             "pose_styling_candidates": ref_data.get("pose_styling_candidates", []),
         },

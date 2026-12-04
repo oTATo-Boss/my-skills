@@ -33,14 +33,23 @@ ROLES = {
     "主姿态与穿搭参考": (
         ("pose", "composition", "styling"),
         ("styling", "pose", "composition", "expression", "scene", "lighting"),
-        "借她的擦边穿搭剪裁、身材重心、手机自拍／近距机位与视线张力；不硬抄原图老旧或发黄背景，光影与真实手机感由 xhs-girl 质感底子兜底",
+        "定向参照穿搭剪裁、身体重心与观看距离怎样一起成立",
     ),
     "组内动作补充": (
         ("pose", "composition"),
         ("pose", "composition", "expression"),
         "借有需要的分张姿势与机位变化（如坐姿、靠墙、低角度仰拍或对镜），保持同套穿搭与统一光影，不另起新场景",
     ),
+    "环境参考": (("scene", "background"), ("scene", "background", "composition"),
+                 "借空间结构、支撑位置和人物与背景的距离"),
+    "造型参考": (("styling",), ("styling",),
+                 "借剪裁、穿法、配色、材质或妆发关系"),
+    "姿态表情参考": (("pose", "expression"), ("pose", "expression", "composition"),
+                     "借身体重心、眼神与观看位置之间的关系"),
+    "光影质感参考": (("lighting", "finish"), ("lighting", "finish"),
+                     "借光源的方向、落点、成像层次或材质反光"),
 }
+GROUP_ROLES = ("环境参考", "造型参考", "姿态表情参考", "光影质感参考")
 
 
 def visible(record, facets):
@@ -106,6 +115,16 @@ def draw(records, rng, mode="擦边", exclude=(), excluded_tags=(), *,
     return [describe(row, role) for row in pool[:limit]]
 
 
+def draw_group(records, rng, mode, exclude, excluded_tags):
+    used = set(exclude)
+    picks = []
+    for role in GROUP_ROLES:
+        selected = draw(records, rng, mode, used, excluded_tags, role=role)
+        picks.extend(selected)
+        used.update(pick["id"] for pick in selected)
+    return picks
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -115,9 +134,9 @@ def main():
     parser.add_argument("--exclude", action="append", default=[], metavar="P_ID", help="Skip a reference ID; repeatable")
     parser.add_argument("--exclude-tag", action="append", default=[], metavar="TAG", help="Exclude records matching tag/text; repeatable")
     parser.add_argument("--no-cute", action="store_true", help="Exclude cute/cosplay tags (bunny/cat ears, sailor suit, twin tails, etc.)")
-    parser.add_argument("--role", choices=ROLES, default="主姿态与穿搭参考", help="Reference contribution to look for")
+    parser.add_argument("--role", choices=ROLES, help="Draw only the requested reference role")
     parser.add_argument("--anchor", metavar="P_ID", help="Prefer a different composition when supplementing")
-    parser.add_argument("--limit", type=int, default=1, help="Explicit number for this request")
+    parser.add_argument("--limit", type=int, help="Number for a targeted draw; without --role uses 主姿态与穿搭参考")
     args = parser.parse_args()
 
     records = json.loads((ROOT / "assets/references/manifest.json").read_text(encoding="utf-8"))
@@ -126,23 +145,32 @@ def main():
         excluded_tags.extend(CUTE_KEYWORDS)
 
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
+    rng = random.Random(seed)
+    targeted = args.role is not None or args.anchor is not None or args.limit is not None
     try:
-        picks = draw(records, random.Random(seed), mode=args.mode, exclude=args.exclude,
-                     excluded_tags=excluded_tags, role=args.role, anchor=args.anchor, limit=args.limit)
+        if targeted:
+            picks = draw(records, rng, args.mode, args.exclude, excluded_tags,
+                         role=args.role or "主姿态与穿搭参考", anchor=args.anchor,
+                         limit=args.limit if args.limit is not None else 1)
+        else:
+            picks = draw_group(records, rng, args.mode, args.exclude, excluded_tags)
     except ValueError as exc:
         parser.error(str(exc))
 
+    picked_roles = {pick["role"] for pick in picks}
+    first_step = ("逐张打开返回的 file，核对指定职责和已有的画面锁定项。" if targeted else
+                  "逐张打开整组 file，看完再定画面中心。参考顺序只表示分工。")
     print(
         json.dumps(
             {
                 "seed": seed,
                 "mode": args.mode,
                 "no_cute": args.no_cute,
+                "missing_roles": [] if targeted else [role for role in GROUP_ROLES if role not in picked_roles],
                 "next_steps": [
-                    "用读图工具逐张打开下面每个 file，亲眼确认再使用；文字观察只帮助定位。",
-                    "打开后先判断已有依据是否够用。需比较或补充动作时，用 --role 指定贡献，--anchor 关联主参考，--exclude 跳过已看图。",
-                    "衣服颜色与材质顺着实图或 xhs-girl 审美底子自由变化，绝不锁死黑色蕾丝。",
-                    "库图只用于分析，不上传给生图工具。",
+                    first_step,
+                    "每张留用图写出实际改变的设计决定。用 --role 补职责，--exclude 跳过已看图。",
+                    "场景、造型、姿态、机位和光色共同定案。库图供视觉分析；生成附件按用户授权使用。",
                 ],
                 "references": picks,
             },

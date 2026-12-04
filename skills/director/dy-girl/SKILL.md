@@ -2,10 +2,10 @@
 name: dy-girl
 description: "Use to design Douyin high-aesthetic alluring sister phone self-shots (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 209-image standalone library, a 6-axis orthogonal candid-video engine (fast whip/sweep openings, varied spaces/moods, 8s 1x pacing, zero slow-mo), and prompt linting."
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
-# 抖音高颜值美女手机自拍与随手拍视频导演（v2.3.0）
+# 抖音高颜值美女手机自拍与随手拍视频导演（v2.4.0）
 
 专为**抖音 9:16 竖版不露点美女图片与随手拍短视频**打造的意图驱动型导演 Skill。
 
@@ -19,15 +19,15 @@ metadata:
 
 | 产物 | 有明确方向或参考 | 只有「出片」一类简短要求 |
 |---|---|---|
-| 图片（单张／组图） | 打开用户参考。待补维度用 `python3 scripts/pick_refs.py --query 关键词` 定向筛选。 | 用 `python3 scripts/pick_refs.py` 从双池取下一张候选，打开实图再确定方向。 |
-| 随手拍短视频 | 先读[视频手册](references/video-method.md)，从已定画面或首帧设计动态。参考缺口按关键词补查，动态缺口可从 `pick_video_plan.py` 的候选中选择。 | 用 `python3 scripts/pick_video_plan.py` 取下一张实图与动态候选，打开实图后选择一套可实现的动态方案。参考已足时用 `--refs 0` 单取动态候选。 |
+| 图片（单张／组图） | 打开用户参考。待补维度用 `python3 scripts/pick_refs.py --query 关键词` 定向筛选。 | 用 `python3 scripts/pick_refs.py` 一次取环境、造型、姿态表情、光影质感四类候选，看完整组再定方向。 |
+| 随手拍短视频 | 先读[视频手册](references/video-method.md)，从已定画面或首帧设计动态。参考缺口按关键词补查，动态缺口可从 `pick_video_plan.py` 的候选中选择。 | 用 `python3 scripts/pick_video_plan.py` 取同样四类实图与动态候选。看完整组，再结合画面选定可实现的动态方案。参考已足时用 `--refs 0` 单取动态候选。 |
 
-锁定的参考足够时直接用它。每看一张先判断是否还有具体缺口，再用 `pick_refs.py --query 关键词` 或 `--pool` 补查，并用 `--exclude 图号` 跳过已看图。同一维度可以比较或组合多张。只有明确需要一批候选时才传 `--limit` 或 `--refs`，这两个参数按池计数。用户指定总数时，按需要把总数分配到各池后逐池取用。无匹配时调整筛选或明记缺口。只审阅或只改一处时从现有画面与对应的目标入手，设计和核对限于本次任务。两条取材路径都接到[同一份内部设计记录](references/aesthetic-method.md#七目标设计与验收记录)，记下逐张或关键时段的目标、可见证据与拍法。写 Prompt 时定位原句，有成片时回填证据。需要提示词时，图片运行 `lint_prompt.py prompt.txt`，视频运行 `lint_prompt.py --mode video prompt.txt`。
+锁定的参考足够时直接用它。零输入先看完分工候选，再定场景、拍法和逐张的看点。每张留用参考都要改变一个可见的设计决定，同一维度可以比较或组合多张。有具体缺口时，用 `pick_refs.py --role 职责`、`--query 关键词` 或 `--pool` 定向补查，用 `--exclude 图号` 跳过已看图。显式 `--limit` 与 `--refs` 按池计数，带 `--role` 的 `--limit` 按指定职责计数。无匹配时调整筛选或明记缺口。只审阅或只改一处时从现有画面与对应的目标入手，设计和核对限于本次任务。两条取材路径都接到[同一份内部设计记录](references/aesthetic-method.md#七目标设计与验收记录)，记下逐张或关键时段的目标、可见证据与拍法。写 Prompt 时定位原句，有成片时回填证据。需要提示词时，图片运行 `lint_prompt.py prompt.txt`，视频运行 `lint_prompt.py --mode video prompt.txt`。
 
 ## 第一原则：先美到绝、再擦边、再动起来（拒绝稀释美学）
 
 1. **读参考图先拆「为什么这么拍」**：打开实图后先拆解它**靠什么让人一眼惊艳并起反应**——剪裁、多层材质对比、反差配饰、肢体重心、机位高低、画框裁切与现场光影是如何合谋把高级感与诱惑点同时推到极致的。
-2. **图片路径。** 锁定本组与逐张勾人目的，按 [aesthetic-method.md](references/aesthetic-method.md) 七槽位写 220–480 字高密度自然语言提示词，顺着选中实图原本的真实房间与现场光无损放大，并按实际阶段回填对应的设计记录。
+2. **图片路径。** 锁定本组与逐张勾人目的，按 [aesthetic-method.md](references/aesthetic-method.md) 七槽位写 220–480 字高密度自然语言提示词，把取用的空间结构与现场光放进同一个自洽场景，并按实际阶段回填对应的设计记录。
 3. **视频路径（「95 分图片美学地基 × 8 秒随手拍动态」叠加，绝不二选一）**：
    - **底层严禁缩水**：动笔前必须完整走完 [aesthetic-method.md](references/aesthetic-method.md) 的造型、多层材质碰撞、1–2 件高记忆点配饰符号（随实图与方案自由变化，禁止连续复用同一配饰）、微醺妆发细节、高级现场光比与拿捏气场——**绝不因为拍视频就把人物美感和氛围稀释成两句干瘪标签**；
    - **上层克制加动态**：在 95 分画面密度 100% 保留的前提下，再按 [video-method.md](references/video-method.md) 与 `scripts/pick_video_plan.py` 叠加 **「随手拍」** 8 秒正常 1 倍速自然运镜（快甩／快扫或状态流行进／俯拍），动作描写精炼不喧宾夺主，严禁慢动作与滑轨匀速平推。
@@ -42,7 +42,7 @@ metadata:
 | [references/aesthetic-method.md](references/aesthetic-method.md) | 图片导演手册：读图拆动机、卖点组合、全维度反向对齐、7 槽位公式与 4 项硬核对 |
 | [references/video-method.md](references/video-method.md) | 视频导演手册：三大反 AI 铁律、六维正交随手拍基因库、8 秒变速时间轴写法与 4 项视频核对 |
 | [references/output-format.md](references/output-format.md) | 拍摄企划、参考分工、分张与分镜设计卡、Prompt 与成片的交付格式 |
-| [scripts/pick_refs.py](scripts/pick_refs.py) | 自有图库按需取下一张，可定向筛选 |
+| [scripts/pick_refs.py](scripts/pick_refs.py) | 默认四类实图成组取样，可按缺口定向筛选 |
 | [scripts/pick_video_plan.py](scripts/pick_video_plan.py) | 视频用：同时抽取实图候选与 6 维正交「随手拍」动态基因组合卡 |
 | [scripts/lint_prompt.py](scripts/lint_prompt.py) | 图片（默认）与视频（`--mode video`）提示词机械检查脚本 |
 | [scripts/check_skill.py](scripts/check_skill.py) | 本 Skill 包版本一致性、文档链接、图库完整性与双脚本健康检查 |

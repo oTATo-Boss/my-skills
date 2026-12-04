@@ -15,9 +15,14 @@ import random
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "assets" / "references" / "manifest.json"
+POOL_KEYS = {"dark_indoor": "scene_atmosphere_candidates", "pose_styling": "pose_styling_candidates"}
 
-DARK_HINTS = ("暗", "夜", "黑", "镜", "射灯", "直闪", "闪光", "走廊", "衣帽", "电梯", "石")
-SELFIE_HINTS = ("对镜", "自拍", "低位", "仰拍", "俯拍", "广角")
+ROLES = {
+    "环境参考": (("scene", "background"), "借真实空间、支撑位置或背景层次"),
+    "造型参考": (("styling",), "借能突出人物的妆发、剪裁、配色或材质关系"),
+    "姿态表情参考": (("pose", "expression"), "借重心、视线、表情与相应的拍摄角度"),
+    "光影质感参考": (("lighting", "finish"), "借现场光的落点、人物背景明暗或手机成像质感"),
+}
 
 
 def record_text(record):
@@ -36,7 +41,9 @@ def format_item(r):
         "title": r["title"],
         "file": str((ROOT / r["file"]).resolve()),
         "scene": facets["scene"]["observation"],
+        "background": facets["background"]["observation"],
         "lighting": facets["lighting"]["observation"],
+        "finish": facets["finish"]["observation"],
         "styling": facets["styling"]["observation"],
         "pose": facets["pose"]["observation"],
         "composition": facets["composition"]["observation"],
@@ -44,18 +51,36 @@ def format_item(r):
     }
 
 
-def select_pool(records, pool_name, rng, limit, exclude, query):
+def select_pool(records, pool_name, rng, limit, exclude, query, role=None):
     used = set(exclude)
+    required, borrow = ROLES[role] if role else ((), "")
     pool = []
     for r in records:
-        if r["id"] in used or r.get("pool") != pool_name:
+        record_pool = r.get("pool")
+        if r["id"] in used or record_pool not in POOL_KEYS or pool_name not in ("all", record_pool):
             continue
-        text = record_text(r)
-        if query and query not in text:
+        if query and query not in record_text(r):
+            continue
+        facets = r["visual"]["facets"]
+        if any(facets[name]["evidence"] == "not_visible" for name in required):
             continue
         pool.append(r)
     rng.shuffle(pool)
-    return [format_item(r) for r in pool[:limit]]
+    picks = [format_item(r) for r in pool[:limit]]
+    if role:
+        for pick in picks:
+            pick.update(role=role, borrow=borrow)
+    return picks
+
+
+def draw_group(records, rng, exclude):
+    used = set(exclude)
+    picks = []
+    for role in ROLES:
+        selected = select_pool(records, "all", rng, 1, used, "", role)
+        picks.extend(selected)
+        used.update(pick["id"] for pick in selected)
+    return picks
 
 
 def main():
@@ -63,9 +88,10 @@ def main():
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--query", default="", help="Optional keyword filter (e.g. 针织, 对镜, 眼镜, 丝袜)")
-    parser.add_argument("--pool", choices=("all", "dark_indoor", "pose_styling"), default="all",
+    parser.add_argument("--pool", choices=("all", *POOL_KEYS), default="all",
                         help="Select from both pools or a specific pool")
-    parser.add_argument("--limit", type=int, help="Explicit candidates per pool. Omit to fetch one next reference overall")
+    parser.add_argument("--role", choices=ROLES, help="Draw only the requested reference role")
+    parser.add_argument("--limit", type=int, help="Number per pool, or total for the requested --role")
     parser.add_argument("--seed", type=int, help="Optional random seed for reproducibility")
     parser.add_argument("--exclude", action="append", default=[], metavar="D_ID", help="Skip reference ID; repeatable")
     parser.add_argument("--show", nargs="+", metavar="D_ID", help="Show specific reference IDs directly")
@@ -82,30 +108,40 @@ def main():
 
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
     rng = random.Random(seed)
+    group = not (args.query or args.role or args.pool != "all" or args.limit is not None)
+    first_step = ("逐张打开整组选出的实图，看完后再定画面中心。参考顺序只表示取材分工。" if group else
+                  "打开返回的实图，判断它能否补足本次画面目标。")
     out = {
         "seed": seed,
         "query": args.query,
         "library_size": len(records),
         "next_steps": [
-            "打开返回的实图，判断它是否支持本次画面目标。仍有缺口时用 --query 或 --pool 缩小范围，--exclude 跳过已看图。",
+            first_step,
+            "每张留用图都要改变一个可见的设计决定。按 --role 或 --query 补图，用 --exclude 跳过已看图。",
             "看图时先拆解「这张擦边图为什么会这么拍、它拿什么让人起反应」，再定下本组与逐张的勾人目的（单点或多点组合）。",
-            "环境、光线与氛围顺着选中实图无损放大，穿搭、动作、机位与裁切 100% 服务于定下的勾人目的。",
+            "把留用的环境、光线、造型、动作和机位关系放在同一个画面里协调。",
             "库图只用于分析，绝不上传给生图工具。",
         ],
     }
-    result_keys = {
-        "dark_indoor": "scene_atmosphere_candidates",
-        "pose_styling": "pose_styling_candidates",
-    }
-    pool_limit = 1 if args.limit is None else args.limit
-    pools = {
-        key: select_pool(records, pool, rng, pool_limit, args.exclude, args.query)
-        for pool, key in result_keys.items() if args.pool in ("all", pool)
-    }
-    if args.limit is None:
-        available = [key for key, images in pools.items() if images]
-        selected = rng.choice(available) if available else None
-        pools = {key: images if key == selected else [] for key, images in pools.items()}
+    pools = {key: [] for pool, key in POOL_KEYS.items() if args.pool in ("all", pool)}
+    limit = 1 if args.limit is None else args.limit
+    if group:
+        picks = draw_group(records, rng, args.exclude)
+    elif args.role:
+        picks = select_pool(records, args.pool, rng, limit, args.exclude, args.query, args.role)
+    else:
+        pool_picks = [select_pool(records, pool, rng, limit, args.exclude, args.query)
+                      for pool, key in POOL_KEYS.items() if key in pools]
+        if args.limit is None:
+            nonempty = [items for items in pool_picks if items]
+            picks = rng.choice(nonempty) if nonempty else []
+        else:
+            picks = [pick for items in pool_picks for pick in items]
+    for pick in picks:
+        pools[POOL_KEYS[pick["pool"]]].append(pick)
+    picked_roles = {pick.get("role") for pick in picks}
+    out["missing_roles"] = [role for role in ROLES if role not in picked_roles] if group else []
+    out["references"] = picks
     out.update(pools)
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
