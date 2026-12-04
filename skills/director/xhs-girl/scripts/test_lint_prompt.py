@@ -35,6 +35,11 @@ class LintPromptTests(unittest.TestCase):
         self.assertEqual(self.engine.find_banned("zero creamy bokeh, 无奶油虚化"), [])
         self.assertIn("bokeh", self.engine.find_banned("soft creamy bokeh background"))
 
+    def test_explicit_camera_technique_does_not_fail(self):
+        fails, warns = self.engine.lint(GOOD_ZH + "。用慢门保留她身后的运动光轨。")
+        self.assertEqual(fails, [])
+        self.assertTrue(any("慢门" in warning for warning in warns))
+
     def test_self_containment_and_body_rules_fail(self):
         fails, _ = self.engine.lint(GOOD_ZH.replace("3:4竖幅", "3:4竖幅，其余同上，保持原身材比例"))
         self.assertTrue(any("身材" in f for f in fails))

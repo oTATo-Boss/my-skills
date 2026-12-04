@@ -1,11 +1,11 @@
 ---
 name: dy-girl
-description: "Use to design Douyin high-aesthetic alluring sister phone self-shots (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 209-image standalone library, a 6-axis orthogonal candid-video engine (fast whip/sweep openings, varied spaces/moods, 8s 1x pacing, zero slow-mo), and prompt linting."
+description: "Use to design Douyin high-aesthetic alluring sister phone portraits (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 209-image standalone library, a 6-axis orthogonal candid-video engine (fast whip/sweep openings, varied spaces/moods, 8s 1x pacing, zero slow-mo), and prompt linting."
 metadata:
-  version: "2.4.0"
+  version: "2.5.0"
 ---
 
-# 抖音高颜值美女手机自拍与随手拍视频导演（v2.4.0）
+# 抖音高颜值美女手机人像与随手拍视频导演（v2.5.0）
 
 专为**抖音 9:16 竖版不露点美女图片与随手拍短视频**打造的意图驱动型导演 Skill。
 
@@ -14,6 +14,10 @@ metadata:
 ---
 
 ## 按产物与输入选择路径
+
+指定拍法、设备、机位和镜头数优先。单镜与多镜按[对应视频模板](references/output-format.md#视频-prompt)编写。
+
+取材返回 `reference_status=partial` 时保留已找到的图，按 `missing_roles` 补缺；`empty` 表示当前筛选无结果。保留用户锁定项，调整未锁定的筛选或标记参考缺口；依赖该参考的复拍或身份任务须先解决缺口。
 
 先识别本次是图片、视频，还是对现有结果做审阅或局部修改。确认人物、服装、地点、拍法、首帧等已有锁定项，再用一句话暂定每张图或视频关键一刻的画面目标。缺少具体方向时，先用候选探索，打开实图后确定目标。有明确方向时按锁定项和目标找参考。
 
@@ -27,10 +31,10 @@ metadata:
 ## 第一原则：先美到绝、再擦边、再动起来（拒绝稀释美学）
 
 1. **读参考图先拆「为什么这么拍」**：打开实图后先拆解它**靠什么让人一眼惊艳并起反应**——剪裁、多层材质对比、反差配饰、肢体重心、机位高低、画框裁切与现场光影是如何合谋把高级感与诱惑点同时推到极致的。
-2. **图片路径。** 锁定本组与逐张勾人目的，按 [aesthetic-method.md](references/aesthetic-method.md) 七槽位写 220–480 字高密度自然语言提示词，把取用的空间结构与现场光放进同一个自洽场景，并按实际阶段回填对应的设计记录。
+2. **图片路径。** 锁定本组与逐张勾人目的，按[统一图片 Prompt](references/output-format.md#图片-prompt)写高密度自然语言提示词，把取用的空间结构与现场光放进同一个自洽场景，并按实际阶段回填对应的设计记录。
 3. **视频路径（「95 分图片美学地基 × 8 秒随手拍动态」叠加，绝不二选一）**：
    - **底层严禁缩水**：动笔前必须完整走完 [aesthetic-method.md](references/aesthetic-method.md) 的造型、多层材质碰撞、1–2 件高记忆点配饰符号（随实图与方案自由变化，禁止连续复用同一配饰）、微醺妆发细节、高级现场光比与拿捏气场——**绝不因为拍视频就把人物美感和氛围稀释成两句干瘪标签**；
-   - **上层克制加动态**：在 95 分画面密度 100% 保留的前提下，再按 [video-method.md](references/video-method.md) 与 `scripts/pick_video_plan.py` 叠加 **「随手拍」** 8 秒正常 1 倍速自然运镜（快甩／快扫或状态流行进／俯拍），动作描写精炼不喧宾夺主，严禁慢动作与滑轨匀速平推。
+   - **上层克制加动态**：在 95 分画面密度 100% 保留的前提下，再按 [video-method.md](references/video-method.md) 与 `scripts/pick_video_plan.py` 组织 **「随手拍」** 默认 8 秒的自然运镜（快甩／快扫或状态流行进／俯拍），动作描写服务画面目标。单镜用 `single-shot-prompt`，多镜用 `multi-shot-prompt`，按用户已定的拍法、镜数、时长和节奏执行。
 4. **抖音公开过审与性感分寸（「两侧包稳有层次，中间留沟有张力」）**：乳头、乳晕、阴唇、穴口绝不出现也不透色；避开毫无设计感、大半个胸球快掉出来像只穿内衣的“胸快露光”廉价背心，但**绝不矫枉过正封死领口**——大方允许并鼓励用开衫半扣叠穿、方领／心形领／微 V 领／挂脖罩衫等有层次的设计自然秀出饱满事业线（乳沟）与锁骨，与修身紧裹款、露腰美腿款自由轮换；前置自拍持机手必留画外。
 
 ---
@@ -39,7 +43,7 @@ metadata:
 
 | 文件 | 用途 |
 |---|---|
-| [references/aesthetic-method.md](references/aesthetic-method.md) | 图片导演手册：读图拆动机、卖点组合、全维度反向对齐、7 槽位公式与 4 项硬核对 |
+| [references/aesthetic-method.md](references/aesthetic-method.md) | 图片导演手册：读图拆动机、卖点组合、全维度反向对齐、统一图片 Prompt 与 4 项核对 |
 | [references/video-method.md](references/video-method.md) | 视频导演手册：三大反 AI 铁律、六维正交随手拍基因库、8 秒变速时间轴写法与 4 项视频核对 |
 | [references/output-format.md](references/output-format.md) | 拍摄企划、参考分工、分张与分镜设计卡、Prompt 与成片的交付格式 |
 | [scripts/pick_refs.py](scripts/pick_refs.py) | 默认四类实图成组取样，可按缺口定向筛选 |

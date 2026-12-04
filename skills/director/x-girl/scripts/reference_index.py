@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+REFERENCE_MODE = "露点"
 FACETS = ("styling", "scene", "background", "expression", "pose", "composition", "lighting", "finish")
 EVIDENCE = {"observed", "inferred", "not_visible"}
 SCENE_CLASSES = {"室内", "室外", "车内", "场景不明"}
@@ -68,7 +69,7 @@ def facet_text(facet):
     return " ".join([*facet.get("tags", []), facet.get("observation", "")]).casefold()
 
 
-def search(records, query="", filters=None, exclude=(), limit=12, mode=None):
+def search(records, query="", filters=None, exclude=(), limit=12):
     filters = filters or {}
     if set(filters) - set(FACETS):
         raise ValueError("Unknown facet; choose " + ", ".join(FACETS))
@@ -79,14 +80,12 @@ def search(records, query="", filters=None, exclude=(), limit=12, mode=None):
         raise ValueError("State a visual intent with --query or --facet; there is no default scene")
     if limit < 1:
         raise ValueError("Limit must be positive")
-    if mode not in (None, "露点", "擦边"):
-        raise ValueError("Unknown mode; choose 露点 or 擦边")
     excluded = set(exclude)
     matches = []
     for record in records:
         if record["id"] in excluded:
             continue
-        if mode and record.get("mode") != mode:
+        if record.get("mode") != REFERENCE_MODE:
             continue
         errors = validate_visual(record)
         if errors:
@@ -114,11 +113,12 @@ def main():
     parser.add_argument("--facet", action="append", default=[], metavar="NAME=TERM")
     parser.add_argument("--exclude", action="append", default=[], help="Exclude a reference ID")
     parser.add_argument("--limit", type=int, default=12)
-    parser.add_argument("--mode", choices=["露点", "擦边"], help="Only return references recorded in this mode")
+    parser.add_argument("--mode", choices=(REFERENCE_MODE,), help="Optional legacy spelling of the active reference pool")
     parser.add_argument("--show", nargs="+", metavar="P_ID", help="Inspect full metadata for named references")
     parser.add_argument("--vocabulary", choices=FACETS, help="List actual tags in one facet")
     args = parser.parse_args()
-    records = json.loads((ROOT / "assets/references/manifest.json").read_text())
+    manifest = json.loads((ROOT / "assets/references/manifest.json").read_text())
+    records = [record for record in manifest if record.get("mode") == REFERENCE_MODE]
     try:
         if args.show:
             by_id = {row["id"]: row for row in records}
@@ -136,8 +136,9 @@ def main():
                 if not separator or name in filters:
                     raise ValueError("Use one NAME=TERM per facet")
                 filters[name] = term
-            found = search(records, args.query, filters, args.exclude, args.limit, args.mode)
-            result = {"count": len(found), "selection": "candidates-only; open originals before choosing",
+            found = search(records, args.query, filters, args.exclude, args.limit)
+            result = {"count": len(found), "reference_status": "ready" if found else "empty",
+                      "selection": "candidates-only; open originals before choosing",
                       "candidates": [{"id": row["id"], "title": row["title"], "mode": row.get("mode"), "file": row["file"],
                                       "facets": row["visual"]["facets"],
                                       "transferable_mechanism": row["visual"]["transferable_mechanism"],

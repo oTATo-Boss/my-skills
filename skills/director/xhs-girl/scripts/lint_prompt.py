@@ -19,6 +19,7 @@ BANNED_ZH = ("奶油虚化", "慢门", "光轨", "拖影", "电影感", "大片�
 BANNED_EN = ("8k", "masterpiece", "cinematic", "editorial photography", "atmospheric lighting",
              "f/1.4", "f1.4", "creamy bokeh", "bokeh", "light trails",
              "best quality", "award-winning")
+CAMERA_CHOICES = {"慢门", "光轨", "拖影", "影棚背景", "奶油虚化", "f/1.4", "f1.4", "creamy bokeh", "bokeh", "light trails"}
 FAIL_PHRASES = ("同上", "其余同上", "保持前一张", "保持原身材比例", "原身材比例", "same as above",
                 "original body proportions", "same body proportions")
 PLACEHOLDERS = (r"\{\{", r"\}\}", r"TODO", r"XXX", r"_{3,}", r"【[^】]*】", r"<[^>]*填[^>]*>")
@@ -40,8 +41,9 @@ EYES = ("眼", "视线", "直视", "看向", "望向", "抬眼", "斜睨", "gaze
 
 def negated(text, start, english):
     window = text[max(0, start - 12):start].lower()
+    clause = re.split(r"[。！？；.!?;\n]", window)[-1]
     marks = NEGATION_EN if english else NEGATION_ZH
-    return any(mark in window for mark in marks)
+    return any(mark in clause for mark in marks)
 
 
 def find_banned(text):
@@ -75,9 +77,13 @@ def measure(text):
 
 def lint(text):
     fails, warns = [], []
-    banned = find_banned(text)
+    hits = find_banned(text)
+    banned = [term for term in hits if term not in CAMERA_CHOICES]
     if banned:
         fails.append("禁用词或 AI 味写法未删除：" + "、".join(banned))
+    camera = [term for term in hits if term in CAMERA_CHOICES]
+    if camera:
+        warns.append("核对摄影效果是否为用户指定：" + "、".join(camera))
     phrases = [p for p in FAIL_PHRASES if p.lower() in text.lower()]
     if phrases:
         fails.append("不自包含或越界的身材写法：" + "、".join(phrases))

@@ -82,8 +82,6 @@ def draw(records, rng, exclude=(), scenes=(), *, role="主参考", anchor=None, 
         if row["id"] not in used and eligible(row, role)
         and (not allowed_scenes or scene_class(row) in allowed_scenes)
     ]
-    if not pool and role in ("主参考", "环境参考"):
-        raise ValueError(f"没有可选的{role}，请检查 --exclude 或 --scene")
     rng.shuffle(pool)
     anchor_scene = scene_class(anchor_record) if anchor_record else None
     if anchor_scene and role != "主参考":
@@ -117,20 +115,25 @@ def main():
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
     rng = random.Random(seed)
     targeted = args.role is not None or args.anchor is not None or args.limit is not None
+    role = args.role or "主参考"
+    limit = args.limit if args.limit is not None else 1
     try:
         if targeted:
-            picks = draw(records, rng, args.exclude, scenes=args.scene, role=args.role or "主参考",
-                         anchor=args.anchor, limit=args.limit if args.limit is not None else 1)
+            picks = draw(records, rng, args.exclude, scenes=args.scene, role=role, anchor=args.anchor, limit=limit)
         else:
             picks = draw_group(records, rng, args.exclude, scenes=args.scene)
     except ValueError as exc:
         parser.error(str(exc))
     picked_roles = {pick["role"] for pick in picks}
-    missing_roles = [] if targeted else [role for role in GROUP_ROLES if role not in picked_roles]
+    expected_roles = (role,) if targeted else GROUP_ROLES
+    missing_roles = [role for role in expected_roles if role not in picked_roles]
+    expected_count = limit if targeted else len(GROUP_ROLES)
+    status = "ready" if len(picks) == expected_count else "partial" if picks else "empty"
     first_step = ("逐张打开 file，判断能否落实到指定职责，同时保留已确认的画面条件。" if targeted else
                   "逐张打开所有 file。看完这轮候选再定画面中心，参考顺序只表示取材分工。")
     print(json.dumps({
         "seed": seed,
+        "reference_status": status,
         "next_steps": [
             first_step,
             "给每张留用图写出实际改变的设计决定。冲突或缺少证据时，用 --role 和 --exclude 补查对应职责。",

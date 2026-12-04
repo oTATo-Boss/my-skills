@@ -98,6 +98,7 @@ def check_assets_and_cli() -> list[str]:
         ("pick_refs.py", [], 4),
         ("pick_refs.py", ["--limit", "2"], 4),
         ("pick_refs.py", ["--role", "造型参考"], 1),
+        ("pick_refs.py", ["--role", "造型参考", "--query", "测试无匹配__20261204"], 0),
         ("pick_video_plan.py", [], 4),
         ("pick_video_plan.py", ["--plans", "2", "--refs", "2"], 4),
         ("pick_video_plan.py", ["--refs", "0"], 0),
@@ -126,13 +127,38 @@ def check_assets_and_cli() -> list[str]:
                 not pathlib.Path(ref["file"]).is_file() for ref in references
             ):
                 errors.append(f"{script_name}: default references must be distinct local images")
-        if args[:1] == ["--role"] and [ref.get("role") for ref in references] != [args[1]]:
+        if args[:1] == ["--role"] and expected and [ref.get("role") for ref in references] != [args[1]]:
             errors.append(f"{script_name}: targeted draw should return only {args[1]}")
+        if "--query" in args and (pools.get("reference_status") != "empty" or pools.get("missing_roles") != [args[1]]):
+            errors.append(f"{script_name}: an empty targeted draw should report its missing role")
+    return errors
+
+
+def check_prompt_formats() -> list[str]:
+    errors: list[str] = []
+    checker = ROOT / "scripts" / "lint_prompt.py"
+    body = (
+        "朋友在宽阔的室内过道用手机拍摄，依照指定的机位高举手机。人物沿可见路径自然走两步，"
+        "到窗侧停下来，侧身整理外套并抬眼看向朋友所在的镜头。左侧窗光照亮脸、衣领和手背，"
+        "背景保留可辨的门框与墙面，远处自然减弱。浅色短外套叠穿深灰内搭，袖口与窗光有明暗层次。"
+        "拍摄者让出人物走动的路线，人在停下时取景也随之稳定。衣服宽松处随着转身自然移动，"
+        "脸部保留清楚的自然表情，拍摄者根据人物的视线小幅调整取景。鞋底踩到地面与抬眼的先后清晰，"
+        "使用自然光和正常的环境曝光，保留窗户的形状和两侧墙面不同的受光。"
+    )
+    cases = (
+        ("single", "【视频梗概】\n8秒随手拍，全程单镜头。\n【参考素材】\n无。\n【内容】\n0–8：" + body),
+        ("multi", "【视频梗概】\n8秒随手拍。\n【影片质感】\n手机自然光。\n【素材锁定】\n场景：室内过道。\n角色：成年人物。\n道具：无。\n【分镜】\n镜头01｜0—4秒\n0—4秒：" + body + "\n镜头02｜4—8秒\n4—8秒：转向门边并看向镜头。"),
+    )
+    for name, prompt in cases:
+        result = subprocess.run([sys.executable, str(checker), "--mode", "video", "-"],
+                                input=prompt, capture_output=True, text=True, check=False)
+        if result.returncode:
+            errors.append(f"{name} template with user-selected camera: {result.stdout.strip()}")
     return errors
 
 
 def main() -> int:
-    errors = check_versions() + check_links() + check_assets_and_cli()
+    errors = check_versions() + check_links() + check_assets_and_cli() + check_prompt_formats()
     if errors:
         print("dy-girl consistency check FAILED:")
         for e in errors:

@@ -140,7 +140,18 @@ def main():
     for pick in picks:
         pools[POOL_KEYS[pick["pool"]]].append(pick)
     picked_roles = {pick.get("role") for pick in picks}
-    out["missing_roles"] = [role for role in ROLES if role not in picked_roles] if group else []
+    if group:
+        expected_roles = tuple(ROLES)
+        expected_count = len(expected_roles)
+    else:
+        expected_roles = (args.role,) if args.role and limit else ()
+        expected_count = limit * len(pools) if args.limit is not None and not args.role else limit
+    if expected_count == 0:
+        status = "skipped"
+    else:
+        status = "ready" if len(picks) == expected_count else "partial" if picks else "empty"
+    out["reference_status"] = status
+    out["missing_roles"] = [role for role in expected_roles if role not in picked_roles]
     out["references"] = picks
     out.update(pools)
     print(json.dumps(out, ensure_ascii=False, indent=2))

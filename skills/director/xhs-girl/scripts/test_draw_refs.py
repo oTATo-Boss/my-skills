@@ -66,12 +66,19 @@ class DrawRefsTests(unittest.TestCase):
                 picks = self.engine.draw(rows, random.Random(seed), role=role, anchor="R01")
                 self.assertEqual([p["id"] for p in picks], ["R03"])
 
-    def test_exclude_is_respected_and_empty_pool_fails(self):
+    def test_exclude_is_respected_and_empty_pool_returns_no_candidates(self):
         rows = [record("R01"), record("R02")]
         picks = self.engine.draw(rows, random.Random(3), exclude=["R01"])
         self.assertNotIn("R01", [p["id"] for p in picks])
-        with self.assertRaises(ValueError):
-            self.engine.draw(rows, random.Random(3), exclude=["R01", "R02"])
+        self.assertEqual(self.engine.draw(rows, random.Random(3), exclude=["R01", "R02"]), [])
+
+    def test_cli_reports_all_missing_roles_without_failing(self):
+        rows = json.loads((ENGINE.resolve().parents[1] / "assets/reference-covers/manifest.json").read_text())
+        exclusions = [arg for row in rows for arg in ("--exclude", row["id"])]
+        result = json.loads(subprocess.check_output([sys.executable, str(ENGINE), "--seed", "7", *exclusions], text=True))
+        self.assertEqual(result["reference_status"], "empty")
+        self.assertEqual(result["references"], [])
+        self.assertEqual(set(result["missing_roles"]), {"环境参考", "造型参考", "姿态表情参考", "光影质感参考"})
 
     def test_same_seed_repeats_and_draws_vary(self):
         rows = [record(f"R{i:02d}") for i in range(1, 30)]

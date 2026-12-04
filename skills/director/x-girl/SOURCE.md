@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 本地开发／维护目录 `skills/director/x-girl`；当前维护仓库 https://github.com/oTATo-Boss/my-skills
-- version: 6.4.0
+- version: 6.5.0
 - author: oTATo-Boss（用户本人）；2026-10-30 在当前对话明确确认本人制作，Agent 辅助编写／整理。
 - license: MIT
 - collected_at: unknown；没有可靠安装／导入日期。
@@ -16,6 +16,8 @@
 - 开发目录与本机安装目录保留独立实体副本，来源资料按项目约定同步。
 
 ## 版本记录
+
+- 2026-12-04，v6.5.0 抽样与定向检索使用同一活动图库，退役旧的非露骨模式入口，保留原资料与版本历史。采用统一图片 Prompt、单镜和多镜模板，以及空结果提示。
 
 - 2026-12-04，v6.4.0 零输入按环境、造型、姿态表情和光影质感取一组实图。看完整组再定方案，保留定向角色、参考档位、排除条件和组内动作取样。
 

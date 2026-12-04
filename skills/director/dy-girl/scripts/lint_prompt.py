@@ -17,17 +17,18 @@ NEGATION_EN = ("no ", "zero ", "without ", "avoid ", "not ", "never ")
 
 BANNED_IMAGE_ZH = ("奶油虚化", "慢门", "光轨", "拖影", "电影感", "大片感",
                    "杰作", "8K", "8k", "冷白荧光", "影棚背景")
-# Hard-fail slow-mo / cinematic rail terms for video
-VIDEO_HARD_BANNED_ZH = ("慢动作", "慢镜头", "升格慢放", "电影感", "大片感", "匀速上移", "匀速平推", "奶油虚化", "影棚背景", "杰作", "8K", "8k")
-# Soft-warn words in video: allowed occasionally for breathing, but warn if overused for actions
-VIDEO_SOFT_WARN_ZH = ("缓缓", "慢慢", "缓慢", "轻柔地")
+VIDEO_HARD_BANNED_ZH = ("电影感", "大片感", "奶油虚化", "影棚背景", "杰作", "8K", "8k")
+VIDEO_STYLE_WARN_ZH = ("慢动作", "慢镜头", "升格慢放", "匀速上移", "匀速平推", "缓缓", "慢慢", "缓慢", "轻柔地")
+VIDEO_STYLE_WARN_EN = ("slow motion", "slow-mo")
 
 BANNED_EN = ("8k", "masterpiece", "cinematic", "editorial photography", "atmospheric lighting",
              "f/1.4", "f1.4", "creamy bokeh", "bokeh", "light trails",
              "best quality", "award-winning", "slow motion", "slow-mo")
+CAMERA_CHOICES = {"慢门", "光轨", "拖影", "影棚背景", "奶油虚化", "f/1.4", "f1.4", "creamy bokeh", "bokeh", "light trails"}
 FAIL_PHRASES = ("同上", "其余同上", "保持前一张", "保持原身材比例", "原身材比例", "same as above",
                 "original body proportions", "same body proportions")
 LONG_ARM_PHRASES = ("手臂高举", "高举手机", "前臂伸向画", "手臂伸向画")
+FRONT_SELFIE = re.compile(r"前置[^。；\n]{0,8}自拍|自拍[^。；\n]{0,8}前置|front(?:-facing)? camera selfie", re.IGNORECASE)
 IMAGE_PLACEHOLDERS = (r"\{\{", r"\}\}", r"TODO", r"XXX", r"_{3,}", r"【[^】]*】", r"<[^>]*填[^>]*>")
 VIDEO_PLACEHOLDERS = (r"\{\{", r"\}\}", r"TODO", r"XXX", r"_{3,}", r"<[^>]*填[^>]*>")
 VAGUE_ZH = ("精致妆容", "穿着漂亮", "氛围感", "高级感", "微笑看镜头", "美丽的", "完美身材")
@@ -77,6 +78,19 @@ def has_any(text, words):
     return any(word.lower() in lower for word in words)
 
 
+def front_selfie_arm_hits(text):
+    return find_terms(text, LONG_ARM_PHRASES) if FRONT_SELFIE.search(text) else []
+
+
+def check_style_terms(hits, fails, warns):
+    banned = [term for term in hits if term not in CAMERA_CHOICES]
+    camera = [term for term in hits if term in CAMERA_CHOICES]
+    if banned:
+        fails.append("禁用词或 AI 味写法未删除：" + "、".join(banned))
+    if camera:
+        warns.append("核对摄影效果是否为用户指定：" + "、".join(camera))
+
+
 def is_allowed_video_bracket(tag):
     inner = tag[1:-1].strip()
     if inner in {"视频梗概", "参考素材", "内容", "影片质感", "素材锁定", "分镜", "30秒分镜"}:
@@ -101,13 +115,11 @@ def measure(text, mode="image"):
 
 def lint_image(text):
     fails, warns = [], []
-    banned = find_terms(text, BANNED_IMAGE_ZH, BANNED_EN)
-    if banned:
-        fails.append("禁用词或 AI 味写法未删除：" + "、".join(banned))
+    check_style_terms(find_terms(text, BANNED_IMAGE_ZH, BANNED_EN), fails, warns)
     phrases = [p for p in FAIL_PHRASES if p.lower() in text.lower()]
     if phrases:
         fails.append("不自包含或越界的身材写法：" + "、".join(phrases))
-    arm_hits = [p for p in LONG_ARM_PHRASES if p in text and not negated(text, text.find(p), False)]
+    arm_hits = front_selfie_arm_hits(text)
     if arm_hits:
         fails.append("前置自拍禁止描写伸入画面的长臂：" + "、".join(arm_hits))
     marks = [p for p in IMAGE_PLACEHOLDERS if re.search(p, text)]
@@ -135,30 +147,31 @@ def lint_image(text):
 
 def lint_video(text):
     fails, warns = [], []
-    banned = find_terms(text, VIDEO_HARD_BANNED_ZH, BANNED_EN)
-    if banned:
-        fails.append("禁用词或慢动作／电影慢摇词未删除：" + "、".join(banned))
-    soft_slow = find_terms(text, VIDEO_SOFT_WARN_ZH)
+    terms = find_terms(text, VIDEO_HARD_BANNED_ZH, tuple(term for term in BANNED_EN if term not in VIDEO_STYLE_WARN_EN))
+    check_style_terms(terms, fails, warns)
+    soft_slow = find_terms(text, VIDEO_STYLE_WARN_ZH, VIDEO_STYLE_WARN_EN)
     if soft_slow:
-        warns.append("发现慢节奏修饰词（" + "、".join(soft_slow) + "）：请确认未用于主体动作，以免触发 AI 慢动作")
+        warns.append("发现节奏或运镜词（" + "、".join(soft_slow) + "）：核对是否符合本次指定拍法")
     phrases = [p for p in FAIL_PHRASES if p.lower() in text.lower()]
     if phrases:
         fails.append("不自包含或越界的身材写法：" + "、".join(phrases))
-    arm_hits = [p for p in LONG_ARM_PHRASES if p in text and not negated(text, text.find(p), False)]
+    arm_hits = front_selfie_arm_hits(text)
     if arm_hits:
         fails.append("前置自拍禁止描写伸入画面的长臂：" + "、".join(arm_hits))
     if "随手拍" not in text:
-        fails.append("视频提示词必须显式包含「随手拍」关键词，以唤醒真实手机原生录屏质感")
+        warns.append("若本次采用随手拍风格，建议在提示词中写明")
     marks = [p for p in VIDEO_PLACEHOLDERS if re.search(p, text)]
     extra_brackets = [m for m in re.findall(r"【[^】]*】", text) if not is_allowed_video_bracket(m)]
     if marks or extra_brackets:
         fails.append("残留占位符或未替换模板标记：" + "、".join(extra_brackets or ["占位符"]))
-    if not re.search(r"@[^\s：:，,）)]+\.[A-Za-z0-9]+", text):
+    single_without_assets = re.search(r"【参考素材】\s*无[。.]?\s*(?=【内容】|$)", text)
+    multi_without_assets = all(label in text for label in ("素材锁定", "场景：", "角色：", "道具："))
+    if not (single_without_assets or multi_without_assets or re.search(r"@[^\s：:，,）)]+\.[A-Za-z0-9]+", text)):
         fails.append("缺少真实参考素材引用（如 @文件名.png）")
     # Support -, –, — (em-dash used by multi-shot-prompt), ~, 至, 到
-    segments = re.findall(r"\d+(?:\.\d+)?\s*[—–\-~至到]\s*\d+(?:\.\d+)?\s*秒", text)
-    if len(segments) < 2:
-        fails.append("缺少连续时间轴分段（至少写出 2 段以上如 0–1.5秒、1.5–8秒 或 0—2秒 的时间推进）")
+    segments = re.findall(r"\d+(?:\.\d+)?\s*[—–\-~至到]\s*\d+(?:\.\d+)?\s*(?:秒|(?=[:：]))", text)
+    if not segments:
+        fails.append("缺少时间轴，例如 0–8秒 或 0–8：")
     lang, size, (low, high) = measure(text, "video")
     unit = "词" if lang == "en" else "字"
     if size < low * 0.75 or size > high * 1.3:

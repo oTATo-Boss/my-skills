@@ -28,7 +28,7 @@ python3 scripts/reference_index.py --vocabulary lighting
 python3 scripts/reference_index.py --facet scene=室外 --limit 12
 python3 scripts/reference_index.py --facet lighting=直闪 --limit 8
 python3 scripts/reference_index.py --query '镜' --limit 8
-python3 scripts/reference_index.py --show P011 P027 P094
+python3 scripts/reference_index.py --show P102 P103 P104
 ```
 
 这是对已审阅文字的关键词检索，不是图像向量搜索或审美评分。不同维度分别检索，才能找到"这张借光、另一张借表情"的候选；不要把条件全绑在一次查询上，最后只剩一张整图可照抄。

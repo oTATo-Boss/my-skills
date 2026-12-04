@@ -2,7 +2,7 @@
 name: x-girl
 description: "Use to design or review adult beauty photos and videos with a high-fashion blogger aesthetic. Develops one detailed design grounded in eight facets of visual reference, from styling and performance to framing, lighting, and finish. For video, designs private person-to-person moments and their shots. Delivers a shooting plan, reference breakdown, shot design, and self-contained prompts (with a shot list for video)."
 metadata:
-  version: "6.4.0"
+  version: "6.5.0"
 ---
 
 # 成人美女创作指导
@@ -46,10 +46,14 @@ metadata:
 
 ## 按产物与输入选择路径
 
+指定拍法、设备、机位和镜头数优先。单镜与多镜按[对应视频模板](references/output-format.md#视频-prompt)编写。
+
+取材返回 `reference_status=partial` 时保留已找到的图，按 `missing_roles` 补缺；`empty` 表示当前筛选无结果。保留用户锁定项，调整未锁定的筛选或标记参考缺口；依赖该参考的复拍或身份任务须先解决缺口。
+
 先确定图片、视频、造型或审阅／局部任务，写一句每张或每镜的画面目标。视频先读[视频方法](references/video-motion.md)，把已有首帧、人物、造型、场景和拍法锁定后再设计动态。没有具体方向时暂记产物和表达范围，打开实图后确定目标。
 
 - **有明确方向或参考。** 先核对用户参考，用 `python3 scripts/reference_index.py --query 关键词` 或 `--facet 维度=关键词` 为缺口定向找图，按脚本给出的相对本包路径打开原图。用户参考已够时直接深化，局部或审阅按现有画面和锁定项执行。
-- **只有「出片」或「做个视频」。** 从本 Skill 根目录运行 `python3 scripts/draw_refs.py --mode 露点`，一次取环境、造型、姿态表情、光影质感四类候选。先打开整组原图，再组合成立的关系，确定场景、拍摄关系与画面中心。每张留用图都要改变一个可见的设计决定。需要补图时用 `--role` 指定职责、`--exclude 图号` 跳过已看图；用 `--limit` 控制定向取样数量。补分张动作与机位可用 `--role 组内动作补充 --anchor 图号`。视频在整合实图后按视频方法设计时间轴。
+- **只有「出片」或「做个视频」。** 从本 Skill 根目录运行 `python3 scripts/draw_refs.py`，一次取环境、造型、姿态表情、光影质感四类候选。先打开整组原图，再组合成立的关系，确定场景、拍摄关系与画面中心。每张留用图都要改变一个可见的设计决定。需要补图时用 `--role` 指定职责、`--exclude 图号` 跳过已看图；用 `--limit` 控制定向取样数量。补分张动作与机位可用 `--role 组内动作补充 --anchor 图号`。视频在整合实图后按视频方法设计时间轴。
 
 参考足够时直接做设计。同一维度可以继续比较或组合多张。明确需要一批候选时再传 `--limit`。无匹配时调整筛选或明记缺口。两条路径都汇入下面的八维设计流程。每张或每镜先写画面目标，再将选中的关系、主要设计决定及可见验收条件落在[分张参数表](references/design-card.md)。Prompt 原句和实际成片按[逐图核对](references/director-method.md#逐图核对)回填同一份记录。
 
@@ -60,7 +64,7 @@ metadata:
 2. **八个维度都要有实际查看且用上的参考**：妆造、场景、背景、表情、动作、构图、光影、质感。同一张图可以支撑多个维度，一个维度也可以结合多张。逐图写明可见关系及落到本方案的决定。暂缺证据时先按缺口补查，仍无合适依据就标明缺口和原创补足。人物身份图单列。
 3. 在同一方案中整合所借特征，细化妆造、表情、支撑与持机、空间锚点、光源及成像；四条质感地板（主色、材质对比、光比、光落点）与裁切规则见[网黄质感公式](references/finish-formulas.md)第八、九节。参考[造型库](references/lookbook.md)、[创作方向](references/direction-core.md)与[图片创作](references/stills.md)作设计辅助。
 4. 同一组默认同地点、同时间、同主光、同妆造与后期；靠观看距离、机位和动作事件展开。复用现场两三处环境锚点，没有镜子、桌面等资源时调整拍法，不为迁就类型擅自换地点。
-5. 从已经成立的画面关系写 Prompt：按[输出格式](references/output-format.md)的八点顺序，把七个画面字段逐项写成一段自包含文字。
+5. 从已经成立的画面关系写 Prompt：按[统一图片 Prompt](references/output-format.md#图片-prompt)的篇幅与顺序写成自包含文字。视频按实际镜数用对应模板。
 6. 有成片先按[创作自查](checklists/creative-review.md#按设计审片)检查选定的画面关系是否兑现、小图是否吸引人，淘汰虽满足单项却组合常规或失去设计中心的结果；在已授权范围内针对首要问题调整。
 
 **只出造型方案或造型板：**
@@ -96,7 +100,7 @@ metadata:
 | 高级名媛／擦边网红级造型语言、廓形／领口／露肤／配饰、露点递出 | [造型库](references/lookbook.md)（必读） |
 | 先好看再骚、氛围、骚四变量、人设、造型设计、场景、网黄质感、表演关系、美感、尺度 | [创作方向](references/direction-core.md)（必读） |
 | 人设气质、服装原料、正反例、禁用清单、氛围方向与状态 | [风格库](references/style-library.md)（必读） |
-| 执行公式：三档向量×四轴、质感地板、裁切、220–480 字高密度 7 槽位模板 | [网黄质感公式](references/finish-formulas.md)（完整原创必读） |
+| 执行公式：三档向量×四轴、质感地板、裁切、统一图片 Prompt | [网黄质感公式](references/finish-formulas.md)（完整原创必读） |
 | 内部八字段参数、字段填写与反套路自检 | [分张参数表](references/design-card.md)（必读） |
 | 对外四部分交付、按请求裁剪、Prompt 写法 | [输出格式](references/output-format.md)（必读） |
 | 八维取材、先定为什么好看、把目标写成可验收条件、逐图核对 | [导演方法](references/director-method.md)（完整原创必读） |
@@ -109,11 +113,11 @@ metadata:
 
 福利姬内核、造型库、创作方向、风格库、分张参数表和输出格式是必读，完整原创另加导演方法与网黄质感公式，其余按问题取一份到两份；不要为了完整而全部加载，也不要把参考里的默认值当成用户没说的硬指标。
 
-自有参考共 465 张（P001–P465，擦边批 P001–P101、露点批 P102–P465）。按[参考导航](references/reference-library.md)找素材并打开原图核对。检索用 `python3 scripts/reference_index.py`（可按 `--mode 露点/擦边` 收窄），图号总览见[参考库](assets/references/README.md)。
+自有参考资料共 465 张。运行入口仅从当前档案标记的 199 张活动参考中抽样和检索。按[参考导航](references/reference-library.md)查找并打开原图核对。
 
 ## 与其他 Skill 的分工
 
-- 提示词默认由本 Skill 按[输出格式](references/output-format.md)直接写出；用户指定其他提示词 Skill 时，按其完整格式转写，七个画面字段逐项不漏。
+- 提示词默认由本 Skill 按[输出格式](references/output-format.md)直接写出；用户指定其他提示词 Skill 时，按其完整格式转写，保留本次有效的画面字段。
 - 模型选择、素材映射、生成执行：交给对应的执行 Skill。
 - 本 Skill 负责：这样拍好不好、为什么、怎么调，以及对外交付企划、参考分工、分张设计与完整 Prompt。
 - [分张参数表](references/design-card.md)作为内部工作单统筹画面字段，视频另附[镜头表](references/design-card.md#视频设计与交接)。

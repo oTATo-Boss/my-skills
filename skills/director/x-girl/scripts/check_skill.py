@@ -141,7 +141,7 @@ def check_assets_and_cli() -> list[str]:
         return errors
     for args, expected in (([], 4), (["--limit", "5"], 5), (["--role", "光影质感参考"], 1)):
         res = subprocess.run(
-            [sys.executable, str(drawer), "--mode", "露点", "--seed", "7", *args],
+            [sys.executable, str(drawer), "--seed", "7", *args],
             capture_output=True, text=True, check=False,
         )
         if res.returncode != 0:
@@ -156,6 +156,20 @@ def check_assets_and_cli() -> list[str]:
             errors.append("draw_refs.py: missing distinct default reference roles")
         if args[:1] == ["--role"] and [ref["role"] for ref in refs] != [args[1]]:
             errors.append(f"draw_refs.py: targeted draw should return only {args[1]}")
+    if manifest.exists():
+        records = json.loads(manifest.read_text())
+        excluded = [arg for record in records if record.get("mode") == "露点" for arg in ("--exclude", record["id"])]
+        empty = subprocess.run([sys.executable, str(drawer), "--seed", "7", *excluded], capture_output=True, text=True)
+        if empty.returncode or json.loads(empty.stdout).get("reference_status") != "empty":
+            errors.append("draw_refs.py: a fully excluded pool must return reference_status=empty")
+    for path in (drawer, ref_script):
+        if not path.exists():
+            continue
+        args = ["--query", "镜"] if path == ref_script else []
+        alternate = subprocess.run([sys.executable, str(path), "--mode", "擦边", *args],
+                                   capture_output=True, text=True, check=False)
+        if alternate.returncode != 2:
+            errors.append(f"{path.name}: retired mode is still callable")
     return errors
 
 

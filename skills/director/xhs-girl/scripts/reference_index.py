@@ -132,7 +132,8 @@ def main():
                     raise ValueError("Use one NAME=TERM per facet")
                 filters[name] = term
             found = search(records, args.query, filters, args.exclude, args.limit)
-            result = {"count": len(found), "selection": "candidates-only; open originals before choosing",
+            result = {"count": len(found), "reference_status": "ready" if found else "empty",
+                      "selection": "candidates-only; open originals before choosing",
                       "candidates": [{"id": row["id"], "title": row["title"], "file": row["file"],
                                       "facets": row["visual"]["facets"],
                                       "transferable_mechanism": row["visual"]["transferable_mechanism"],

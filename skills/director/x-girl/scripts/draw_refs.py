@@ -1,9 +1,9 @@
 """Draw real library references from x-girl for zero-input or fresh-direction briefs.
 
 Run from the skill root:
-    python3 scripts/draw_refs.py --mode 擦边 --no-cute
-    python3 scripts/draw_refs.py --mode 擦边 --no-cute --seed 7
-    python3 scripts/draw_refs.py --role 组内动作补充 --anchor P007 --exclude P008
+    python3 scripts/draw_refs.py
+    python3 scripts/draw_refs.py --no-cute --seed 7
+    python3 scripts/draw_refs.py --role 组内动作补充 --exclude P200
 
 Library images are for analysis only and are never uploaded to the image generator.
 """
@@ -13,6 +13,7 @@ from pathlib import Path
 import random
 
 ROOT = Path(__file__).resolve().parents[1]
+REFERENCE_MODE = "露点"
 
 CUTE_KEYWORDS = (
     "兔耳",
@@ -90,12 +91,12 @@ def describe(record, role):
     }
 
 
-def draw(records, rng, mode="擦边", exclude=(), excluded_tags=(), *,
+def draw(records, rng, exclude=(), excluded_tags=(), *,
          role="主姿态与穿搭参考", anchor=None, limit=1):
     if limit < 1:
         raise ValueError("--limit must be positive")
     used = set(exclude)
-    anchor_record = next((row for row in records if row["id"] == anchor), None) if anchor else None
+    anchor_record = next((row for row in records if row["id"] == anchor and row.get("mode") == REFERENCE_MODE), None) if anchor else None
     if anchor and anchor_record is None:
         raise ValueError(f"Unknown anchor: {anchor}")
     if anchor_record:
@@ -103,11 +104,9 @@ def draw(records, rng, mode="擦边", exclude=(), excluded_tags=(), *,
     required = ROLES[role][0]
     pool = [
         row for row in records
-        if row.get("mode") == mode and row["id"] not in used
+        if row.get("mode") == REFERENCE_MODE and row["id"] not in used
         and not has_excluded_tag(row, excluded_tags) and visible(row, required)
     ]
-    if not pool and role == "主姿态与穿搭参考":
-        raise ValueError("No eligible primary reference; relax --exclude or --exclude-tag")
     rng.shuffle(pool)
     if anchor_record and role == "组内动作补充":
         anchor_tags = set(anchor_record["visual"]["facets"]["composition"]["tags"])
@@ -115,11 +114,11 @@ def draw(records, rng, mode="擦边", exclude=(), excluded_tags=(), *,
     return [describe(row, role) for row in pool[:limit]]
 
 
-def draw_group(records, rng, mode, exclude, excluded_tags):
+def draw_group(records, rng, exclude, excluded_tags):
     used = set(exclude)
     picks = []
     for role in GROUP_ROLES:
-        selected = draw(records, rng, mode, used, excluded_tags, role=role)
+        selected = draw(records, rng, used, excluded_tags, role=role)
         picks.extend(selected)
         used.update(pick["id"] for pick in selected)
     return picks
@@ -129,7 +128,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--mode", choices=("擦边", "露点"), default="擦边", help="Reference mode (default: 擦边)")
+    parser.add_argument("--mode", choices=(REFERENCE_MODE,), default=REFERENCE_MODE, help="Optional legacy spelling of the active reference pool")
     parser.add_argument("--seed", type=int, help="Repeat a previous draw")
     parser.add_argument("--exclude", action="append", default=[], metavar="P_ID", help="Skip a reference ID; repeatable")
     parser.add_argument("--exclude-tag", action="append", default=[], metavar="TAG", help="Exclude records matching tag/text; repeatable")
@@ -147,17 +146,20 @@ def main():
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
     rng = random.Random(seed)
     targeted = args.role is not None or args.anchor is not None or args.limit is not None
+    role = args.role or "主姿态与穿搭参考"
+    limit = args.limit if args.limit is not None else 1
     try:
         if targeted:
-            picks = draw(records, rng, args.mode, args.exclude, excluded_tags,
-                         role=args.role or "主姿态与穿搭参考", anchor=args.anchor,
-                         limit=args.limit if args.limit is not None else 1)
+            picks = draw(records, rng, args.exclude, excluded_tags, role=role, anchor=args.anchor, limit=limit)
         else:
-            picks = draw_group(records, rng, args.mode, args.exclude, excluded_tags)
+            picks = draw_group(records, rng, args.exclude, excluded_tags)
     except ValueError as exc:
         parser.error(str(exc))
 
     picked_roles = {pick["role"] for pick in picks}
+    expected_roles = (role,) if targeted else GROUP_ROLES
+    expected_count = limit if targeted else len(GROUP_ROLES)
+    status = "ready" if len(picks) == expected_count else "partial" if picks else "empty"
     first_step = ("逐张打开返回的 file，核对指定职责和已有的画面锁定项。" if targeted else
                   "逐张打开整组 file，看完再定画面中心。参考顺序只表示分工。")
     print(
@@ -165,8 +167,9 @@ def main():
             {
                 "seed": seed,
                 "mode": args.mode,
+                "reference_status": status,
                 "no_cute": args.no_cute,
-                "missing_roles": [] if targeted else [role for role in GROUP_ROLES if role not in picked_roles],
+                "missing_roles": [role for role in expected_roles if role not in picked_roles],
                 "next_steps": [
                     first_step,
                     "每张留用图写出实际改变的设计决定。用 --role 补职责，--exclude 跳过已看图。",
