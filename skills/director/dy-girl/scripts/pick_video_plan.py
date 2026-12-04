@@ -2,7 +2,7 @@
 """Draw curated dy-girl visual references AND physical candid-video camera/rhythm anchors.
 
 Usage:
-    python3 scripts/pick_video_plan.py [--query KEYWORD] [--plans 3] [--refs 5] [--seed INT]
+    python3 scripts/pick_video_plan.py [--query KEYWORD] [--plans 3] [--refs N] [--seed INT]
 
 Rules:
 - NO hardcoded wardrobe/accessory "safe answers": styling, accessories, and rich poses MUST be
@@ -120,26 +120,24 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--query", default="", help="Optional keyword passed to pick_refs.py")
     parser.add_argument("--plans", type=int, default=3, help="Number of orthogonal video plans to draw")
-    parser.add_argument("--refs", type=int, default=5, help="Per-pool reference image count")
+    parser.add_argument("--refs", type=int, help="Explicit candidates per pool. Omit to fetch the next single reference; use 0 for plans only")
     parser.add_argument("--seed", type=int, default=None, help="Optional RNG seed")
     args = parser.parse_args()
+    if args.refs is not None and args.refs < 0:
+        parser.error("--refs must be nonnegative")
 
     seed = args.seed if args.seed is not None else random.SystemRandom().randint(1, 999_999_999)
     rng = random.Random(seed)
 
-    pick_cmd = [
-        sys.executable,
-        str(ROOT / "scripts" / "pick_refs.py"),
-        "--limit",
-        str(args.refs),
-        "--seed",
-        str(seed),
-    ]
-    if args.query:
-        pick_cmd.extend(["--query", args.query])
-
-    res = subprocess.run(pick_cmd, capture_output=True, text=True, check=True)
-    ref_data = json.loads(res.stdout)
+    ref_data = {}
+    if args.refs != 0:
+        pick_cmd = [sys.executable, str(ROOT / "scripts" / "pick_refs.py"), "--seed", str(seed)]
+        if args.refs is not None:
+            pick_cmd.extend(["--limit", str(args.refs)])
+        if args.query:
+            pick_cmd.extend(["--query", args.query])
+        res = subprocess.run(pick_cmd, capture_output=True, text=True, check=True)
+        ref_data = json.loads(res.stdout)
 
     k = max(1, min(args.plans, len(ARCHETYPES)))
     chosen_archetypes = rng.sample(ARCHETYPES, k)
@@ -173,7 +171,7 @@ def main() -> int:
         "seed": seed,
         "director_guide": str(ROOT / "references" / "video-method.md"),
         "hard_rules": [
-            "禁止「安全高分标准答案」：不要从任何预设模板抄衣服/配饰/动作！必须先用读图工具打开下方实图，直接从实图里学习具体穿搭层次、配饰、身体重心与丰富姿态（跪坐、低蹲、侧卧、俯趴、抱腿、倚靠等）。",
+            "禁止「安全高分标准答案」：不要从任何预设模板抄衣服/配饰/动作！先打开本次适用的用户参考或库图，直接从实图里学习具体穿搭层次、配饰、身体重心与丰富姿态（跪坐、低蹲、侧卧、俯趴、抱腿、倚靠等）。",
             "胸部露肤分寸：可以露事业线（乳沟），但整个胸球不能露得太狠（胸部主体必须被衣物稳妥包裹支撑，R2V 严禁写敞开开衫+蕾丝吊带/蕾丝抹胸）。",
             "物理常识：室内（卧室/客厅/衣帽间/过道）绝不拍「走路」；「边走边拍」只用于户外街景/海边/林荫道。",
             "提示词显式带「随手拍」关键词，默认 8 秒（6–12 秒可调），正常 1 倍速，严禁慢动作与匀速滑轨平推。",

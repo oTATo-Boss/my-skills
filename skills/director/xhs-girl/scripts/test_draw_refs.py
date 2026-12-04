@@ -24,12 +24,20 @@ class DrawRefsTests(unittest.TestCase):
         self.engine = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.engine)
 
-    def test_draw_returns_distinct_roles_with_paths(self):
+    def test_default_returns_next_primary_only(self):
         rows = [record(f"R{i:02d}") for i in range(1, 9)]
         picks = self.engine.draw(rows, random.Random(1))
-        self.assertEqual([p["role"] for p in picks], list(self.engine.ROLES))
-        self.assertEqual(len({p["id"] for p in picks}), len(picks))
-        self.assertTrue(all(p["file"].endswith(".jpg") for p in picks))
+        self.assertEqual([p["role"] for p in picks], ["主参考"])
+        self.assertTrue(picks[0]["file"].endswith(".jpg"))
+
+    def test_explicit_batch_can_exceed_old_role_count(self):
+        rows = [record(f"R{i:02d}") for i in range(1, 9)]
+        picks = self.engine.draw(rows, random.Random(1), role="造型参考", limit=5, exclude=["R01"])
+        self.assertEqual(len(picks), 5)
+        ids = {p["id"] for p in picks}
+        self.assertEqual(len(ids), 5)
+        self.assertNotIn("R01", ids)
+        self.assertEqual({p["role"] for p in picks}, {"造型参考"})
 
     def test_primary_needs_known_scene_and_whole_image(self):
         rows = [record("R01", "场景不明"), record("R02", partial=True), record("R03", hidden=("lighting",)),
@@ -37,16 +45,12 @@ class DrawRefsTests(unittest.TestCase):
         for seed in range(20):
             self.assertEqual(self.engine.draw(rows, random.Random(seed))[0]["id"], "R04")
 
-    def test_secondary_references_prefer_primary_scene_class(self):
-        rows = [record("R01", "室外"), record("R02", "室内"), record("R03", "室内"),
-                record("R04", "室外"), record("R05", "室内"), record("R06", "室外")]
+    def test_supplement_prefers_anchor_scene_and_skips_anchor(self):
+        rows = [record("R01", "室外"), record("R02", "室内"), record("R03", "室外")]
         for seed in range(20):
-            picks = {p["role"]: p for p in self.engine.draw(rows, random.Random(seed))}
-            primary = next(r for r in rows if r["id"] == picks["主参考"]["id"])
             for role in ("造型参考", "姿态表情参考"):
-                if role in picks:
-                    other = next(r for r in rows if r["id"] == picks[role]["id"])
-                    self.assertEqual(self.engine.scene_class(primary), self.engine.scene_class(other))
+                picks = self.engine.draw(rows, random.Random(seed), role=role, anchor="R01")
+                self.assertEqual([p["id"] for p in picks], ["R03"])
 
     def test_exclude_is_respected_and_empty_pool_fails(self):
         rows = [record("R01"), record("R02")]

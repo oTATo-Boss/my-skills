@@ -94,18 +94,27 @@ def check_assets_and_cli() -> list[str]:
         if not (ROOT / req).exists():
             errors.append(f"Missing {req}")
 
-    for script_name, args in (
-        ("pick_refs.py", ["--limit", "2", "--seed", "1"]),
-        ("pick_video_plan.py", ["--plans", "2", "--refs", "2", "--seed", "1"]),
+    for script_name, args, expected in (
+        ("pick_refs.py", [], 1),
+        ("pick_refs.py", ["--limit", "2"], 4),
+        ("pick_video_plan.py", [], 1),
+        ("pick_video_plan.py", ["--plans", "2", "--refs", "2"], 4),
+        ("pick_video_plan.py", ["--refs", "0"], 0),
     ):
         script = ROOT / "scripts" / script_name
         if not script.exists():
             errors.append(f"Missing scripts/{script_name}")
-        else:
-            res = subprocess.run([sys.executable, str(script), *args],
-                                 capture_output=True, text=True, check=False)
-            if res.returncode != 0:
-                errors.append(f"{script_name} failed: {res.stderr.strip()}")
+            continue
+        res = subprocess.run([sys.executable, str(script), "--seed", "1", *args],
+                             capture_output=True, text=True, check=False)
+        if res.returncode != 0:
+            errors.append(f"{script_name} failed: {res.stderr.strip()}")
+            continue
+        output = json.loads(res.stdout)
+        pools = output.get("visual_reference_candidates", output)
+        references = pools.get("scene_atmosphere_candidates", []) + pools.get("pose_styling_candidates", [])
+        if len(references) != expected:
+            errors.append(f"{script_name} {args}: expected {expected} references, got {len(references)}")
     return errors
 
 

@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 2.2.0
+- version: 2.2.1
 - author: 用户确定创作方向并提供参考，Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
@@ -12,6 +12,8 @@
 - evidence: [包版本](package.json)及 [209 张图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
 
 ## 版本记录
+
+  - v2.2.1（2026-12-04）改为按缺口逐张取图。显式批量参数沿用每池数量，视频可仅返回动态方案。
 
   - v2.2.0（2026-12-04）按产物和输入条件接入定向取材或抽样，图片与视频共用设计记录，逐张或逐时段核对参考、最终 Prompt 和成片证据。
   - v2.1.0（2026-12-03）：拓展抖音「随手拍」短视频导演体系——新增 `references/video-method.md`（三大反 AI 底层铁律、六维正交随手拍基因库、抖音过审层次穿搭标准与 8 秒变速时间轴组织法）、新增 `scripts/pick_video_plan.py` 正交动态方案抽签器，并升级 `scripts/lint_prompt.py --mode video` 支持「随手拍」关键词、慢动作禁词与变速时间轴检查。

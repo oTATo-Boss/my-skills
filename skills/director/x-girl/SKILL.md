@@ -2,7 +2,7 @@
 name: x-girl
 description: "Use to design or review adult beauty photos and videos with a high-fashion blogger aesthetic. Develops one detailed design grounded in eight facets of visual reference, from styling and performance to framing, lighting, and finish. For video, designs private person-to-person moments and their shots. Delivers a shooting plan, reference breakdown, shot design, and self-contained prompts (with a shot list for video)."
 metadata:
-  version: "6.2.0"
+  version: "6.2.1"
 ---
 
 # 成人美女创作指导
@@ -49,9 +49,9 @@ metadata:
 先确定图片、视频、造型或审阅／局部任务，写一句每张或每镜的画面目标。视频先读[视频方法](references/video-motion.md)，把已有首帧、人物、造型、场景和拍法锁定后再设计动态。没有具体方向时暂记产物和表达范围，打开实图后确定目标。
 
 - **有明确方向或参考。** 先核对用户参考，用 `python3 scripts/reference_index.py --query 关键词` 或 `--facet 维度=关键词` 为缺口定向找图，按脚本给出的相对本包路径打开原图。用户参考已够时直接深化，局部或审阅按现有画面和锁定项执行。
-- **只有「出片」或「做个视频」。** 从本 Skill 根目录运行 `python3 scripts/draw_refs.py --mode 露点`，记住 `seed`，逐张打开返回的 `file`，先确定一个方向。候选不适用时用 `--exclude 图号` 换图，缺失维度再定向找。视频用看过的实图建立画面锚点，再按视频方法设计时间轴。
+- **只有「出片」或「做个视频」。** 从本 Skill 根目录运行 `python3 scripts/draw_refs.py --mode 露点`，打开返回的下一张原图，判断是否需要继续。候选不适用或需比较时用 `--exclude 图号` 跳过已看图。有具体缺口再定向找。需要补动作与机位时可用 `--role 组内动作补充 --anchor 主参考图号`。视频用看过的实图建立画面锚点，再按视频方法设计时间轴。
 
-两条路径都汇入下面的八维设计流程。每张或每镜先写画面目标，再将选中的关系、主要设计决定及可见验收条件落在[分张参数表](references/design-card.md)。Prompt 原句和实际成片按[逐图核对](references/director-method.md#逐图核对)回填同一份记录。
+参考足够时直接做设计。同一维度可以继续比较或组合多张。明确需要一批候选时再传 `--limit`。无匹配时调整筛选或明记缺口。两条路径都汇入下面的八维设计流程。每张或每镜先写画面目标，再将选中的关系、主要设计决定及可见验收条件落在[分张参数表](references/design-card.md)。Prompt 原句和实际成片按[逐图核对](references/director-method.md#逐图核对)回填同一份记录。
 
 ## 流程
 

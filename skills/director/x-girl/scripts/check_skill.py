@@ -135,6 +135,21 @@ def check_assets_and_cli() -> list[str]:
         )
         if res.returncode != 0:
             errors.append(f"reference_index.py --help failed: {res.stderr.strip()}")
+    drawer = ROOT / "scripts" / "draw_refs.py"
+    if not drawer.exists():
+        errors.append("Missing scripts/draw_refs.py")
+        return errors
+    for args, expected in (([], 1), (["--limit", "5"], 5)):
+        res = subprocess.run(
+            [sys.executable, str(drawer), "--mode", "露点", "--seed", "7", *args],
+            capture_output=True, text=True, check=False,
+        )
+        if res.returncode != 0:
+            errors.append(f"draw_refs.py failed: {res.stderr.strip()}")
+            continue
+        refs = json.loads(res.stdout)["references"]
+        if len(refs) != expected or any(not pathlib.Path(ref["file"]).is_file() for ref in refs):
+            errors.append(f"draw_refs.py {args}: expected {expected} valid references")
     return errors
 
 

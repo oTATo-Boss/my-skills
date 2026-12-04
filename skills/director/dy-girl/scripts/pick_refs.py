@@ -65,11 +65,13 @@ def main():
     parser.add_argument("--query", default="", help="Optional keyword filter (e.g. 针织, 对镜, 眼镜, 丝袜)")
     parser.add_argument("--pool", choices=("all", "dark_indoor", "pose_styling"), default="all",
                         help="Select from both pools or a specific pool")
-    parser.add_argument("--limit", type=int, default=8, help="Candidates per pool (default: 8)")
+    parser.add_argument("--limit", type=int, help="Explicit candidates per pool. Omit to fetch one next reference overall")
     parser.add_argument("--seed", type=int, help="Optional random seed for reproducibility")
     parser.add_argument("--exclude", action="append", default=[], metavar="D_ID", help="Skip reference ID; repeatable")
     parser.add_argument("--show", nargs="+", metavar="D_ID", help="Show specific reference IDs directly")
     args = parser.parse_args()
+    if args.limit is not None and args.limit < 0:
+        parser.error("--limit must be nonnegative")
 
     records = json.loads(MANIFEST.read_text(encoding="utf-8"))
     if args.show:
@@ -85,20 +87,26 @@ def main():
         "query": args.query,
         "library_size": len(records),
         "next_steps": [
-            "从下方自有图库候选中挑出 2–3 张最抓人的实图，用读图工具亲眼打开比较。",
+            "打开返回的实图，判断它是否支持本次画面目标。仍有缺口时用 --query 或 --pool 缩小范围，--exclude 跳过已看图。",
             "看图时先拆解「这张擦边图为什么会这么拍、它拿什么让人起反应」，再定下本组与逐张的勾人目的（单点或多点组合）。",
             "环境、光线与氛围顺着选中实图无损放大，穿搭、动作、机位与裁切 100% 服务于定下的勾人目的。",
             "库图只用于分析，绝不上传给生图工具。",
         ],
     }
-    if args.pool in ("all", "dark_indoor"):
-        out["scene_atmosphere_candidates"] = select_pool(
-            records, "dark_indoor", rng, args.limit, args.exclude, args.query
-        )
-    if args.pool in ("all", "pose_styling"):
-        out["pose_styling_candidates"] = select_pool(
-            records, "pose_styling", rng, args.limit, args.exclude, args.query
-        )
+    result_keys = {
+        "dark_indoor": "scene_atmosphere_candidates",
+        "pose_styling": "pose_styling_candidates",
+    }
+    pool_limit = 1 if args.limit is None else args.limit
+    pools = {
+        key: select_pool(records, pool, rng, pool_limit, args.exclude, args.query)
+        for pool, key in result_keys.items() if args.pool in ("all", pool)
+    }
+    if args.limit is None:
+        available = [key for key, images in pools.items() if images]
+        selected = rng.choice(available) if available else None
+        pools = {key: images if key == selected else [] for key, images in pools.items()}
+    out.update(pools)
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 

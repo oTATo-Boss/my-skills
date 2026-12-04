@@ -2,10 +2,10 @@
 name: dy-girl
 description: "Use to design Douyin high-aesthetic alluring sister phone self-shots (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 209-image standalone library, a 6-axis orthogonal candid-video engine (fast whip/sweep openings, varied spaces/moods, 8s 1x pacing, zero slow-mo), and prompt linting."
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
 ---
 
-# 抖音高颜值美女手机自拍与随手拍视频导演（v2.2.0）
+# 抖音高颜值美女手机自拍与随手拍视频导演（v2.2.1）
 
 专为**抖音 9:16 竖版不露点美女图片与随手拍短视频**打造的意图驱动型导演 Skill。
 
@@ -19,10 +19,10 @@ metadata:
 
 | 产物 | 有明确方向或参考 | 只有「出片」一类简短要求 |
 |---|---|---|
-| 图片（单张／组图） | 打开用户参考。待补维度用 `python3 scripts/pick_refs.py --query 关键词` 定向筛选。 | 用 `python3 scripts/pick_refs.py` 从双池抽候选，打开实图再确定一个方向。 |
-| 随手拍短视频 | 先读[视频手册](references/video-method.md)，从已定画面或首帧设计动态。参考缺口按关键词补查，动态缺口可从 `pick_video_plan.py` 的候选中选择。 | 用 `python3 scripts/pick_video_plan.py` 抽实图与动态候选，打开实图后选择一套可实现的动态方案。 |
+| 图片（单张／组图） | 打开用户参考。待补维度用 `python3 scripts/pick_refs.py --query 关键词` 定向筛选。 | 用 `python3 scripts/pick_refs.py` 从双池取下一张候选，打开实图再确定方向。 |
+| 随手拍短视频 | 先读[视频手册](references/video-method.md)，从已定画面或首帧设计动态。参考缺口按关键词补查，动态缺口可从 `pick_video_plan.py` 的候选中选择。 | 用 `python3 scripts/pick_video_plan.py` 取下一张实图与动态候选，打开实图后选择一套可实现的动态方案。参考已足时用 `--refs 0` 单取动态候选。 |
 
-锁定的参考足够时直接用它。只审阅或只改一处时从现有画面与对应的目标入手，设计和核对限于本次任务。两条取材路径都接到[同一份内部设计记录](references/aesthetic-method.md#七目标设计与验收记录)，记下逐张或关键时段的目标、可见证据与拍法。写 Prompt 时定位原句，有成片时回填证据。需要提示词时，图片运行 `lint_prompt.py prompt.txt`，视频运行 `lint_prompt.py --mode video prompt.txt`。
+锁定的参考足够时直接用它。每看一张先判断是否还有具体缺口，再用 `pick_refs.py --query 关键词` 或 `--pool` 补查，并用 `--exclude 图号` 跳过已看图。同一维度可以比较或组合多张。只有明确需要一批候选时才传 `--limit` 或 `--refs`，这两个参数按池计数。用户指定总数时，按需要把总数分配到各池后逐池取用。无匹配时调整筛选或明记缺口。只审阅或只改一处时从现有画面与对应的目标入手，设计和核对限于本次任务。两条取材路径都接到[同一份内部设计记录](references/aesthetic-method.md#七目标设计与验收记录)，记下逐张或关键时段的目标、可见证据与拍法。写 Prompt 时定位原句，有成片时回填证据。需要提示词时，图片运行 `lint_prompt.py prompt.txt`，视频运行 `lint_prompt.py --mode video prompt.txt`。
 
 ## 第一原则：先美到绝、再擦边、再动起来（拒绝稀释美学）
 
@@ -41,7 +41,7 @@ metadata:
 |---|---|
 | [references/aesthetic-method.md](references/aesthetic-method.md) | 图片导演手册：读图拆动机、卖点组合、全维度反向对齐、7 槽位公式与 4 项硬核对 |
 | [references/video-method.md](references/video-method.md) | 视频导演手册：三大反 AI 铁律、六维正交随手拍基因库、8 秒变速时间轴写法与 4 项视频核对 |
-| [scripts/pick_refs.py](scripts/pick_refs.py) | 图片用：自有 209 张图库均匀多候选检索脚本 |
+| [scripts/pick_refs.py](scripts/pick_refs.py) | 自有图库按需取下一张，可定向筛选 |
 | [scripts/pick_video_plan.py](scripts/pick_video_plan.py) | 视频用：同时抽取实图候选与 6 维正交「随手拍」动态基因组合卡 |
 | [scripts/lint_prompt.py](scripts/lint_prompt.py) | 图片（默认）与视频（`--mode video`）提示词机械检查脚本 |
 | [scripts/check_skill.py](scripts/check_skill.py) | 本 Skill 包版本一致性、文档链接、图库完整性与双脚本健康检查 |
