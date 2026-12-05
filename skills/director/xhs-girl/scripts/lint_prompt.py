@@ -15,7 +15,9 @@ NEGATION_ZH = ("无", "不", "没有", "避免", "禁止", "不要", "拒绝", "
 NEGATION_EN = ("no ", "zero ", "without ", "avoid ", "not ", "never ")
 
 BANNED_ZH = ("奶油虚化", "慢门", "光轨", "拖影", "电影感", "大片感",
-             "杰作", "8K", "8k", "冷白荧光", "影棚背景")
+             "杰作", "8K", "8k", "影棚背景")
+AI_WALLPAPER_ZH = ("柔光光晕", "发丝轮廓光", "黄金时刻", "粉橘晚霞", "水光肌", "清透底妆")
+FLASH_NIGHT_MARKS = ("直闪", "闪光", "暗底", "夜景", "压暗", "flash", "night", "dark background")
 BANNED_EN = ("8k", "masterpiece", "cinematic", "editorial photography", "atmospheric lighting",
              "f/1.4", "f1.4", "creamy bokeh", "bokeh", "light trails",
              "best quality", "award-winning")
@@ -23,34 +25,35 @@ CAMERA_CHOICES = {"慢门", "光轨", "拖影", "影棚背景", "奶油虚化", 
 FAIL_PHRASES = ("同上", "其余同上", "保持前一张", "保持原身材比例", "原身材比例", "same as above",
                 "original body proportions", "same body proportions")
 PLACEHOLDERS = (r"\{\{", r"\}\}", r"TODO", r"XXX", r"_{3,}", r"【[^】]*】", r"<[^>]*填[^>]*>")
-VAGUE_ZH = ("精致妆容", "穿着漂亮", "氛围感", "高级感", "微笑看镜头", "美丽的", "完美身材")
+VAGUE_ZH = ("精致妆容", "穿着漂亮", "氛围感", "高级感", "微笑看镜头", "表情平静", "面无表情", "美丽的", "完美身材")
 
 CAMERA = ("手机", "前置", "后置", "主摄", "卡片机", "CCD", "相机", "镜头", "自拍", "对镜",
           "smartphone", "phone", "camera", "selfie", "compact")
 BG_TREATMENT = (
-    "景深", "背景可辨", "清晰可辨", "自然减弱", "压暗", "暗背景", "黑背景", "纯黑", "暗底",
-    "柔光", "朦胧", "光晕", "留白", "高反差", "硬影", "直闪", "闪光",
+    "景深", "无单反虚化", "无虚化", "不做背景虚化", "全清晰", "背景可辨", "清晰可辨", "自然减弱",
+    "压暗", "暗背景", "黑背景", "纯黑", "暗底", "柔光", "朦胧", "光晕", "留白", "高反差", "硬影", "直闪", "闪光",
     "depth of field", "deep focus", "in focus", "readable", "sharp background",
     "dark background", "flash", "high contrast", "soft glow", "negative space",
 )
 LIGHT = ("光", "灯", "闪", "sun", "light", "flash", "lamp", "window")
 DIRECTION = ("左", "右", "侧", "前", "后", "顶", "上方", "斜", "背光", "逆光", "正面", "直闪", "机顶",
-             "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash")
+             "日光灯", "日常照明", "日常光", "阴天", "散射光", "漫射光", "天光",
+             "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash", "fluorescent", "overcast")
 EYES = ("眼", "视线", "直视", "看向", "望向", "抬眼", "斜睨", "gaze", "eyes", "looking", "stare")
 MATERIALS = (
     "蕾丝", "针织", "毛呢", "牛仔", "皮", "缎", "丝", "纱", "棉", "麻", "罗纹", "褶皱", "粗花呢",
-    "毛绒", "金属", "银", "金", "珍珠", "格纹", "条纹", "亮片", "雪纺", "灯芯绒", "绒面",
+    "毛绒", "金属", "银", "金", "珍珠", "格纹", "条纹", "亮片", "雪纺", "灯芯绒", "绒面", "提花", "水泥", "原木",
     "lace", "knit", "wool", "denim", "leather", "satin", "silk", "ribbed", "ruched", "plush", "metal", "silver",
 )
 ACTIONS_PROPS = (
-    "拿着", "举着", "扶", "撑", "拎", "挎", "拨", "撩", "挽", "托", "比", "整理", "放进", "端着", "咬",
-    "相机", "CCD", "DV", "咖啡", "杯", "包", "墨镜", "耳机", "手机", "挂件", "书", "花", "美甲",
-    "holding", "resting", "tucking", "touching", "camera", "bag", "sunglasses", "cup", "coffee", "phone",
+    "拿着", "举着", "扶", "撑", "拎", "挎", "拨", "撩", "挽", "托", "比", "整理", "放进", "端着", "咬", "戴",
+    "相机", "CCD", "DV", "咖啡", "杯", "包", "墨镜", "耳机", "手机", "挂件", "玩偶", "手表", "零食", "薯条", "书", "花", "美甲",
+    "holding", "resting", "tucking", "touching", "camera", "bag", "sunglasses", "cup", "coffee", "phone", "watch", "plush",
 )
 FRAMING_DEPTH = (
-    "前景", "俯拍", "仰拍", "斜", "侧身", "微倾", "对镜", "超广角", "0.5x", "裁切", "反光", "遮挡",
-    "光晕", "颗粒", "直闪", "侧光", "逆光", "坐", "靠", "蹲", "卧", "趴",
-    "foreground", "high-angle", "low-angle", "mirror", "wide-angle", "reflection", "grain", "flash",
+    "前景", "俯拍", "仰拍", "斜", "侧身", "微倾", "对镜", "超广角", "广角", "0.5x", "裁切", "反光", "遮挡",
+    "原相机", "深景深", "噪点", "光晕", "颗粒", "直闪", "侧光", "逆光", "坐", "靠", "蹲", "卧", "趴",
+    "foreground", "high-angle", "low-angle", "mirror", "wide-angle", "reflection", "grain", "flash", "deep focus",
 )
 SURVEY_METRIC_RE = re.compile(
     r"(?:约|距[离镜人]?|离她)\s*[一二三四五六七八九十百半\d.]+\s*(?:厘米|公分|cm|米|度)|(?:左|右)倾几度|倾斜\s*[几\d]+\s*度",
@@ -140,6 +143,10 @@ def lint(text):
     survey_hits = sorted(set(m.group(0) for m in SURVEY_METRIC_RE.finditer(text)))
     if survey_hits:
         warns.append("测绘说明书提醒：建议删去厘米／度数等测绘词（" + "、".join(survey_hits) + "），改用直观机位词并把篇幅留给妆发气色、材质光泽与光色反差")
+    if not has_any(text, FLASH_NIGHT_MARKS):
+        wallpaper_hits = [p for p in AI_WALLPAPER_ZH if p in text and not negated(text, text.index(p), False)]
+        if wallpaper_hits:
+            warns.append("去AI壁纸提醒：非夜景直闪的日常原相机路线慎用精修词（" + "、".join(wallpaper_hits) + "），建议改为普通日常光与手机小底深景深")
     return fails, warns
 
 

@@ -98,6 +98,22 @@ class LintPromptTests(unittest.TestCase):
         _, survey_warns = self.engine.lint(GOOD_ZH + " 距她约七十厘米，画面往左倾几度。")
         self.assertTrue(any("测绘说明书提醒" in w for w in survey_warns))
 
+    def test_everyday_iphone_deep_dof_passes_and_wallpaper_phrases_warn(self):
+        everyday_prompt = (
+            "3:4竖幅，真实iPhone手机原相机抓拍，完全无单反虚化、无精修滤镜。图1保持她的五官、脸型、原肤色和酒红长卷发。"
+            "朋友站着拿手机从高机位广角俯拍她斜坐蜷腿的全身画面，手机小底深景深让前景原木排椅到背景浅灰水泥墙、"
+            "裸露银色金属电线管与灰色电源插座全部清晰自然。她穿深炭灰配米白费尔岛提花修身针织短袖连衣短裙与同色袖套，"
+            "左手腕戴一块普通黑色方形智能手表，脚穿波点中筒袜与驼色厚底毛绒拖鞋。身旁木椅放着带毛绒潮玩公仔挂件的"
+            "深棕褶皱软皮包，她一手轻拎另一只蓝色毛绒挂件，斜靠水泥墙仰头直视高处镜头，神态松弛可爱。"
+            "全程为普通室内冷白日光灯日常照明，略低饱和日常冷灰调，保留自然肤质与轻微手机直出噪点。"
+        )
+        fails, warns = self.engine.lint(everyday_prompt)
+        self.assertEqual(fails, [])
+        self.assertEqual(warns, [])
+
+        _, ai_warns = self.engine.lint(everyday_prompt + " 柔光光晕打出发丝轮廓光，水光肌与清透底妆。")
+        self.assertTrue(any("去AI壁纸提醒" in w for w in ai_warns))
+
 
 if __name__ == "__main__":
     unittest.main()
