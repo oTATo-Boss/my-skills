@@ -1,7 +1,7 @@
 """Draw real library references for zero-input briefs; the agent still designs from the images.
 
 Run from the skill root:
-    python3 scripts/draw_refs.py              # one candidate per reference role
+    python3 scripts/draw_refs.py              # one candidate per visual facet
     python3 scripts/draw_refs.py --seed 7     # reproducible group
     python3 scripts/draw_refs.py --role 造型参考 --anchor R12 --exclude R40
 
@@ -29,7 +29,16 @@ ROLES = {
     "光影质感参考": (("lighting", "finish"), ("lighting", "finish"),
                "借可迁移的光源落点、人物与背景的明暗关系或手机成像质感"),
 }
-GROUP_ROLES = ("环境参考", "造型参考", "姿态表情参考", "光影质感参考")
+GROUP_FACETS = {
+    "场景参考": "scene",
+    "背景参考": "background",
+    "妆造参考": "styling",
+    "表情参考": "expression",
+    "动作参考": "pose",
+    "构图参考": "composition",
+    "光影参考": "lighting",
+    "质感参考": "finish",
+}
 
 
 def scene_class(record):
@@ -42,10 +51,10 @@ def visible(record, facets):
 
 
 def eligible(record, role):
-    required = ROLES[role][0]
+    required = (GROUP_FACETS[role],) if role in GROUP_FACETS else ROLES[role][0]
     if not visible(record, required):
         return False
-    if role in ("主参考", "环境参考"):
+    if role in ("主参考", "环境参考", "场景参考"):
         return scene_class(record) is not None and record.get("partial") is not True
     if role == "姿态表情参考":
         return record.get("partial") is not True
@@ -93,8 +102,8 @@ def draw(records, rng, exclude=(), scenes=(), *, role="主参考", anchor=None, 
 def draw_group(records, rng, exclude=(), scenes=()):
     used = set(exclude)
     picks = []
-    for role in GROUP_ROLES:
-        role_scenes = scenes if role == "环境参考" else ()
+    for role in GROUP_FACETS:
+        role_scenes = scenes if role == "场景参考" else ()
         selected = draw(records, rng, used, scenes=role_scenes, role=role)
         picks.extend(selected)
         used.update(item["id"] for item in selected)
@@ -107,8 +116,8 @@ def main():
     parser.add_argument("--exclude", action="append", default=[], metavar="R_ID",
                         help="Skip a rejected reference; repeatable")
     parser.add_argument("--scene", action="append", default=[], choices=SCENE_CLASSES,
-                        help="Restrict the environment pool in a group, or the requested role in a targeted draw")
-    parser.add_argument("--role", choices=ROLES, help="Draw only the requested reference role")
+                        help="Restrict the scene candidates in a group, or the requested role in a targeted draw")
+    parser.add_argument("--role", choices=(*ROLES, *GROUP_FACETS), help="Draw only the requested reference role")
     parser.add_argument("--anchor", metavar="R_ID", help="Prefer the same scene class when supplementing")
     parser.add_argument("--limit", type=int, help="Number for a targeted draw (defaults to 主参考 when --role is omitted)")
     args = parser.parse_args()
@@ -126,12 +135,12 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     picked_roles = {pick["role"] for pick in picks}
-    expected_roles = (role,) if targeted else GROUP_ROLES
+    expected_roles = (role,) if targeted else tuple(GROUP_FACETS)
     missing_roles = [role for role in expected_roles if role not in picked_roles]
-    expected_count = limit if targeted else len(GROUP_ROLES)
+    expected_count = limit if targeted else len(GROUP_FACETS)
     status = "ready" if len(picks) == expected_count else "partial" if picks else "empty"
     first_step = ("逐张打开 file，判断这张图最出彩的地方是否能补足本次画面缺口，也允许改用到更合适的维度。" if targeted else
-                  "脚本只负责随机带入候选，不做最终参考决定。先逐张打开所有 file，按每张图最出彩的强项重新分工：允许换维度、一图担多维、直接淘汰弱图，缺口再用 --role 补图。")
+                  "逐张打开整组候选原图，看完再确定画面目标、取舍和组合。比较每张图最出彩的可见关系，允许换维度、一图多用、同一维度组合多张或淘汰不合拍的图，再按实际缺口补图。")
     print(json.dumps({
         "seed": seed,
         "reference_status": status,

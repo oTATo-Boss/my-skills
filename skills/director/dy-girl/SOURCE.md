@@ -4,14 +4,16 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 2.6.0
+- version: 2.7.0
 - author: 用户确定创作方向并提供参考，Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
-- recorded_at: `2026-12-04`
+- recorded_at: `2026-12-05`
 - evidence: [包版本](package.json)及 [209 张图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
 
 ## 版本记录
+
+- 2026-12-05，v2.7.0 八维扩展抽图。首轮按八个视觉维度各抽一张，通常共 8 张且组内去重。逐张看完候选原图后再定画面目标，并按实际强项跨维度组合或淘汰；定向补图可指定单个维度。
 
 - 2026-12-04，v2.6.0 **上游取材去标签锚定＋下游信息密度升级**：明确 `scripts/pick_refs.py` 只做随机挑选候选、不做最终参考分工，AI 开图后按每张图最出彩的强项自主重分工（允许换维度、一图担多维、淘汰弱图、缺口补查并作为灵感源延伸）；同步在 `SKILL.md` 新增「0.5 秒强视觉钩子与活人微失控感」及画面信息密度四件套，并升级 `scripts/lint_prompt.py` 图片模式加入材质对比、强钩子符号、手部微动作与机位压迫提醒。
 

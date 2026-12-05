@@ -50,7 +50,16 @@ ROLES = {
     "光影质感参考": (("lighting", "finish"), ("lighting", "finish"),
                      "借光源的方向、落点、成像层次或材质反光"),
 }
-GROUP_ROLES = ("环境参考", "造型参考", "姿态表情参考", "光影质感参考")
+GROUP_FACETS = {
+    "场景参考": "scene",
+    "背景参考": "background",
+    "妆造参考": "styling",
+    "表情参考": "expression",
+    "动作参考": "pose",
+    "构图参考": "composition",
+    "光影参考": "lighting",
+    "质感参考": "finish",
+}
 
 
 def visible(record, facets):
@@ -102,7 +111,7 @@ def draw(records, rng, exclude=(), excluded_tags=(), *,
         raise ValueError(f"Unknown anchor: {anchor}")
     if anchor_record:
         used.add(anchor)
-    required = ROLES[role][0]
+    required = (GROUP_FACETS[role],) if role in GROUP_FACETS else ROLES[role][0]
     pool = [
         row for row in records
         if row.get("mode") == REFERENCE_MODE and row["id"] not in used
@@ -118,7 +127,7 @@ def draw(records, rng, exclude=(), excluded_tags=(), *,
 def draw_group(records, rng, exclude, excluded_tags):
     used = set(exclude)
     picks = []
-    for role in GROUP_ROLES:
+    for role in GROUP_FACETS:
         selected = draw(records, rng, used, excluded_tags, role=role)
         picks.extend(selected)
         used.update(pick["id"] for pick in selected)
@@ -134,7 +143,7 @@ def main():
     parser.add_argument("--exclude", action="append", default=[], metavar="P_ID", help="Skip a reference ID; repeatable")
     parser.add_argument("--exclude-tag", action="append", default=[], metavar="TAG", help="Exclude records matching tag/text; repeatable")
     parser.add_argument("--no-cute", action="store_true", help="Exclude cute/cosplay tags (bunny/cat ears, sailor suit, twin tails, etc.)")
-    parser.add_argument("--role", choices=ROLES, help="Draw only the requested reference role")
+    parser.add_argument("--role", choices=(*ROLES, *GROUP_FACETS), help="Draw only the requested reference role")
     parser.add_argument("--anchor", metavar="P_ID", help="Prefer a different composition when supplementing")
     parser.add_argument("--limit", type=int, help="Number for a targeted draw; without --role uses 主姿态与穿搭参考")
     args = parser.parse_args()
@@ -158,11 +167,11 @@ def main():
         parser.error(str(exc))
 
     picked_roles = {pick["role"] for pick in picks}
-    expected_roles = (role,) if targeted else GROUP_ROLES
-    expected_count = limit if targeted else len(GROUP_ROLES)
+    expected_roles = (role,) if targeted else tuple(GROUP_FACETS)
+    expected_count = limit if targeted else len(GROUP_FACETS)
     status = "ready" if len(picks) == expected_count else "partial" if picks else "empty"
     first_step = ("逐张打开返回的 file，判断这张图最出彩的地方能否补足本次画面缺口，也允许改用到更合适的维度。" if targeted else
-                  "脚本只负责随机带入候选，不做最终参考决定。先逐张打开整组 file，按每张图最出彩的强项重新分工：允许换维度、一图担多维、直接淘汰弱图，缺口再用 --role 补图。")
+                  "逐张打开整组候选原图，看完再确定画面目标、取舍和组合。比较每张图最出彩的可见关系，允许换维度、一图多用、同一维度组合多张或淘汰不合拍的图，再按实际缺口补图。")
     print(
         json.dumps(
             {

@@ -8,6 +8,10 @@ import sys
 import unittest
 
 ENGINE = Path(__file__).with_name("draw_refs.py")
+EXPECTED_ROLES = [
+    "场景参考", "背景参考", "妆造参考", "表情参考",
+    "动作参考", "构图参考", "光影参考", "质感参考",
+]
 FACETS = ("styling", "scene", "background", "expression", "pose", "composition", "lighting", "finish")
 
 
@@ -30,21 +34,25 @@ class DrawRefsTests(unittest.TestCase):
         command = [sys.executable, str(ENGINE), "--seed", "7"]
         result = json.loads(subprocess.check_output(command, text=True))
         picks = result["references"]
-        self.assertEqual({p["role"] for p in picks}, {"环境参考", "造型参考", "姿态表情参考", "光影质感参考"})
-        self.assertEqual(len({p["id"] for p in picks}), 4)
+        self.assertEqual([p["role"] for p in picks], EXPECTED_ROLES)
+        self.assertEqual(len({p["id"] for p in picks}), 8)
+        self.assertEqual(result["reference_status"], "ready")
         self.assertTrue(all(Path(p["file"]).is_file() for p in picks))
         self.assertEqual(picks, json.loads(subprocess.check_output(command, text=True))["references"])
 
     def test_group_can_borrow_across_scenes_without_a_primary_anchor(self):
-        rows = [record("R01", "室内", hidden=("styling", "expression", "finish")),
-                record("R02", "室外", hidden=("expression", "finish")),
-                record("R03", "车内", hidden=("styling", "finish")),
-                record("R04", "室外", hidden=("styling", "expression"))]
+        rows = [
+            record("R01", "室内", hidden=tuple(facet for facet in FACETS if facet != "scene")),
+            record("R02", "室外", hidden=tuple(facet for facet in FACETS if facet != "background")),
+            record("R03", "车内", hidden=tuple(facet for facet in FACETS if facet != "composition")),
+            record("R04", "室外", hidden=tuple(facet for facet in FACETS if facet != "scene")),
+        ]
         picks = self.engine.draw_group(rows, random.Random(7), scenes=("室内",))
         self.assertEqual({p["role"]: p["id"] for p in picks}, {
-            "环境参考": "R01", "造型参考": "R02", "姿态表情参考": "R03", "光影质感参考": "R04"})
+            "场景参考": "R01", "背景参考": "R02", "构图参考": "R03",
+        })
 
-    def test_explicit_batch_can_exceed_old_role_count(self):
+    def test_explicit_batch_returns_requested_count_for_one_role(self):
         rows = [record(f"R{i:02d}") for i in range(1, 9)]
         picks = self.engine.draw(rows, random.Random(1), role="造型参考", limit=5, exclude=["R01"])
         self.assertEqual(len(picks), 5)
@@ -78,7 +86,7 @@ class DrawRefsTests(unittest.TestCase):
         result = json.loads(subprocess.check_output([sys.executable, str(ENGINE), "--seed", "7", *exclusions], text=True))
         self.assertEqual(result["reference_status"], "empty")
         self.assertEqual(result["references"], [])
-        self.assertEqual(set(result["missing_roles"]), {"环境参考", "造型参考", "姿态表情参考", "光影质感参考"})
+        self.assertEqual(result["missing_roles"], EXPECTED_ROLES)
 
     def test_same_seed_repeats_and_draws_vary(self):
         rows = [record(f"R{i:02d}") for i in range(1, 30)]

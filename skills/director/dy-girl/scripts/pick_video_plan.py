@@ -120,7 +120,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--query", default="", help="Optional keyword passed to pick_refs.py")
     parser.add_argument("--plans", type=int, default=3, help="Number of orthogonal video plans to draw")
-    parser.add_argument("--refs", type=int, help="Explicit candidates per pool; default draws one per role. Use 0 for plans only")
+    parser.add_argument("--refs", type=int, help="Explicit candidates per pool; default draws one per visual facet. Use 0 for plans only")
     parser.add_argument("--seed", type=int, default=None, help="Optional RNG seed")
     args = parser.parse_args()
     if args.refs is not None and args.refs < 0:

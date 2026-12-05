@@ -17,6 +17,17 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "assets" / "references" / "manifest.json"
 POOL_KEYS = {"dark_indoor": "scene_atmosphere_candidates", "pose_styling": "pose_styling_candidates"}
 
+GROUP_FACETS = {
+    "场景参考": "scene",
+    "背景参考": "background",
+    "妆造参考": "styling",
+    "表情参考": "expression",
+    "动作参考": "pose",
+    "构图参考": "composition",
+    "光影参考": "lighting",
+    "质感参考": "finish",
+}
+
 ROLES = {
     "环境参考": (("scene", "background"), "借真实空间、支撑位置或背景层次"),
     "造型参考": (("styling",), "借能突出人物的妆发、剪裁、配色或材质关系"),
@@ -53,7 +64,9 @@ def format_item(r):
 
 def select_pool(records, pool_name, rng, limit, exclude, query, role=None):
     used = set(exclude)
-    required, borrow = ROLES[role] if role else ((), "")
+    required = ()
+    if role:
+        required = (GROUP_FACETS[role],) if role in GROUP_FACETS else ROLES[role][0]
     pool = []
     for r in records:
         record_pool = r.get("pool")
@@ -80,7 +93,7 @@ def select_pool(records, pool_name, rng, limit, exclude, query, role=None):
 def draw_group(records, rng, exclude):
     used = set(exclude)
     picks = []
-    for role in ROLES:
+    for role in GROUP_FACETS:
         selected = select_pool(records, "all", rng, 1, used, "", role)
         picks.extend(selected)
         used.update(pick["id"] for pick in selected)
@@ -94,7 +107,7 @@ def main():
     parser.add_argument("--query", default="", help="Optional keyword filter (e.g. 针织, 对镜, 眼镜, 丝袜)")
     parser.add_argument("--pool", choices=("all", *POOL_KEYS), default="all",
                         help="Select from both pools or a specific pool")
-    parser.add_argument("--role", choices=ROLES, help="Draw only the requested reference role")
+    parser.add_argument("--role", choices=(*ROLES, *GROUP_FACETS), help="Draw only the requested reference role")
     parser.add_argument("--limit", type=int, help="Number per pool, or total for the requested --role")
     parser.add_argument("--seed", type=int, help="Optional random seed for reproducibility")
     parser.add_argument("--exclude", action="append", default=[], metavar="D_ID", help="Skip reference ID; repeatable")
@@ -113,7 +126,7 @@ def main():
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
     rng = random.Random(seed)
     group = not (args.query or args.role or args.pool != "all" or args.limit is not None)
-    first_step = ("脚本只负责随机带入候选，不做最终参考决定。先逐张打开整组实图，按每张图最出彩的强项重新分工：允许换维度、一图担多维、直接淘汰弱图，缺口再定向补查。" if group else
+    first_step = ("逐张打开整组候选原图，看完再确定画面目标、取舍和组合。比较每张图最出彩的可见关系，允许换维度、一图多用、同一维度组合多张或淘汰不合拍的图，再按实际缺口补图。" if group else
                   "打开返回的实图，判断这张图最出彩的强项能否补足本次画面目标，也允许改用到更合适的维度。")
     out = {
         "seed": seed,
@@ -145,7 +158,7 @@ def main():
         pools[POOL_KEYS[pick["pool"]]].append(pick)
     picked_roles = {pick.get("role") for pick in picks}
     if group:
-        expected_roles = tuple(ROLES)
+        expected_roles = tuple(GROUP_FACETS)
         expected_count = len(expected_roles)
     else:
         expected_roles = (args.role,) if args.role and limit else ()
