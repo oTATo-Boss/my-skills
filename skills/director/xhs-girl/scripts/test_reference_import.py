@@ -26,8 +26,9 @@ class OriginalPhotoTests(unittest.TestCase):
         self.manifest = self.root / "assets/reference-covers/manifest.json"
         self.rows = json.loads(self.manifest.read_text())
         self.photo_rows = []
+        next_id = max(int(row["id"][1:]) for row in self.rows) + 1
         for index, (suffix, fmt) in enumerate([( ".jpg", "JPEG"), (".png", "PNG"), (".webp", "WEBP")]):
-            ref = f"R{len(self.rows) + 1:02d}"
+            ref = f"R{next_id + index:02d}"
             relative = f"assets/reference-covers/{ref}-original{suffix}"
             path = self.root / relative
             Image.new("RGB", (64 + index, 80), (20 + index, 60, 90)).save(path, format=fmt)
@@ -57,6 +58,14 @@ class OriginalPhotoTests(unittest.TestCase):
     def test_accepts_jpeg_png_and_webp_originals(self):
         result = self.check()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+    def test_allows_gaps_but_rejects_malformed_reference_ids(self):
+        self.photo_rows[0]["id"] = "R000"
+        self.save()
+        result = self.check()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("Invalid reference ID: R000", result.stdout)
         self.assertNotIn("Traceback", result.stderr)
 
     def test_rejects_missing_original_filename(self):

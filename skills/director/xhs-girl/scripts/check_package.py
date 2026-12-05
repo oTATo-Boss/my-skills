@@ -25,8 +25,10 @@ def main():
         for value, count in Counter(r[key] for r in manifest).items():
             if count > 1:
                 failures.append(f"Duplicate {key}: {value}")
-    if ids != {f"R{i:02d}" for i in range(1, len(manifest) + 1)}:
-        failures.append("Reference IDs must be continuous from R01")
+    for ref in sorted(ids):
+        if not re.fullmatch(r"R(?:0[1-9]|[1-9]\d+)", ref, re.ASCII):
+            failures.append(f"Invalid reference ID: {ref}")
+    first_batch_ids = {f"R{i:02d}" for i in range(1, 31)}
     crops, hashes = set(), {}
     for r in manifest:
         path = (ROOT / r["file"]).resolve()
@@ -48,7 +50,7 @@ def main():
         if digest in hashes:
             failures.append(f"Duplicate image bytes: {hashes[digest]} and {r['id']}")
         hashes[digest] = r["id"]
-        if int(r["id"][1:]) >= 31:
+        if r["id"] not in first_batch_ids or r.get("origin_kind") == "original-image":
             if not r.get("batch") or not r.get("tags") or not isinstance(r.get("partial"), bool):
                 failures.append(f"Missing batch/tags/partial: {r['id']}")
             if r.get("origin_kind") == "original-image":
@@ -70,7 +72,10 @@ def main():
     ImageFile.LOAD_TRUNCATED_IMAGES = False
     images = [p for p in (ROOT / "assets/reference-covers").iterdir()
               if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}]
+    indexed = {ROOT / r["file"] for r in manifest}
     for path in images:
+        if path not in indexed and not re.fullmatch(r"contact-sheet(?:-\d+)?\.jpg", path.name):
+            failures.append(f"Unindexed cover: {path.name}")
         try:
             with Image.open(path) as image:
                 image.verify()
@@ -88,9 +93,11 @@ def main():
             path = href.split("#")[0].strip("<>")
             if path and not (page.parent / path).exists():
                 failures.append(f"Broken link: {page.relative_to(ROOT)} -> {href}")
-        for ref in set(re.findall(r"\bR\d+\b", text)):
-            if ref not in ids:
-                failures.append(f"Unknown reference {ref}: {page.relative_to(ROOT)}")
+        relative_page = page.relative_to(ROOT).as_posix()
+        if relative_page in {"SOURCE.md", "verification/README.md"}:
+            continue
+        for ref in sorted(set(re.findall(r"\bR\d+\b", text)) - ids):
+            failures.append(f"Unknown reference {ref}: {relative_page}")
     library = (ROOT / "references/shot-types.md").read_text()
     for name, (_, _, refs, required) in plan_set.SHOT_TYPES.items():
         match = re.search(rf"\*\*{re.escape(name)}\*\* · ([^\n]+)", library)

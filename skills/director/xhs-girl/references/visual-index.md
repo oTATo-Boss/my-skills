@@ -1,6 +1,6 @@
 # 八维视觉索引
 
-`assets/reference-covers/manifest.json` 是唯一逐图维护源。原来源、裁框、哈希、图号和图片保留；每条新增 `visual`，供检索候选与回看证据。索引不能代替打开图片，也不自动决定创作方案。场景、材质或姿态标签只帮助定位候选；命中不代表该环境好看、轮廓漂亮或适合这套人物穿搭。选图需回看整体吸引关系，再按导演方法取舍，不机械选择“旧墙／水泥”等词作为真实感。
+`assets/reference-covers/manifest.json` 是唯一逐图维护源。在库图片保留原来源、裁框、哈希和图号。清理后的图号可有空缺；新增图片使用当前最大编号之后的新编号。每条记录包含 `visual`，供检索候选与回看证据。索引不能代替打开图片，也不自动决定创作方案。场景、材质或姿态标签只帮助定位候选；命中不代表该环境好看、轮廓漂亮或适合这套人物穿搭。选图需回看整体吸引关系，再按导演方法取舍，不机械选择“旧墙／水泥”等词作为真实感。
 
 | 字段 | 观察范围 | 不由该字段决定 |
 |---|---|---|
@@ -29,7 +29,7 @@ python3 scripts/reference_index.py --facet scene=室外 --limit 12
 python3 scripts/reference_index.py --facet lighting=蓝 --limit 8
 python3 scripts/reference_index.py --facet expression=直视 --limit 8
 python3 scripts/reference_index.py --query '雪' --limit 8
-python3 scripts/reference_index.py --show R125 R143 R166
+python3 scripts/reference_index.py --show R355 R169 R166
 ```
 
 这是对已审阅文字的关键词检索，不是图像向量搜索或审美评分。不同维度分别检索，才能找到“这张借光、另一张借表情”的候选；不要把所有条件绑在一次查询上，最后只剩一张整图可照抄。
