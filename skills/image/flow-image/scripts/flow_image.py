@@ -98,19 +98,20 @@ def new_images(rows,baseline):
     return [r for r in rows if r['id'] not in baseline and r['position']<first_old and r['width']>=512 and r['height']>=512]
 
 def snapshot(page):return run_cli('take_snapshot',page,as_json=False)
-def control(snapshot_text,role,name_pattern):
+def control(snapshot_text,role,name_pattern,*,required=True):
     matches=[]
     for line in snapshot_text.splitlines():
         m=re.search(r'uid=([^\s]+)\s+'+re.escape(role)+r'\s+"((?:\\.|[^"\\])*)"',line)
         if m and re.search(name_pattern,m.group(2)):matches.append(m.group(1))
+    if not matches and not required:return None
     if len(matches)!=1:raise ValueError('Flow control is missing or ambiguous: '+name_pattern)
     return matches[0]
 
-def choice(snapshot_text,name):
+def choice(snapshot_text,name,*,required=True):
     for role in ('radio','button'):
-        try:return control(snapshot_text,role,r'(?:^|\s)'+re.escape(name)+r'$')
-        except ValueError:pass
-    raise ValueError('Flow setting is missing: '+name)
+        uid=control(snapshot_text,role,r'(?:^|\s)'+re.escape(name)+r'$',required=False)
+        if uid:return uid
+    if required:raise ValueError('Flow setting is missing: '+name)
 
 def prepare(page,aspect):
     state=evaluate(page,STATE_JS);validate_state(state)
@@ -119,12 +120,21 @@ def prepare(page,aspect):
     try:clear=control(snap,'button',r'^清除提示$|^Clear prompt$')
     except ValueError:clear=None
     if clear:run_cli('click',page,clear);snap=snapshot(page)
-    try:choice(snap,aspect);panel_open=True
-    except ValueError:panel_open=False
-    if not panel_open:
+    aspect_trigger=r'^(?:宽高比|Aspect ratio)[：:]\s*\d+:\d+$'
+    aspect_menu=control(snap,'button',aspect_trigger,required=False)
+    ratio=choice(snap,aspect,required=False)
+    if not (aspect_menu or ratio):
         trigger=control(snap,'button',r'^设置触发器$|^Settings')
         run_cli('click',page,trigger);snap=snapshot(page)
-    ratio=choice(snap,aspect)
+        aspect_menu=control(snap,'button',aspect_trigger,required=False)
+    if aspect_menu:
+        ratio_name=r'^'+re.escape(aspect)+r'(?:\s|$)'
+        ratio=control(snap,'menuitemradio',ratio_name,required=False)
+        if not ratio:
+            run_cli('click',page,aspect_menu);snap=snapshot(page)
+            ratio=control(snap,'menuitemradio',ratio_name)
+    elif not ratio:
+        ratio=choice(snap,aspect)
     run_cli('click',page,ratio);snap=snapshot(page)
     try:
         count=choice(snap,'x1')

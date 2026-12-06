@@ -2,12 +2,14 @@
 name: flow-image
 description: "Generate and edit images with Nano Banana 2.1 in Google Flow through the existing Chrome session. Use for Flow/Nano Banana image requests and multiple references; recover generation failures and deliver Flow's native 2K download with per-image error reporting."
 metadata:
-  version: "1.2.7"
+  version: "1.2.8"
 ---
 
 # Flow 图片生成与编辑
 
 调用本机 `~/.local/bin/flow-image`，通过 Chrome DevTools CLI **1.12.0** 的常驻会话 `f10` 操作现有 Chrome。使用用户指定的 `bahadir` 主个人资料和固定 Flow 项目；在 Flow 的实际界面核对 **Nano Banana 2.1**。模型名称是页面选项，不是 API 模型参数。
+
+使用普通提示框（Flow 智能体关闭）。新版 Flow 从提示框的「设置触发器 → 宽高比」打开画幅菜单，选项会同时显示比例和名称，例如「3:4 纵向」。CLI 按比例精确选择，再将出图数量设为 `x1`。也支持设置面板直接显示比例的旧版布局。
 
 **默认完成条件：遇到流量异常刷新网页重试，直到成功；生成成功后用 `download-2k --output` 将 Flow 高清重塑成品直接写入约定的绝对路径，核验实际文件后交付。** `image` 和 `wait` 保存的是中间原图。用户指定最终文件路径时，先给 `image --output` 分配单独的中间路径，留出最终路径给 2K 成品。
 

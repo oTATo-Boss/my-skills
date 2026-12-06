@@ -89,6 +89,20 @@ class DriverTests(unittest.TestCase):
     with patch.object(m,'snapshot',side_effect=snapshots), patch.object(m,'evaluate',return_value=state), patch.object(m,'run_cli') as cli:
      self.assertEqual(m.prepare(8,'3:4'),trigger)
      self.assertEqual([call.args for call in cli.call_args_list],actions+[('click',8,'count'),('press_key',8,'Escape')])
+ def test_prepare_selects_exact_ratio_in_new_settings_submenu(self):
+  for settings_open,label,ratio_label in ((False,'宽高比：','纵向'),(True,'Aspect ratio: ','Portrait')):
+   with self.subTest(settings_open=settings_open):
+    m=self.load()
+    trigger='uid=settings button "设置触发器"'
+    panel=f'{trigger}\nuid=aspect button "{label}1:1" expandable haspopup="menu"\nuid=count radio "x1"'
+    submenu=panel+f'\nuid=wrong menuitemradio "3:40"\nuid=ratio menuitemradio "3:4 {ratio_label}"'
+    snapshots=([] if settings_open else [trigger])+[panel,submenu,panel.replace('1:1','3:4'),trigger]
+    state={'url':m.PROJECT_URL,'account_ok':True,'model_text':'Nano Banana 2.1 x1','draft':''}
+    actions=[] if settings_open else [('click',8,'settings')]
+    with patch.object(m,'snapshot',side_effect=snapshots), patch.object(m,'evaluate',return_value=state), patch.object(m,'run_cli') as cli:
+     self.assertEqual(m.prepare(8,'3:4'),trigger)
+     self.assertEqual([call.args for call in cli.call_args_list],actions+[
+      ('click',8,'aspect'),('click',8,'ratio'),('click',8,'count'),('press_key',8,'Escape')])
  def test_upload_reference_accepts_current_and_legacy_button_labels(self):
   for label in ('上传媒体','上传媒体内容','Upload media'):
    with self.subTest(label=label), tempfile.TemporaryDirectory() as directory:
