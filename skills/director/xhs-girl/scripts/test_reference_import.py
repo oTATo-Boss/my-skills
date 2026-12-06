@@ -40,6 +40,7 @@ class OriginalPhotoTests(unittest.TestCase):
                        batch="test-originals", tags=["近脸"], partial=False)
             row["visual"] = {"schema_version": 1,
                              "facets": {name: {"tags": [], "observation": "测试图仅为单色图，无可分析信息", "evidence": "not_visible"} for name in FACETS},
+                             "editorial": {"vibe": ["松弛日常"], "hook": ["眼神直击与情绪瞬间"], "palette_family": "日常自然中性"},
                              "transferable_mechanism": "合成单色图仅验证导入边界，不作审美参考",
                              "limitations": ["合成测试夹具"],
                              "review": {"date": date.today().isoformat(), "method": "visual-inspection", "image_sha256": digest}}

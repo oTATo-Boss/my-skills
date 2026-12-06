@@ -55,6 +55,10 @@ FRAMING_DEPTH = (
     "原相机", "深景深", "噪点", "光晕", "颗粒", "直闪", "侧光", "逆光", "坐", "靠", "蹲", "卧", "趴",
     "foreground", "high-angle", "low-angle", "mirror", "wide-angle", "reflection", "grain", "flash", "deep focus",
 )
+COLORS = (
+    "黑", "白", "灰", "米", "奶", "棕", "咖", "红", "粉", "蓝", "绿", "黄", "紫", "金", "银", "杏", "卡其", "酒红", "藏青", "暖调", "冷调", "深色", "浅色",
+    "black", "white", "gray", "grey", "cream", "beige", "brown", "red", "pink", "blue", "green", "yellow", "silver", "gold", "warm", "cool",
+)
 SURVEY_METRIC_RE = re.compile(
     r"(?:约|距[离镜人]?|离她)\s*[一二三四五六七八九十百半\d.]+\s*(?:厘米|公分|cm|米|度)|(?:左|右)倾几度|倾斜\s*[几\d]+\s*度",
     re.IGNORECASE,
@@ -140,6 +144,8 @@ def lint(text):
         warns.append("信息密度提醒：缺少正在发生的手部微动作或博主单品交互（如拿相机、拎包、整理发丝／衣襟、端饮品等）")
     if not has_any(text, FRAMING_DEPTH):
         warns.append("信息密度提醒：构图与光学层次偏平，建议补充前景遮挡、侧身／俯仰机位、闪光光晕或细微颗粒")
+    if count_hits(text, COLORS) < 2:
+        warns.append("色彩秩序提醒：色彩关系交代偏少，建议至少写清服装主色、点缀色与环境／光色的冷暖明暗搭配")
     survey_hits = sorted(set(m.group(0) for m in SURVEY_METRIC_RE.finditer(text)))
     if survey_hits:
         warns.append("测绘说明书提醒：建议删去厘米／度数等测绘词（" + "、".join(survey_hits) + "），改用直观机位词并把篇幅留给妆发气色、材质光泽与光色反差")

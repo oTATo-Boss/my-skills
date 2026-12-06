@@ -98,6 +98,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "5571549a914760c975a2eb9e66e526e4713e2058eda43d865322635f59c44226"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "腰胯比例曲线",
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "暗调高反差"
       }
     },
     "tags": [
@@ -220,6 +232,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "148c81d3e082b06c228e2ecb911b307221a298ebcfa26e0ffebfa2cbf137dc6b"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "贴身廓形张力"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     },
     "tags": [
@@ -339,6 +362,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "8ed39de841c7db43a2d9478149b0e542d24b9339a67f35d62b80b5365a1196ea"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "俯仰视角反差"
+        ],
+        "palette_family": "中性冷灰系"
       }
     },
     "tags": [
@@ -460,6 +495,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "e14383ea1a5b1b5e2e759c03a29c0defb128c410380965f24f502a7c7fd54451"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暖米奶油系"
       }
     },
     "tags": [
@@ -582,6 +628,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "c122a296615c1a7cf5a1736a77e4db8316f7bcfa1af240b4b645405b5979d8cf"
+      },
+      "editorial": {
+        "vibe": [
+          "甜酷暗黑",
+          "元气明媚"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "俯仰视角反差",
+          "成套配色秩序"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     },
     "tags": [
@@ -706,6 +764,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "eb2a500fd4fbc6b91755f1e38f4f9e2f0f7e0f638d8fbda33a8fa656a37c26b8"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞",
+          "俯仰视角反差"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     },
     "tags": [
@@ -829,6 +898,15 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "cba81e49ef516557d533027e465a0481a74e61453d25cda499fc1c59d0ec059c"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "腰胯比例曲线"
+        ],
+        "palette_family": "暖米奶油系"
       }
     },
     "tags": [
@@ -951,6 +1029,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "dba99ca0c2bf7bae59070e68ab362084a3d0fb7b4d81925c993b67a921e58732"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹",
+          "慵懒居家"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "眼神直击与情绪瞬间",
+          "叠穿层次细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     },
     "tags": [
@@ -1075,6 +1165,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "9c5d80000a73af137995903e46b3c77d82f57c88c01e20e62865100fdc3ebac2"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "叠穿层次细节",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暗调高反差"
       }
     },
     "tags": [
@@ -1200,6 +1301,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "6813d2c10bb751588a58ac4e34b0ba6720afad3845f5a90839de4d6eebb082b3"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "松弛日常"
+        ],
+        "hook": [
+          "贴身廓形张力",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暗调高反差"
       }
     },
     "tags": [
@@ -1324,6 +1437,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "e205e657c7706e4e1e3ed459fedf0922db138257c2fb5c4ee136f68d488e459a"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "摩登都市"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "腰胯比例曲线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     },
     "tags": [
@@ -1446,6 +1571,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "7ab7711c37333963bca035a293a0f7ca4a4040eedbd830335698fc74ac7a9109"
+      },
+      "editorial": {
+        "vibe": [
+          "田园森系",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     },
     "tags": [
@@ -1570,6 +1707,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "be52e286abcc7855d8563500131b3da3a7d46188100f963b01fc178b64d88dac"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "前景框架层次"
+        ],
+        "palette_family": "日常自然中性"
       }
     },
     "tags": [
@@ -1695,6 +1843,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "7181d5dfaaac63c9bd88074b7acc97536ba40e7fb6999db180ed77bd15a0f7a6"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "田园森系"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     },
     "tags": [
@@ -1818,6 +1978,16 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "7f2e09f5064614b685d3eda19bf05902c991b8a94b67f30c510a56db9bd82707"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     },
     "tags": [
@@ -1942,6 +2112,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "b3afa92eccfd53dca8a2f2330b027b1e4879192bba2655b12891df1f29fccfda"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "前景框架层次"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     },
     "tags": [
@@ -2066,6 +2247,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "fde16873eee47aa6375ef186f4185b6f588142b583ae88026599a773e86cf21f"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "肩颈锁骨线条",
+          "随身物与饮品互动",
+          "俯仰视角反差"
+        ],
+        "palette_family": "中性冷灰系"
       }
     },
     "tags": [
@@ -2188,6 +2381,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "45f3834c59dc0e0dd48865af9e2e32386c4b7ac051051a290b187ed01b908e0a"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "甜美俏皮",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "肩颈锁骨线条",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     },
     "tags": [
@@ -2309,6 +2515,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "8f8276bb8bcf027079e62cbb515cf04f1c804680fec32ba93191402fdbdf0d34"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "俯仰视角反差"
+        ],
+        "palette_family": "日常自然中性"
       }
     },
     "tags": [
@@ -2429,6 +2646,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "a95c4ef41cd8aa99cc8b3bed42a68634e9346a92cf300b8844e881bf98f555b4"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "韩系时髦"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     },
     "tags": [
@@ -2551,6 +2780,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "2a7372e305e021cf34136a9d44144fe40f99dc43dae3d45bb7e68c6348738bcb"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暖米奶油系"
       }
     },
     "tags": [
@@ -2674,6 +2915,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "4091f18b64c9165d72ebf5f4103c8779e17c3ec4f760d6d22543b4bdaf8e7b14"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     },
     "tags": [
@@ -2796,6 +3049,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "8184af0472ce9064cc2d3f34a71106005de91591770125c23648408015079047"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暗调高反差"
       }
     },
     "tags": [
@@ -2928,6 +3193,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "9baa7fab56ce7e2b3c76a5e59ecdb14ea653cd92c78346bcb6b63a85c468bc81"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -3040,6 +3317,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "1c38153ae573d82a70cb59cd0cce156e25bc20ec181afae65d0b6ddb08f1f860"
+      },
+      "editorial": {
+        "vibe": [
+          "温柔纯欲",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "前景框架层次"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -3148,6 +3436,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "a4af7d3775f2ada8a659f5d3346601533d3bc2a1966d7e777e1a6513f6bc3dd5"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "腰胯比例曲线",
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -3255,6 +3555,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "ca0621cc8ce4955ded0d3adc45fe4f11829a36ac3177df17753e175f919461e0"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "知识分子Miu系"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -3364,6 +3676,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "8aa1748779bb2e65d0fd4fde83935157746a3db6e04aa13c050a41e4aaf26cc8"
+      },
+      "editorial": {
+        "vibe": [
+          "港风复古",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -3473,6 +3797,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "1b8722ffdf9d1b9d73fcebfeccba8a056409799fa7c86ec247bce550da0b749c"
+      },
+      "editorial": {
+        "vibe": [
+          "暗夜辣妹",
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -3582,6 +3918,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "e6c33814f3c4a0f9f8c5f1ff6a9929faa4c4a88efe824355f2c50f08eb3c97c6"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "前景框架层次"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -3692,6 +4039,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "9fce20d617e401265e85a4220869987e65235b847ae4a837c611248b33672e82"
+      },
+      "editorial": {
+        "vibe": [
+          "Y2K甜辣"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞",
+          "俯仰视角反差"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -3801,6 +4159,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "1bd5d4aa27260bc0ad6fcddbb22631037af9f8aeabfdcf1036fb9075edecec71"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "腰胯比例曲线",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -3911,6 +4281,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "b2cfd91625877dd37182575b76169f7d313a977fbc3c73fef6a8d17b8f590313"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -4021,6 +4403,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "529f8ac61c1ee6063355a46b6d03cbd84624bb8cf4261e3f65ef0bff3c159606"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹",
+          "元气明媚",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -4130,6 +4524,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "bce7e83981f3cb52e8b5b3e7806c5de65ad2586977deca992793fd14bb349d4a"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "腰胯比例曲线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -4240,6 +4645,16 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "51235a4215dfc6ac635cf3b0d6961de990fb74e69f751927ba95a98d0b988549"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚",
+          "清冷疏离"
+        ],
+        "hook": [
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -4349,6 +4764,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "22d2f7d87e01e6b5c646400fc15de65dee9423c669c4944244ef8476031110fd"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹",
+          "元气明媚"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -4458,6 +4885,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "e0137fbb73ce126969da1b8ba07cbf5dc30eea9f15648e84553a69fe87e54f5a"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "侧颜下颌线光影",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -4566,6 +5004,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "10fa6c53ec151a2965734903e0372033eaf0234d666d66cc1e49932e81beb159"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "手势贴脸与指尖细节",
+          "前景框架层次"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -4672,6 +5121,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "daa56a1ce4e30ad56ec1d47e3a5c57cef30a94e833f8e967d92c19369e84ebe9"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -4779,6 +5239,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "dd377f381af055c690b120b524cd6e41c806fde8d74a69d74b92f580bbc2369a"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -4887,6 +5359,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "6eb062b8885cee3c21818ddbc17e57aa7252072a57fa3ffa582c088b9577b3f2"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "贴身廓形张力",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -4995,6 +5479,16 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "4a65ec4079267e24214d761589ff8bf6aef237119380569cb1500a501a5e9f48"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "前景框架层次",
+          "直闪与明暗高反差"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -5104,6 +5598,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "eebfba9087b99550418d04de429b22749e26bffc4061a3353a8a74b81533aa67"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -5211,6 +5717,16 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "072b6d84d93274f1fbdbd273fc9dea603d13f4414b0e3fec8c4eac14613e41f1"
+      },
+      "editorial": {
+        "vibe": [
+          "极简静奢"
+        ],
+        "hook": [
+          "点睛配饰吸睛",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -5318,6 +5834,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "11a88d8254d5c6fc147d48ec666184aa86ad034b6aba76865f785f336a6a63e2"
+      },
+      "editorial": {
+        "vibe": [
+          "居家纯欲",
+          "清冷疏离"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "背影回眸剪裁",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -5426,6 +5954,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "0664f00aaff8bde394d62ddea221beca0439955d4264b787da47526d820aff3b"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -5533,6 +6072,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "e9e56dcbc104ae754e79de74f2780965698e74afb6213039fb062bf12982dfc2"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "松弛日常"
+        ],
+        "hook": [
+          "点睛配饰吸睛",
+          "俯仰视角反差"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -5641,6 +6191,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "5e42dc642a2be4918b624f3e68e615c99b970cf20e1c84ebffa14eb766e4a96c"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚",
+          "甜美俏皮",
+          "摩登都市"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "俯仰视角反差",
+          "前景框架层次"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -5749,6 +6312,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "af301be7af30bdc8d6ab977f80760722c06f0e4e435ceaf8c7c876106f08e8bd"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "慵懒居家",
+          "清冷疏离"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "手势贴脸与指尖细节",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -5855,6 +6431,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "f854dc7039c18ed4f9ae91fd80ba10c58ea3c439a7e3929892f545cc55df378c"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "知识分子Miu系"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "俯仰视角反差"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -5962,6 +6550,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "f039c965e455a85a7fcb73308f2549ca6254c42aeabc4314abba8aaabb3e1106"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "韩系时髦"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "随身物与饮品互动"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -6069,6 +6669,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "1ff08a2fec6c3a1e35fd10cb5ef4d09e0a48119b87225d30616c40785b2a06e0"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "韩系时髦",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "肩颈锁骨线条",
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -6176,6 +6789,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "36cd094201708ab9d13fad32b4f4aa91d7382c50cb12c27e8af0f5595691c803"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹",
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "点睛配饰吸睛",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -6284,6 +6910,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "b465e9a986a7fd3674a246a815c20f2e679d7fc26234d111bcb6827e82ccf210"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节",
+          "俯仰视角反差"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -6392,6 +7030,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "fc19c79d5e482c123f903c49bed57afdab15bb2ac27e1281779174b9fc25cc43"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "肩颈锁骨线条",
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -6499,6 +7149,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "1bf13b8af7426698adabc6963a55cfd5818b49a0c156de8ef0771722703a158a"
+      },
+      "editorial": {
+        "vibe": [
+          "港风复古",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "腰胯比例曲线",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -6606,6 +7268,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "8a5961a3e734cc2358b8ce27963704bdbcd1cfbab6de68af47deae61f6009e30"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹",
+          "清冷疏离",
+          "摩登都市"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -6712,6 +7387,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "7a659bbf6222e52f760a7f6d111e8b0290eb4954090125ab5e219e3468895da1"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "田园森系",
+          "清冷疏离"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -6822,6 +7509,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "1416c1f8949de7ffc9872b86c75b32761354df0e492a29442c5509886893c664"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -6927,6 +7625,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "eed59ee2d7b67f1cade56db8e468693394285d5e4578175b78852e2ad082c1ec"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -7035,6 +7745,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "e4ea697341d307f91ee8adb022f4c79caa06875614ef87a04df6890378ecaeff"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "随身物与饮品互动",
+          "俯仰视角反差"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -7144,6 +7866,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "84b52a265aee0e667e742e4c2b4cb96790e41b1a1bab9515cc9b581db37ea78b"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛",
+          "前景框架层次"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -7251,6 +7984,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "eaa3387a32b5c0ccce980c1c79e793b579d30a11bfd2ed7b2962700178e781eb"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "明快点缀撞色"
       }
     }
   },
@@ -7355,6 +8099,16 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "7627ac69a12ce56e35ca719d9cdb421704e57fe802d71c3dd6a955166179bc03"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "俯仰视角反差"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -7461,6 +8215,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "393e48a241d1215e7c1f6e14fce64f9e7ed035545007435cbd4e6e70a144b90f"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -7567,6 +8332,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "76d2437ad591996dc146f603aca5a6d76adc05200f0821ca1605f7a571f1e1ac"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "肩颈锁骨线条",
+          "异质材质碰撞",
+          "前景框架层次"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -7677,6 +8453,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "93c1f318ee6cb11c7a1ca58b0eca899a03a3845c99964c76394da5da82aab51d"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "居家纯欲"
+        ],
+        "hook": [
+          "侧颜下颌线光影",
+          "异质材质碰撞",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -7785,6 +8573,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "6ab5e60ba5f22be2aaeac6afc35164b2b5f7c22108771fe0bac7e084c4ea42ee"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "贴身廓形张力",
+          "叠穿层次细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -7890,6 +8690,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "1368c02007c03440055285d2958ee4e7c6aa39724156a04f4cad794cae464aea"
+      },
+      "editorial": {
+        "vibe": [
+          "居家纯欲",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "肩颈锁骨线条",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -7997,6 +8809,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "47fd0106696e1389c6d9b20b688e9f138774bd33cd90284449aad6e3cea802c6"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "俯仰视角反差"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -8103,6 +8927,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "9160ea43dbd2a39ab62dda864d5b8ad6859a3b907abc8c207bc386655d8ddbb4"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -8220,6 +9056,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "12f4ee550b290f8b7a64d1c41a101fe238bdd12270640a6e8af4616153d08815"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "俯仰视角反差"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -8339,6 +9186,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "0d1c542825aeca80dca0361b57a59291167783bb32a80a60ab8d79bf3709fa3a"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -8458,6 +9318,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "fe0d1153f334a5cc055a69d8b0c699b11c1ef1050025c6a1af24113b284ed2d3"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "居家纯欲",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -8577,6 +9450,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "da27ade77baa539606c81d8470acf133e51daded5f643ca22cfdebb609aae436"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "居家纯欲"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -8694,6 +9579,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "af52d267d2fe499d66f021e085badc4692eed69bdd0dd3dfcf6cdb6d3ab7862a"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "运动辣妹",
+          "清冷疏离"
+        ],
+        "hook": [
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -8809,6 +9705,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "86fd60c12841c19cf2fcca87a05d602a5631b3a9cf6eb119a0329a6f1b4d08f9"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "侧颜下颌线光影",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -8926,6 +9833,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "a34b9d5b31e06a64ff1c5293b6b476307d22e166e9cf5297312b806a2fafb7a7"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹",
+          "清冷疏离",
+          "韩系时髦"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -9047,6 +9967,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "41aa5fdfc0378a299c4b3852a9218c31c55c37616dda4111b1b0d3cc7ba7a197"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹",
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛",
+          "随身物与饮品互动"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -9168,6 +10101,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "4278a0ae7327968eeb2cdf73aafb572352114185b48a7fc50f452b28c8603bd3"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "摩登都市"
+        ],
+        "hook": [
+          "侧颜下颌线光影",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -9288,6 +10233,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "fa789f95516cc1afd602480d107ff8adb8ccff4165e871486a4c12dc7a12546a"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -9405,6 +10361,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "fd861deb372886b740e1b4e3a9144db7c4aecac19bf64388ced64255b192f0c1"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "直闪与明暗高反差"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -9524,6 +10491,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "23802d702faa76fd69c8f86158d708c9d829219e1211c11c3e8bbd9866f0dca4"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "居家纯欲"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "前景框架层次"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -9642,6 +10621,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "213c781f2ee715afa17704e067c4029ee0a0078afc5fdcd207d7ee3cd7f58521"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "新中式清冷",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "侧颜下颌线光影",
+          "手势贴脸与指尖细节",
+          "直闪与明暗高反差"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -9764,6 +10756,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "d3a59812075a79cbca2cefa4e81a11a081f8ee1d87838912bfff54ef36e57959"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -9885,6 +10888,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "82c21537be1267d1ff4cb6975ec56d1ae022d468f2a16406de9e7af736898f9b"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "清冷疏离"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -10007,6 +11022,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "f0bf4c36db45097b1b9bc4f63182aa561e3275fde04f19374e0dac5c12d86624"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "侧颜下颌线光影",
+          "背影回眸剪裁",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -10127,6 +11154,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "78c542b41fc4f4229335b2718c3b1b717035d05ec748fd80f54a4270496b911e"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "前景框架层次",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -10247,6 +11286,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "70a1290eacdfd277ae793def685b4f93b46bc15e88a5379e7012f7a81797fcb0"
+      },
+      "editorial": {
+        "vibe": [
+          "甜酷暗黑",
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -10369,6 +11421,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "bfcf8035de3f5e648694f27ab39673e20ee957e71ea6d1b04e9b38464822d8dd"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "慵懒居家",
+          "清冷疏离"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -10489,6 +11552,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "191d76a9123acb77f81fda2f4ec5681b6f5751ae4b6ba2c1a3e536d5fb2eb67e"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "运动辣妹",
+          "清冷疏离"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛",
+          "俯仰视角反差"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -10611,6 +11687,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "6674af88b2e0820566885cbb687ad437512dc4d895a8b883094ed48f62ecb5a9"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "复古胶片"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -10732,6 +11820,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "4a484ba829c4cd0f1fce626481dced792e7faedf1b7e752e432b6ca23e5ac5c8"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -10852,6 +11952,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "41895822d3ec87bf9b88c494e1eabb2ffb92c41d15c59eddb0e60d7786468eae"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "手势贴脸与指尖细节",
+          "前景框架层次"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -10972,6 +12083,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "13215a971f8277387b5b5720cc833a69e6328d4d876821bcf3235b569a32a629"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹",
+          "清冷疏离"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -11090,6 +12213,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "bdd331ad7bccac7cc3bbd7560f607906ac0b48ddbe35bdd3ab295249bee599e6"
+      },
+      "editorial": {
+        "vibe": [
+          "夜拍氛围",
+          "清冷疏离"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "眼神直击与情绪瞬间",
+          "叠穿层次细节"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -11208,6 +12343,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "b5d22dfc0f016589c940e43e5a7f9d4f1e685c5a9231b3c292bcb9d9683c7fc8"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "叠穿层次细节",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -11327,6 +12474,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "eb4fceebc2fe7fd6a5ce1b714d519d9ebd93c607d18c840969c01db0cb8ee875"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -11447,6 +12606,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "7784c67ca2fd48bf4433131ebbf0d4db8f6be3f98b2513b41e3bf60470de3c20"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚",
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "直闪与明暗高反差"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -11568,6 +12738,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "4b6524ee42cbca81bbd3a241d35ea776377fbe4b1a2f3ea03d4f8657e072fd0c"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "叠穿层次细节",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -11689,6 +12871,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "d628993de6e3e75bab86c9ef1422d0c33b39359551fbde0235b4bdaf84a42e5e"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "元气明媚",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "腰胯比例曲线",
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -11810,6 +13005,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "6d6b7c8fea9313c5caf4b1b7d8482e4a4786ad838971bac02a510e9ac2a32fee"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹",
+          "甜美俏皮",
+          "摩登都市"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -11930,6 +13138,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "7444c35c9fc4c906613f1b4729fcc5a6c35e646eee7e64f9b6cf55c407796e3b"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "清冷疏离"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "贴身廓形张力",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -12050,6 +13270,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "db979e4179b7bc8cc6e8a11d102701b0972dc3f0842bb5dfa69a24225b76f361"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -12172,6 +13403,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "7e259def6ab0819a8ed6d68fecf39fe57a1a498378b7913ffe66e1389073861b"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "极简静奢",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "背影回眸剪裁"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -12290,6 +13532,16 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "9e2815f3bda84c92b08caa139d67c9d7188bda3230fd8328dffec1ece89d33c8"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "局部侧光光影切割"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -12411,6 +13663,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "774a21c2ee868be8f4d7d213a04f678af67af2c1ef7209bf80ea0dd19e47e7c7"
+      },
+      "editorial": {
+        "vibe": [
+          "夜拍氛围",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -12533,6 +13797,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "2383ed84f1b4a03144cf9ea39ac88a319dda0882fbe13d1cf91129001c21bf15"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛",
+          "俯仰视角反差"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -12653,6 +13928,16 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "76875e2f475d604558688c3fd32e74e7f3f9419a927db389e1217b05ab4aaebf"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "对镜自拍互动"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -12775,6 +14060,17 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "cc1c2646c75c99000579fad0e6df5816bc79f2eeb1543abf01ccdfcd6c1919c0"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -12896,6 +14192,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "d46cd192ee5f831244353450bc034a3dcfda2934deb5d8dbf7c418b50a90e6be"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "清冷疏离"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "点睛配饰吸睛",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -13019,6 +14327,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "763f82e1ddb0c2865776b8978bb735e05d13d3d45a15499c586dfcfb06c4b49e"
+      },
+      "editorial": {
+        "vibe": [
+          "甜酷暗黑",
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -13140,6 +14461,19 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "3ff5e3e54b15aefcb80b3d5e2acfb60aee13f89783aa8a7233548f363fabafbf"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "摩登都市",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "肩颈锁骨线条",
+          "叠穿层次细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -13264,6 +14598,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "63cf49e6b129e9ae89ae73972511f09dea90c5638b2106db32b49fa839c43ac9"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "对镜自拍互动"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -13390,6 +14736,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "8fdc9489b3fcba35913fd1e947e4b3a9b2e86b6b86c2820f8f223080692006ff"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞",
+          "前景框架层次"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -13513,6 +14871,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "944a2e6ab959d6ded4118d804cfb95c4aa857ef33d8fcfc44041261dcb3fbcd5"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "元气明媚"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "前景框架层次",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -13634,6 +15004,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "d8a23cd243faf68798d1836214067177586cff2e0ee2a91ef90886ee9c3c4bd2"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -13756,6 +15138,18 @@
         "date": "2026-11-17",
         "method": "visual-inspection",
         "image_sha256": "06eb5570659ab68f05f9d88f515b0eb4d813a6840a0cf969a92b27627621eddf"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹",
+          "韩系时髦"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -13868,6 +15262,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "a35e8d79a1034a8fde61805c6a316bac703daa2fe0f39c00264bf8d286e5c31e"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -13980,6 +15385,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "4dcb77af93349239a228627f2556268fd3e994d1fb36eb27dc0512152aade836"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -14093,6 +15508,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "8ec5be607dd43007b47922a931d497b362d4ca1c377a8029c82865c9a8491cfd"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹"
+        ],
+        "hook": [
+          "点睛配饰吸睛",
+          "手势贴脸与指尖细节",
+          "前景框架层次"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -14203,6 +15629,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "b668c35c3e2f7a43e85c24e7181c040505fa7557331c20f60da1ff391fbe5107"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "贴身廓形张力"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -14312,6 +15748,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "8cb0e8031d1bc04c7d70a2b509c872320ebc6e346741fc51ab6f66ab4f7d1e76"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "叠穿层次细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -14423,6 +15869,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "cba66374b02f33a1b7c2e5434f2c23f09c3a55ce1f71f116856e4b48e1f3d888"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -14538,6 +15993,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "550a86ba0ab112d9ec8954b3dd636b9655605ff3f29939ca5c5b4b76fedf3bb5"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "前景框架层次"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -14649,6 +16115,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "37b62393de1f01027eea16eaae8587f6c32355036623f6c77254ab6c83197926"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "手势贴脸与指尖细节",
+          "前景框架层次"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -14763,6 +16241,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "86852f20dc8acd071d404bc2efb7f606dc1f6106fa0f94227e36dd873816b271"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -14876,6 +16365,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "eda9f935ddf4cddb28c712ee1001f8b7a84089dafabb9d9f15d5fbe5ddac7b86"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚",
+          "摩登都市"
+        ],
+        "hook": [
+          "随身物与饮品互动"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -14987,6 +16486,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "99c8c2b316fbd3f966082ec6cb028eeddec827e86070ba183b29b9408ac38f38"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -15099,6 +16609,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "4f685f1b074739f334b63a53f1928e8725bcd2c2316ef7866d490f547c5c4c61"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "宠物同框互动"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -15211,6 +16733,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "f3f48aa031d3c80b580aab71c1aeeb519bf8653afec9ef47a0dee7c241737c0c"
+      },
+      "editorial": {
+        "vibe": [
+          "夜拍氛围",
+          "美式辣妹"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -15322,6 +16855,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "1ef06896e8687fe4c7bfd1b50d580af5a75d1b112a10ae375569c8e8958e5d45"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -15433,6 +16975,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "ffe45b29265aec35d83acf1d434939de6374bf946146365677bed3ff3d3468a5"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮"
+        ],
+        "hook": [
+          "点睛配饰吸睛",
+          "手势贴脸与指尖细节",
+          "前景框架层次"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -15545,6 +17098,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "9487f250de209b2b02e925c99986f35a9356173b8782fdb1761456079083fdf9"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -15659,6 +17221,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "318eb89d840a4d7ec8f6e881fb025494c3c7a3806a77e7dc35a38b28c44e2587"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛",
+          "直闪与明暗高反差"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -15771,6 +17344,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "375aac29b571010c1acf317f568065efb471d1f57e08f68dd7250c766a1913fd"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞",
+          "俯仰视角反差"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -15883,6 +17467,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "3e7ac1bd781608f9d46499e4071a3a3654ed9cc08b12fba18d338d828ff87f2f"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -15997,6 +17592,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "45c415e5b40651c765ac60b7e8ec5c445ec118f6852a884292ddfeb365148403"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -16107,6 +17712,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "2a1ec1d315c8058de40e063efa2acfe11b5ee3069ed22141d83feeeecf191ede"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "摩登都市"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -16221,6 +17837,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "ad26e10811f4a5b39ee979ae729526ef6085c7ffbfcc9d7db08f6e8c44f47efa"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "俯仰视角反差"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -16332,6 +17959,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "1d54cb25753dd2503c7c283636a5cb3d86ee5bdcf8fbc864d0cbd5a5dd4ca72c"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "元气明媚"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -16444,6 +18083,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "902d982a1a5ba1919822687a117bdbb336853307f49b39b50afbba3d0d38394a"
+      },
+      "editorial": {
+        "vibe": [
+          "极简静奢"
+        ],
+        "hook": [
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -16554,6 +18202,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "80b22ef081a208f7502d3686cf60a93c1fb3cee4763a8a126ce02307b21d4797"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "肩颈锁骨线条",
+          "背影回眸剪裁"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -16662,6 +18322,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "3d8a68b81c68fad142b1ecc261053318404bb2753131609cf6321e732adc10be"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -16774,6 +18444,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "f9f4a6314fbde7df776ad123292ea876c02dcc4c24f3cb9172eb813a0d89997c"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "前景框架层次"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -16888,6 +18568,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "728987dda016945474dc9382de0f15bcbd91ea39fa8d306d60816d1eb59b308e"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "清冷疏离"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -17003,6 +18693,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "f9c547284b3aefcb1d8f56a7ebe759a1cda50f43e8d124e27cd8ce779083c140"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -17115,6 +18816,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "cf8551de696bbd4998143946ff4b94375f51f795a960d0dca138df34e8fe1424"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -17227,6 +18939,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "7344ea6f4728b04c333af451b393c3009eac2025cec4e10ef364ac4cce558afb"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "局部侧光光影切割"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -17340,6 +19061,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "ede2387e4e726fc52ee8c7c0aa52585b166685f6699132b5bdd6d28b64cbd4be"
+      },
+      "editorial": {
+        "vibe": [
+          "摩登都市"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -17453,6 +19183,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "68ee45fef03ae79a1a0c788f403dbec4e1f4aa573af80b01169d2eef945d1615"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "肩颈锁骨线条",
+          "坐姿与伸展腿线",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -17565,6 +19307,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "7f3a1f72b75c1b5fcecdc14098762193e82d6e0ab8c608f37d7cb74d1a710f83"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "前景框架层次"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -17676,6 +19428,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "360baf283a550f85c6322e1b88c61ec3f3f6dbc16175a75e3fa5fbbad8de0be6"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -17791,6 +19552,19 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "81c2623817ec1e08e72d563404811525d1aa179445ad2137bab6b794f610c977"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "元气明媚",
+          "摩登都市"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "手势贴脸与指尖细节",
+          "前景框架层次"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -17905,6 +19679,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "8c55da664f1a53b5752ee49ba1b11b49b9dedef73e8a9ccffa122ec10da38821"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "慵懒居家",
+          "极简静奢"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -18017,6 +19803,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "41e08239bc081fcf5e4c5212b52226563d1349b18bd3f7ded25d71195e080629"
+      },
+      "editorial": {
+        "vibe": [
+          "温柔纯欲",
+          "松弛日常"
+        ],
+        "hook": [
+          "肩颈锁骨线条",
+          "坐姿与伸展腿线",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -18130,6 +19928,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "3328a49593c82c04cd7f524e88117d5cb623070804618dac624a8dc4e822cc80"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "美式辣妹"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -18244,6 +20054,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "ada03fab83922b1cdbe22c99e2f9e689a3f7a1462ec459f879cbca3e177d906d"
+      },
+      "editorial": {
+        "vibe": [
+          "港风复古",
+          "慵懒居家"
+        ],
+        "hook": [
+          "叠穿层次细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -18357,6 +20177,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "037a1f5049815f49fe99994238c2d5bae955752ee0616f3bd31bf4238ae01b17"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "俯仰视角反差"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -18469,6 +20300,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "934a3c0e16a7f94ebf9d023eef546569159cd396d9cd8c68e6121e34e95932f8"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -18585,6 +20426,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "712ee85b1561a1b866d2c411f7ea4a5e90e9e05f7b3847656282cb7ffd22847c"
+      },
+      "editorial": {
+        "vibe": [
+          "居家纯欲",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "直闪与明暗高反差"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -18696,6 +20548,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "99b7f2568f716992cd8e1182d5c1b8316aae1068948ac6dbaf3d08dfcbd32ac0"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -18811,6 +20674,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "df791d8b75f6aa0652fc43e96e22130a0cda8892c42e069061aadb1fef9eeb57"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -18924,6 +20799,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "fa4d29d9b1e9fec3fa9ae048e444fd66f6acdb4056e883999a7c6d8eca00bd61"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -19037,6 +20921,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "80449a25b45619a6369bfecbaf98d08f0aa295b14971d0beb319e8c50057ce43"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "贴身廓形张力",
+          "叠穿层次细节"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -19149,6 +21044,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "37ecffe0cb0e68a95b6b052b830a48b419f5998b232a19cbb026286360262cbf"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛",
+          "前景框架层次"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -19263,6 +21170,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "68fdf928020e4616506c314defa9683554c3c95cea55db4c473c4482644792e8"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -19379,6 +21296,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "dd452b60d6f32bdae0ef49039443fada5cb1cdbb2a5f9aed08fefd6ba9883cc9"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "明快点缀撞色"
       }
     }
   },
@@ -19490,6 +21416,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "00976ed46be98e7b79f9ef9301bffe8a10e89d2fa0ce6a833481f88f9863636f"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "贴身廓形张力",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -19603,6 +21540,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "84df6e64140f23a61abaf0e33f052b9e5c8f058cf5ad2096742e62636d8271f1"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -19715,6 +21662,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "1c389863199158c9bc597487ad712efb4334bb9b524aadb1612c48cd41e27439"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "美式辣妹"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "贴身廓形张力",
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -19829,6 +21788,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "6cc295368899947dcf5632e734064e1b1fcb918ba3cad7729f07a30cd53d11d4"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "清冷疏离",
+          "摩登都市"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -19942,6 +21912,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "8ea4378076294807eb00555fa447fb21660dbc5353a585260493dfaa39dad810"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "坐姿与伸展腿线",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -20053,6 +22034,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "ff153d44019e5796669cc2519d3dadc67c3411f54397f8ebe25fb7a125edded6"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "松弛日常"
+        ],
+        "hook": [
+          "点睛配饰吸睛",
+          "手势贴脸与指尖细节",
+          "对镜自拍互动"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -20166,6 +22159,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "68a24e5e2d879c133bbbad5cdfbf6c489c71b0fa5ae7b856ec280f035983828e"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -20277,6 +22280,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "881a24e2b647e5781a74575ee743d82715f170d4964bd6a3ce9c82397c2d34b3"
+      },
+      "editorial": {
+        "vibe": [
+          "温柔纯欲",
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "肩颈锁骨线条",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -20390,6 +22405,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "fc75a67479b5a8f657e401caabba0943df2c25a0948a36baa48fdeedf8c8c266"
+      },
+      "editorial": {
+        "vibe": [
+          "摩登都市",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -20505,6 +22531,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "cbc43dfad04ff672a1e54cb9440c1066d98b0df54257588ba1b39d1f3cf8c10e"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "背影回眸剪裁",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -20617,6 +22654,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "09d4cbf1004f707dc29d83baf273badf94869a2d16b1149020dc6cffc8430aa0"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "居家纯欲"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -20729,6 +22777,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "2cb30b78a82f9b6912ed0441faebbc5af5d535f9e9893cbf7cd759f08c8eb0d0"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -20842,6 +22899,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "7fcfc97a171abf38e935bb832099459b6265bc5db4e0ee912302f0dde2ecc055"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -20954,6 +23021,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "de8625a216a6c4ac58c3e7a6b72cb69321f8336ab3e312d1ac6df43a80dc9d83"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "对镜自拍互动"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -21066,6 +23144,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "36bf074b9b60865be30735e18c37dc917c59d02144acf6d08f181f4e75d1a9b4"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "清冷疏离"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "叠穿层次细节",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -21181,6 +23271,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "77c0dd77f8a8555cbaeabf737dc5ce7b559a0fb8498e173be91e6e1360d2e7d8"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -21294,6 +23395,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "2bc0289c1b99d41a46f24fea307a8e30258450df40370fb5116a90bd55d7daf7"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -21409,6 +23519,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "65165d82c4f5042e166c3dc8c72e4aaab1a0e024f46fd0bfdcd8eaa1524a083e"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹",
+          "元气明媚"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "坐姿与伸展腿线",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -21522,6 +23644,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "7dfb324eff524e5960a36cf0faf1313fd5c011b4214c9767b490940872e4882d"
+      },
+      "editorial": {
+        "vibe": [
+          "温柔纯欲"
+        ],
+        "hook": [
+          "贴身廓形张力",
+          "随身物与饮品互动",
+          "前景框架层次"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -21635,6 +23768,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "5ebf7a546bf4e980756c75dbfe0a7501f939789dd8698690e51d142bc57a0c58"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -21747,6 +23889,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "fd976a77b7463cb29015e631444e68a2d739dd03e172d268d6a6d9701c7bd938"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -21859,6 +24011,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "315616900a754ef0350a35561336db3f23fb41ccc353f4e93e13764e9db583b3"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -21971,6 +24134,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "2b7f53f7e2f9531e9849b748a732a58872c166f1a79c4c81cd8f025c6d865dde"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -22083,6 +24257,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "7c25954921e6b80c39a27a29557555c9b6ec32bb99657fa4ce2fe277b3569f81"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -22195,6 +24379,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "68f12ad65e326857a8c556aedbd60a0dd38829f8983e83ab6abe449463f9b308"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "对镜自拍互动",
+          "前景框架层次"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -22305,6 +24500,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "62797cf6489585ed25d6ea2188e328af7e52dfb0aba7efdabe0f0291bbd6f210"
+      },
+      "editorial": {
+        "vibe": [
+          "温柔纯欲",
+          "松弛日常"
+        ],
+        "hook": [
+          "贴身廓形张力",
+          "叠穿层次细节",
+          "对镜自拍互动"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -22414,6 +24621,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "206b1f5c01a1bf175d9b61e6576e4b7f3c865c038ce508e28e1976d88fabd04b"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -22526,6 +24742,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "69966b96b0fc807503c0c3218ff93ddd0e5ecfacda5db210fba79a36ef3e16f0"
+      },
+      "editorial": {
+        "vibe": [
+          "港风复古",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -22637,6 +24863,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "2cbc7f173f4f83fc37fc0b8d27d546bc5feb1f672a7bb9d6d382a1d1ee9b8933"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -22750,6 +24987,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "f28c7628760e26b24e8f79b0fc479c16dae82f9497fbf086458353fcad37cd5f"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "明快点缀撞色"
       }
     }
   },
@@ -22860,6 +25106,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "e49bb0207914494ec778f378ecf6d3fc3530c0d4d254f4e50724632a3f1efd03"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "手势贴脸与指尖细节",
+          "随身物与饮品互动"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -22969,6 +25227,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "a2bdc0f492440e51b1120b0f5d7a7c53215064958dab9de6ffeb2eaef53f7ce2"
+      },
+      "editorial": {
+        "vibe": [
+          "摩登都市"
+        ],
+        "hook": [
+          "前景框架层次"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -23081,6 +25348,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "f0d5c003354965d800f4d3ac130bc3f76aca2539b8bd048f7f4f3f1390965b6e"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -23194,6 +25470,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "aca335dce2f69ac13f906cdecb3cb0d7808cccf4947c725fff32cdad67c2fce5"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "随身物与饮品互动"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -23307,6 +25594,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "9f273fc228d3f1faed2003f9d1ce4053c0d61f19a64092ee29c36d6c30c00af5"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "直闪与明暗高反差"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -23419,6 +25715,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "915aec6a78be1f35c00e18399a3e69222f38970aae4bc3900d1ec4693ba3e9da"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "随身物与饮品互动"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -23530,6 +25837,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "e73a5e527c648a8bb8086df7ac5e270a4c3af52f5ccce309f8e9e7bdec77f6d8"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "腰胯比例曲线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -23643,6 +25962,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "decc6ddd34ba100b9aed27bbab8bf2c185efdf6504432c86942ea37d3d88d051"
+      },
+      "editorial": {
+        "vibe": [
+          "甜酷暗黑",
+          "慵懒居家"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -23753,6 +26083,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "4e88f82db85d4f8456550cd771d19867277563a66c55d468e62e2bd046de1662"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -23860,6 +26199,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "8547eab87695bb55a5bfef711ac44bc0233b18c3c28486d755a15561b1545e71"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -23972,6 +26321,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "3a88d556569e7d071004fb6f7314ae02e83e81575f7f780c18f42ddfc949a4d7"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -24086,6 +26446,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "e95123a702339135cc8baf4a67835e891f82f9e7474f5030945785db19e3a962"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "松弛日常"
+        ],
+        "hook": [
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -24197,6 +26567,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "0f35d485fe86534aa5e541ff2760b1451f18326ea57e26715708c7d9fe0617b0"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -24309,6 +26689,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "8727e94ff4a8b037db6dc6103939854772bdda68bc93191b67a0e70ae2f1e49f"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -24417,6 +26806,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "3859a626513d09c50e7ef51a9bca70e942cf1290a74303da67bba471dead64f9"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -24531,6 +26930,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "412ff19357a4ca0bb9204b89a3d9a49e75cb6159ed88afa1d8bfd2648b05bcd7"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -24641,6 +27050,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "a513935634a9d16ae67979bf321b7b7308c8d61e1b66fa0510c02778125c3bcf"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "俯仰视角反差"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -24753,6 +27174,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "048997604bd90781d4882741fe37548f061b80c590ac2ee14a89112a20435e25"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -24864,6 +27295,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "54e0ac68dcd875f2111e1dd268ecdfbaa2bcb3c8ecea24af67c0b14660141852"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "坐姿与伸展腿线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -24975,6 +27418,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "f9fc1e3ceb6ff6b8b72246e87b9ef3d1df6efd614693818e1c0be72e8c21179a"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "点睛配饰吸睛",
+          "对镜自拍互动"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -25090,6 +27544,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "747f67052257c30a2c2e7589aaeb77e33301919cf3ac6fc633e264e7706a8103"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "清冷疏离"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -25204,6 +27669,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "64cf6a07531611f8486a665b3913e143dd9a47e64c65e782aa1ea695f4abad5f"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -25317,6 +27793,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "b699f6cfc802dd3d4e2153d645a5913e9311d2b7b3cab70ec9853089daa86417"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -25429,6 +27914,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "9909c233d951356292132cb7df406f555f357df9fb32ed5bcd4a8d6d16c081c0"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹",
+          "慵懒居家"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "点睛配饰吸睛",
+          "俯仰视角反差"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -25543,6 +28040,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "ee8585862fe9040f87d318f955b3aec9340e91728cb4e94ea473a5731ae62533"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "慵懒居家"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -25653,6 +28161,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "c4916f1f89bae1a7c5fc0b0f25333f8529e6cb1f30f7cf265afb6da080811de5"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "贴身廓形张力",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -25765,6 +28284,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "beeaf87f10324cea0a9032c0a1c417c56deffeefd124f07c23cb9183d5ca80d3"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "俯仰视角反差"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -25876,6 +28405,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "6e95c8237624ad42b69ceec579769151bc1fe24cb83a04357fe1a7ec35b6de9b"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "对镜自拍互动"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -25988,6 +28527,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "40ecdb9d98b023a150f37ff14737f0e11578e06f598a086e46edfde43da5229e"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -26099,6 +28648,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "a33efd66ebebf0ba86a91a660e0fe4c30e9525f0cf327941829a3255cb541ae5"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -26211,6 +28771,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "7c1f6e5f8b3328b35f69994ebf06efef64e6aefaff0a031064007a4adc4beed3"
+      },
+      "editorial": {
+        "vibe": [
+          "摩登都市"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -26323,6 +28892,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "1e3b975909a1b1781877f0d882c4acaa21d9a7e1d305e464a6f47eac392ea960"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -26437,6 +29015,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "3c7755a71077429a907d408fd4e5413ef41671d18c71ef4242ba8fcd718f69da"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -26550,6 +29138,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "a20ade4bb0d83dc618bdd6d325cd3977aeab80f540f24645c986f863d34589a9"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "慵懒居家",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -26661,6 +29261,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "59674f1f1be1b51d368d237c957dac0d342c3d541911966508e845712ac93a88"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -26774,6 +29384,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "6578c674c8f1f4d103e2a4332a924ebf11df92c675d1e24b7103a03cbc73f21b"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -26886,6 +29507,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "f739b0764bd811ddbf8095d4052fbb3202f5dddbee47c6384dd1af6691eacc7c"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "元气明媚"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -26999,6 +29631,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "a39be40933afda60d5a2fd13de5d9ecf51cfd71e7e214a6742d75dbd413ecfa2"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -27108,6 +29749,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "2cfb188e0901e51c82fa61795f04f77e68c22c58648a5d41ad455b57df19c862"
+      },
+      "editorial": {
+        "vibe": [
+          "摩登都市"
+        ],
+        "hook": [
+          "怼脸精致妆面",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -27221,6 +29872,19 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "3410b8443396a4405659bea14826193e7783fe8c331b16809893f9d1cb9b0cac"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "美式辣妹",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "肩颈锁骨线条",
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -27335,6 +29999,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "5705d1052371a0644c502dcb7f2d835bc6e6e0229ac9525b58c81d4b6270c5a5"
+      },
+      "editorial": {
+        "vibe": [
+          "居家纯欲",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "背影回眸剪裁"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -27448,6 +30123,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "c2b6c1a7f0d6a7e6aee153edb7d78cb9588e3f44cb169556fac2cf6e054a7f27"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -27560,6 +30245,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "ff4d8c4e4eea6134d53196f827eda3f542f70d0008a87eb17ca7fd020f5b9b0a"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "慵懒居家",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -27673,6 +30370,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "584566a3b292155b5d9e8a5bea239b5a40795667cdabd6e3f893e8863d5053d7"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "慵懒居家"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "随身物与饮品互动",
+          "前景框架层次"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -27786,6 +30495,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "b7b997f3c4d3c0c7866ff00741f171d579ecd4d814dab22d7531eb52b21c679a"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -27901,6 +30622,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "0b989ae14f07ea77ebb1c858de5f4a7b15cf15a7e0b883cb8c93ba312884f38f"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "清冷疏离",
+          "摩登都市"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -28014,6 +30747,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "fdd1eca567fb9997a84c2a82652dc3d6273b3fab1c8c209c99fc6e1407cce5e5"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞",
+          "局部侧光光影切割"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -28129,6 +30873,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "5632444100f871c67fe8de1ec97d185a4951bfafeeae607ae54db1e4fb2b5e92"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "贴身廓形张力",
+          "俯仰视角反差"
+        ],
+        "palette_family": "明快点缀撞色"
       }
     }
   },
@@ -28241,6 +30997,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "00cef64e50020f7895335fd259bc9472535eaf9a620d56b7a499b539ffaef37b"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "清冷疏离"
+        ],
+        "hook": [
+          "贴身廓形张力",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -28355,6 +31123,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "ecd5dd921c1dac641f248e656907a6e3cbd899f2b4c0e390dcbb829ee7c304eb"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -28467,6 +31245,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "21969c406f0ad0517e1d8215098878f847119078efbfd1f4e405550bdaa08fcd"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -28580,6 +31368,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "3d2aa5466160579bb2f2327ed3216b68e233e1111c25e3946a0a8db39cedd29f"
+      },
+      "editorial": {
+        "vibe": [
+          "甜酷暗黑",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -28692,6 +31492,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "ccdf8ce707ab49e5efb73d9dfa3a6fb6e846aa3374fba97931abef8eaf34f4ba"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛",
+          "前景框架层次"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -28806,6 +31617,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "bb12cec8781660d864b914ea9fb3cfaa9a2e362639b2a3783799a30c779efb18"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -28918,6 +31739,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "123ef0a9eb36ff751b0bf32d8b7bbf1e8c6ce5746840bc1473d19acf7e00acb4"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "贴身廓形张力",
+          "异质材质碰撞"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -29033,6 +31865,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "d78f375d8787bd4afd775d85df76d79c2ebf3ce35a54b0f11f66e673a250e056"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "手势贴脸与指尖细节",
+          "直闪与明暗高反差"
+        ],
+        "palette_family": "暗调高反差"
       }
     }
   },
@@ -29144,6 +31988,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "c13e72e9a550840c94b220d71fd5599d622386ce9a8c8273abb0fc0683901ebb"
+      },
+      "editorial": {
+        "vibe": [
+          "慵懒居家",
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "前景框架层次"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -29258,6 +32113,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "41f0ab0d47b5d6e95823c0020eda31601eac54a9cd45c6be2cefa783c860f774"
+      },
+      "editorial": {
+        "vibe": [
+          "运动辣妹"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "叠穿层次细节"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -29372,6 +32237,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "4dccbfb2888c59d1b28a8c836d9d63facc556716c84044ab111c1a6a662e6c63"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "温柔纯欲"
+        ],
+        "hook": [
+          "肩颈锁骨线条",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "清甜粉彩系"
       }
     }
   },
@@ -29486,6 +32362,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "52754d6b65d3ee7c52fce0a367508b8d608a2d856114d3491f3c8b393baa2cc2"
+      },
+      "editorial": {
+        "vibe": [
+          "极简静奢"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "随身物与饮品互动"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -29599,6 +32485,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "339320c6600ab71934cd7043b5633f91a94dca8610007ab92829d740aad67746"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "异质材质碰撞"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -29712,6 +32608,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "00ceddde640689cff5091566c0372aceda627eafbd6f5a73a6e4317e01c29f39"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "松弛日常"
+        ],
+        "hook": [
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -29823,6 +32729,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "c46f7ced06b048c85d46853f8c1ee9a68754fd788a64e82813cc9ab10f1ecd8e"
+      },
+      "editorial": {
+        "vibe": [
+          "美式辣妹",
+          "摩登都市"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "坐姿与伸展腿线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -29932,6 +32850,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "c0ae4b9856a1684c77109213ec1d6657f744502d98e0542a3b38a1faff53092c"
+      },
+      "editorial": {
+        "vibe": [
+          "松弛日常"
+        ],
+        "hook": [
+          "对镜自拍互动"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -30046,6 +32973,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "00eee5471c6654a16b5a82bfda0f272da9652f1d8e80c36914bd806ca2814aac"
+      },
+      "editorial": {
+        "vibe": [
+          "甜酷暗黑",
+          "元气明媚",
+          "清冷疏离"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -30158,6 +33097,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "9658a0f3daff7be04c10223027b0bb9a0e3d5f1d95f33a769df867d5378d7501"
+      },
+      "editorial": {
+        "vibe": [
+          "韩系时髦",
+          "松弛日常"
+        ],
+        "hook": [
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -30273,6 +33222,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "93265b4eae85dcfc0b1fd44800f95baf38b23a7dd9b268f9b8ba9fc3fd9e5f18"
+      },
+      "editorial": {
+        "vibe": [
+          "居家纯欲",
+          "甜美俏皮"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间",
+          "点睛配饰吸睛",
+          "随身物与饮品互动"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -30387,6 +33348,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "74f0555d9108186ab8d25829d670de4b10378f69f5bd3efd5d3ed1f9b8aae1d6"
+      },
+      "editorial": {
+        "vibe": [
+          "元气明媚"
+        ],
+        "hook": [
+          "腰胯比例曲线"
+        ],
+        "palette_family": "自然清新冷暖"
       }
     }
   },
@@ -30497,6 +33467,19 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "aa50429a2750913ecfe13a8f810f4bd8260c4c6dcab97d94f20cc46d10d10f22"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "Y2K甜辣",
+          "清冷疏离"
+        ],
+        "hook": [
+          "腰胯比例曲线",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -30610,6 +33593,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "cbae7f4a4c675762f9e8d07a4624da2ba33a89a9569b388b06f3461cf685d201"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系"
+        ],
+        "hook": [
+          "贴身廓形张力",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -30721,6 +33715,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "b031c7f70f1986cbb25b41ff96ebadfe2f774306b242707402643a4db7c568a3"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "松弛日常"
+        ],
+        "hook": [
+          "叠穿层次细节",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -30833,6 +33839,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "a1a4cd9ee949afd2a12fc36ddbdb64fbb2cace667e55c50dbabfcb5dd642cc37"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "摩登都市"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "随身物与饮品互动"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -30948,6 +33965,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "fcc21365fee56a73c8d63b6757a0b41b5777022c96947f0ca6feb2b4582dea38"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片",
+          "元气明媚"
+        ],
+        "hook": [
+          "坐姿与伸展腿线"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -31064,6 +34091,19 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "a2949082e9830d78e3c8fd638e32e7f22a1aa37da215959014cf3499ea1d8e05"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "清冷疏离",
+          "韩系时髦"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -31176,6 +34216,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "932792f7c93413d1bf23e0b9c3cdd0a494e2768116a919143f1d67b1e94de836"
+      },
+      "editorial": {
+        "vibe": [
+          "复古胶片"
+        ],
+        "hook": [
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "日常自然中性"
       }
     }
   },
@@ -31288,6 +34338,16 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "17de24d529e658a007bf3fddebf5ca1d8dcd5f29174eaf91cc26de6cadf12490"
+      },
+      "editorial": {
+        "vibe": [
+          "甜美俏皮",
+          "松弛日常"
+        ],
+        "hook": [
+          "眼神直击与情绪瞬间"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -31400,6 +34460,15 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "7db77b197befb8cb512a6bfec2002c5a3f35badb0062719a7fe6df2803eb95ff"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离"
+        ],
+        "hook": [
+          "异质材质碰撞"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -31511,6 +34580,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "4f67a545c073f1d2540a21cbab035dd60a1db8b9d8eab731158df306837a7c54"
+      },
+      "editorial": {
+        "vibe": [
+          "芭蕾少女",
+          "松弛日常"
+        ],
+        "hook": [
+          "坐姿与伸展腿线",
+          "叠穿层次细节",
+          "异质材质碰撞"
+        ],
+        "palette_family": "暖米奶油系"
       }
     }
   },
@@ -31623,6 +34704,17 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "f61de4ecb84bfdadd9afedec8355bc80346833507ccfa59024c3833d47738429"
+      },
+      "editorial": {
+        "vibe": [
+          "知识分子Miu系",
+          "清冷疏离"
+        ],
+        "hook": [
+          "点睛配饰吸睛",
+          "手势贴脸与指尖细节"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   },
@@ -31736,6 +34828,18 @@
         "date": "2026-11-19",
         "method": "visual-inspection",
         "image_sha256": "5d9c047b31146b7e7808cc139ae18f77a1e3a21a75ef530525801e4d18304597"
+      },
+      "editorial": {
+        "vibe": [
+          "清冷疏离",
+          "松弛日常"
+        ],
+        "hook": [
+          "贴身廓形张力",
+          "异质材质碰撞",
+          "点睛配饰吸睛"
+        ],
+        "palette_family": "中性冷灰系"
       }
     }
   }

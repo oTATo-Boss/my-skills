@@ -5,9 +5,9 @@
 - status: `confirmed`
 - author: oTATo-Boss 提出审美方向并指定原始资料，Codex 辅助提炼与编写。
 - source: 用户指定的小红书公开创作资料整合，作为独立的图片与视频审美指导 Skill 维护。
-- version: `4.20.0`
+- version: `5.0.0`
 - collected_at: unknown；自研 Skill 无独立收集日期，各批参考图片的导入日期见下方版本记录。
-- recorded_at: `2026-12-05`
+- recorded_at: `2026-12-06`
 - license: 原始资料未附单独许可声明，本记录不新增许可。
 - evidence: 来源项目为「去皮土豆 oTATo」，以下按原项目相对路径定位；正文参考均随本包提供。
 
@@ -278,3 +278,11 @@ plan_set.py：post 模式改为单一场景，每张提示词共用同一套环�
 ## 4.20.0 · 2026-12-05 · 日常原相机与夜景直闪
 
 - 补充日常原相机和夜景暗调直闪的光学写法，并细化造型、表情和现场细节的判断。更新日常原相机的完整 Prompt 示例、提示词检查词表和对应回归测试。
+
+## 5.0.0 · 2026-12-06 · 气质钩子统筹层、色彩秩序、组图节奏、翻车直修与跨会话记忆
+
+- **广谱气质与多钩子统筹层**：在 `manifest.json` 279 张图的八维观察之上新增 `visual.editorial`（开放可扩展的 `vibe` 气质标签、`hook` 20+ 细分视觉钩子、`palette_family` 色盘家族），新增 [references/vibe-and-hooks.md](references/vibe-and-hooks.md)。`reference_index.py` 与 `draw_refs.py` 支持 `--vibe`、`--hook`、`--palette` 与 `--vocabulary vibe|hook|palette`，`check_package.py` 强制校验真库全量 `editorial` 完整性。
+- **跨维度色彩秩序**：新增 [references/color-order.md](references/color-order.md)，建立“环境底色 × 服装主色 × 点缀色 × 光源色温”四层配色力学与手机直出 4 类避雷；`output-format.md` 企划增加色彩秩序行，`lint_prompt.py` 增加轻量色彩提醒。
+- **组图翻页节奏与同组多钩子接力**：新增 [references/carousel-rhythm.md](references/carousel-rhythm.md)，明确双列瀑布流首图安全区、3/4/6 图与怼脸组编排骨架、每张不同主钩子接力及相邻两张至少 2 项实质变化门槛。
+- **高频翻车模式与直修处方**：在 [references/review.md](references/review.md) 新增 6 大高频翻车症状到断层定位与直修动作的速查矩阵。
+- **跨会话全局记忆**：新增 [scripts/history_memory.py](scripts/history_memory.py)，全局唯一状态文件 `~/.agents/state/xhs-girl/history.json`（与源码仓库完全隔离，支持 `--history` / `XHS_GIRL_HISTORY` 覆盖），并与 `draw_refs.py` / `reference_index.py` 的 `--avoid-recent N` 打通。本版完成脚本、包校验与新增行为单测，未执行实际生图审美测试。

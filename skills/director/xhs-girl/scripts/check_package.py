@@ -46,7 +46,7 @@ def main():
             failures.append(f"Duplicate source crop: {r['id']}")
         crops.add(crop_key)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        failures.extend(validate_visual(r, digest))
+        failures.extend(validate_visual(r, digest, require_editorial=True))
         if digest in hashes:
             failures.append(f"Duplicate image bytes: {hashes[digest]} and {r['id']}")
         hashes[digest] = r["id"]

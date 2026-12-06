@@ -17,7 +17,12 @@
 
 `transferable_mechanism` 是解释“画面为什么成立、什么关系值得迁移”的分析句，不冒充摄影事实。`limitations` 保存裁切、贴纸、光源或环境等具体边界。`review` 记录观察日期和被观察图片的 SHA-256；图片发生变化时必须复核，不能沿用旧观察。
 
-旧 `tags` 保留兼容检索，但新流程按八个维度使用 `visual.facets`。不要从文件名、旧标题、推广文案或标签反推不存在的视觉信息。
+在八维客观观察之上，每条记录还包含 `visual.editorial` 高层统筹标签（详读[气质风格谱系与视觉钩子库](vibe-and-hooks.md)与[跨维度色盘](color-order.md)）：
+- `vibe`：开放可扩展的广谱气质风格标签（涵盖小红书大众与小众方向），用于先定调、防八维拼图气质打架；
+- `hook`：20+ 种细分的视觉钩子机制，用于精准选图与同组多钩子接力；
+- `palette_family`：色盘家族，用于跨维度统一环境底色、服装主色、点缀色与光源色温。
+
+旧 `tags` 保留兼容检索，但新流程按八个维度使用 `visual.facets`，并结合 `visual.editorial` 做高层收敛。不要从文件名、旧标题、推广文案或标签反推不存在的视觉信息。
 
 ## 检索方式
 
@@ -25,7 +30,11 @@
 
 ```bash
 python3 scripts/reference_index.py --vocabulary lighting
-python3 scripts/reference_index.py --facet scene=室外 --limit 12
+python3 scripts/reference_index.py --vocabulary vibe
+python3 scripts/reference_index.py --vocabulary hook
+python3 scripts/reference_index.py --vocabulary palette
+python3 scripts/reference_index.py --vibe 清冷 --hook 俯仰 --limit 8
+python3 scripts/reference_index.py --facet scene=室外 --palette 暖米 --avoid-recent 3 --limit 8
 python3 scripts/reference_index.py --facet lighting=蓝 --limit 8
 python3 scripts/reference_index.py --facet expression=直视 --limit 8
 python3 scripts/reference_index.py --query '雪' --limit 8
