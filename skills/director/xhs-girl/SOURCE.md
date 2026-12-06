@@ -5,7 +5,7 @@
 - status: `confirmed`
 - author: oTATo-Boss 提出审美方向并指定原始资料，Codex 辅助提炼与编写。
 - source: 用户指定的小红书公开创作资料整合，作为独立的图片与视频审美指导 Skill 维护。
-- version: `5.0.0`
+- version: `5.0.1`
 - collected_at: unknown；自研 Skill 无独立收集日期，各批参考图片的导入日期见下方版本记录。
 - recorded_at: `2026-12-06`
 - license: 原始资料未附单独许可声明，本记录不新增许可。
@@ -286,3 +286,7 @@ plan_set.py：post 模式改为单一场景，每张提示词共用同一套环�
 - **组图翻页节奏与同组多钩子接力**：新增 [references/carousel-rhythm.md](references/carousel-rhythm.md)，明确双列瀑布流首图安全区、3/4/6 图与怼脸组编排骨架、每张不同主钩子接力及相邻两张至少 2 项实质变化门槛。
 - **高频翻车模式与直修处方**：在 [references/review.md](references/review.md) 新增 6 大高频翻车症状到断层定位与直修动作的速查矩阵。
 - **跨会话全局记忆**：新增 [scripts/history_memory.py](scripts/history_memory.py)，全局唯一状态文件 `~/.agents/state/xhs-girl/history.json`（与源码仓库完全隔离，支持 `--history` / `XHS_GIRL_HISTORY` 覆盖），并与 `draw_refs.py` / `reference_index.py` 的 `--avoid-recent N` 打通。本版完成脚本、包校验与新增行为单测，未执行实际生图审美测试。
+
+## 5.0.1 · 2026-12-06 · 放宽图片 Prompt 篇幅上限
+
+- 同步扩充后的气质、视觉钩子、四层色彩秩序与材质光学细节需求，将图片 Prompt 建议篇幅从中文 `220–480` 字／英文 `120–260` 词放宽至中文 `220–750` 字／英文 `120–420` 词（保持下限兼容精炼短 Prompt），同步更新 `references/output-format.md`、`scripts/lint_prompt.py` 与回归测试。

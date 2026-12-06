@@ -102,8 +102,8 @@ def measure(text):
     cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
     words = len(re.findall(r"[A-Za-z][A-Za-z'\-/]*", text))
     if words > cjk / 2:
-        return "en", words, (120, 260)
-    return "zh", cjk + words, (220, 480)
+        return "en", words, (120, 420)
+    return "zh", cjk + words, (220, 750)
 
 
 def lint(text):

@@ -2,7 +2,7 @@
 name: xhs-girl
 description: "Use when 为成年女性构思、生成或审阅小红书手机风格的照片、组图和短视频。用妆造、场景、背景、表情、动作、构图、光影与质感参考做深一个方案，突出人物与现场氛围。也可设计博主造型板。"
 metadata:
-  version: "5.0.0"
+  version: "5.0.1"
 ---
 
 # xhs-girl

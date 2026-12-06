@@ -58,7 +58,11 @@ class LintPromptTests(unittest.TestCase):
     def test_length_bounds(self):
         fails, _ = self.engine.lint("手机拍，眼睛直视，左侧窗光，景深。")
         self.assertTrue(any("长度" in f for f in fails))
-        fails, _ = self.engine.lint(GOOD_ZH * 3)
+        # Rich ~550-700 char prompts should pass without length warning or failure
+        fails, warns = self.engine.lint(GOOD_ZH + GOOD_ZH[:250])
+        self.assertEqual(fails, [])
+        self.assertFalse(any("长度" in w for w in warns))
+        fails, _ = self.engine.lint(GOOD_ZH * 5)
         self.assertTrue(any("长度" in f for f in fails))
 
     def test_vague_labels_warn(self):
