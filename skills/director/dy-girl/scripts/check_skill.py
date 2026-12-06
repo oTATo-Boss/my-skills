@@ -89,8 +89,28 @@ def check_assets_and_cli() -> list[str]:
         missing = [r["file"] for r in records if not (ROOT / r["file"]).exists()]
         if missing:
             errors.append(f"Missing {len(missing)} reference image(s), e.g. {missing[0]}")
+        for r in records:
+            ed = r.get("visual", {}).get("editorial")
+            if not isinstance(ed, dict):
+                errors.append(f"Missing visual.editorial: {r.get('id')}")
+                continue
+            for field in ("vibe", "hook"):
+                vals = ed.get(field)
+                if not isinstance(vals, list) or not vals or not all(isinstance(x, str) and x.strip() for x in vals):
+                    errors.append(f"Invalid editorial {field}: {r.get('id')}")
+            if not isinstance(ed.get("palette_family"), str) or not ed.get("palette_family", "").strip():
+                errors.append(f"Invalid editorial palette_family: {r.get('id')}")
 
-    for req in ("references/aesthetic-method.md", "references/video-method.md"):
+    for req in (
+        "references/aesthetic-method.md",
+        "references/video-method.md",
+        "references/vibe-and-hooks.md",
+        "references/douyin-rhythm.md",
+        "references/lighting-finish-recipes.md",
+        "references/color-order.md",
+        "references/troubleshooting.md",
+        "scripts/history_memory.py",
+    ):
         if not (ROOT / req).exists():
             errors.append(f"Missing {req}")
 

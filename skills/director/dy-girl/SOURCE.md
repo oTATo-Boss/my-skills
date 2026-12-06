@@ -4,14 +4,21 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 2.7.0
+- version: 3.0.0
 - author: 用户确定创作方向并提供参考，Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
-- recorded_at: `2026-12-05`
+- recorded_at: `2026-12-06`
 - evidence: [包版本](package.json)及 [209 张图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
 
 ## 版本记录
+
+- 2026-12-06，v3.0.0 **抖音擦边女主播核心体系大升级（3 大张力内核 ＋ 7 项工程升级）**：
+  - 融入 **3 大张力内核**（破墙拿捏与“差一点”POV、真实织物受力肉感与体温、私密领地窥视微失控）；
+  - 为 209 张图补全 `visual.editorial`（开放广谱抖音人设 `vibe`、20+ 强张力 `hook`、`palette_family`），新增 `references/vibe-and-hooks.md`；`pick_refs.py` 与 `pick_video_plan.py` 支持 `--vibe`、`--hook`、`--palette`、`--vocabulary` 与 `--avoid-recent`；
+  - 新增 `references/douyin-rhythm.md`（9:16 抖音 UI 安全区与图文/视频双节奏）、`references/lighting-finish-recipes.md`（8 套抖音物理光影与氛围配方）、`references/color-order.md`（跨维度色盘与防低俗雷区）、`references/troubleshooting.md`（双端过审排雷与翻车直修处方）；
+  - 新增 `scripts/history_memory.py`（全局跨会话记忆 `~/.agents/state/dy-girl/history.json`，不污染仓库，图文与视频统一去重）；
+  - 图片 Prompt 建议篇幅放宽至中文 `220–750` 字／英文 `120–420` 词，视频同步扩容，`lint_prompt.py` 增加色彩秩序与真实肉感提醒，`check_skill.py` 强制校验 209 张图全量 `editorial` 与新文档，并新增行为单元测试 `scripts/test_dy_girl_v3.py`。本版完成脚本、包校验与自动化行为单测，未执行实际生图/生视频审美测试。
 
 - 2026-12-05，v2.7.0 八维扩展抽图。首轮按八个视觉维度各抽一张，通常共 8 张且组内去重。逐张看完候选原图后再定画面目标，并按实际强项跨维度组合或淘汰；定向补图可指定单个维度。
 

@@ -108,17 +108,24 @@ SPACE_LABELS = {
 }
 
 FACE_HOOKS = [
-    "冷艳掌控直视（先垂眸扫一眼屏幕，再自然眨眼抬眸直视镜头、下巴微收）",
-    "最后 1.5 秒坏姐姐轻勾唇（前段清冷松弛，收尾单侧唇角极轻微勾起似笑非笑）",
-    "俏皮甜辣单眼 Wink（自然偏头后抬眼看镜头，干脆利落单眼一眨互动）",
-    "慵懒微醺松弛感（眼神柔和微迷离，自然眨眼、水润唇微松微合）",
-    "清冷无辜仰望反差（高俯拍下大眼微仰直视镜头，神情干净克制与身段强反差）",
+    "冷艳掌控直视（先垂眸扫一眼屏幕，再微微抬下巴眨眼抬眸直视镜头，传递“我知道你在看哪”的拿捏感）",
+    "最后 1.5 秒坏姐姐轻勾唇（前段清冷松弛，收尾单侧唇角极轻微勾起似笑非笑，带一点戏谑审视）",
+    "指尖搭拉链/衣摆差一点微停（手指轻触领口、拉链头或袜口边缘却停在安全分寸，抬眼钩住镜头）",
+    "俏皮甜辣单眼 Wink（自然偏头后抬眼看镜头，干脆利落单眼一眨互动，带一点小恶魔反差）",
+    "慵懒微醺松弛感（眼神柔和微迷离，自然眨眼、水润唇微松微合，锁骨与唇面在微光下透出体温感）",
+    "清冷无辜仰望反差（高俯拍下大眼微仰直视镜头，神情干净克制与身段线条形成强烈反差）",
 ]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--query", default="", help="Optional keyword passed to pick_refs.py")
+    parser.add_argument("--vibe", action="append", default=[], help="Optional vibe filter passed to pick_refs.py")
+    parser.add_argument("--hook", action="append", default=[], help="Optional hook filter passed to pick_refs.py")
+    parser.add_argument("--palette", default="", help="Optional palette filter passed to pick_refs.py")
+    parser.add_argument("--avoid-recent", type=int, default=0, metavar="N",
+                        help="Auto-exclude references used in the last N shoots from global history")
+    parser.add_argument("--history", default=None, help="Override global history path for --avoid-recent")
     parser.add_argument("--plans", type=int, default=3, help="Number of orthogonal video plans to draw")
     parser.add_argument("--refs", type=int, help="Explicit candidates per pool; default draws one per visual facet. Use 0 for plans only")
     parser.add_argument("--seed", type=int, default=None, help="Optional RNG seed")
@@ -136,6 +143,16 @@ def main() -> int:
             pick_cmd.extend(["--limit", str(args.refs)])
         if args.query:
             pick_cmd.extend(["--query", args.query])
+        for v in args.vibe:
+            pick_cmd.extend(["--vibe", v])
+        for h in args.hook:
+            pick_cmd.extend(["--hook", h])
+        if args.palette:
+            pick_cmd.extend(["--palette", args.palette])
+        if args.avoid_recent > 0:
+            pick_cmd.extend(["--avoid-recent", str(args.avoid_recent)])
+        if args.history:
+            pick_cmd.extend(["--history", args.history])
         res = subprocess.run(pick_cmd, capture_output=True, text=True, check=True)
         ref_data = json.loads(res.stdout)
 

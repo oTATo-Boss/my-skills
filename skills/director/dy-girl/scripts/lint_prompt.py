@@ -38,12 +38,14 @@ CAMERA = ("手机", "前置", "后置", "主摄", "卡片机", "CCD", "相机", 
 BG_TREATMENT = (
     "景深", "背景可辨", "清晰可辨", "自然减弱", "压暗", "暗背景", "黑背景", "纯黑", "暗底",
     "柔光", "朦胧", "光晕", "留白", "高反差", "硬影", "直闪", "闪光", "自然光", "逆光", "暖暗", "日光",
+    "微光", "胶片", "颗粒", "CCD", "光斑", "百叶窗", "霓虹", "床头灯", "暖灯", "暗调",
     "depth of field", "deep focus", "in focus", "readable", "sharp background",
-    "dark background", "flash", "high contrast", "soft glow", "negative space",
+    "dark background", "flash", "high contrast", "soft glow", "negative space", "film", "grain",
 )
 LIGHT = ("光", "灯", "闪", "日", "阳", "晴", "暗", "sun", "light", "flash", "lamp", "window", "daylight")
 DIRECTION = ("左", "右", "侧", "前", "后", "顶", "上方", "斜", "背光", "逆光", "正面", "直闪", "机顶", "窗", "自然",
-             "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash", "natural")
+             "百叶窗", "光斑", "霓虹", "床头", "暖灯", "补光", "阴天", "天光",
+             "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash", "natural", "dappled")
 EYES = ("眼", "视线", "直视", "看向", "望向", "抬眼", "抬眸", "垂眸", "斜睨",
         "不露整张脸", "不露整脸", "不露脸", "裁切在下颌", "裁切在下巴", "脖子以下", "锁骨以下",
         "gaze", "eyes", "looking", "stare", "wink")
@@ -64,6 +66,14 @@ MICRO_ACTIONS = (
 DYNAMIC_ANGLES = (
     "俯拍", "仰拍", "高位", "低位", "对镜", "斜", "前景", "半遮", "超广角", "0.5x", "蹲", "跪", "卧", "趴", "交叠",
     "high-angle", "low-angle", "mirror", "foreground", "wide-angle", "kneeling", "lying",
+)
+COLORS = (
+    "黑", "白", "灰", "米", "奶", "棕", "咖", "红", "酒红", "粉", "蓝", "绿", "紫", "金", "银", "暗调", "冷调", "暖调", "深色", "浅色",
+    "black", "white", "gray", "grey", "cream", "beige", "brown", "red", "burgundy", "pink", "blue", "silver", "gold", "warm", "cool",
+)
+TACTILE_CUES = (
+    "紧绷", "微褶", "拉伸", "勒肉", "压痕", "贴合", "包裹", "肌理", "纹理", "高光", "水润", "泛红", "锁骨", "微光", "体温", "发丝",
+    "tight", "creases", "tension", "skin texture", "collarbone", "glossy",
 )
 SURVEY_METRIC_RE = re.compile(
     r"(?:约|距[离镜人]?|离她)\s*[一二三四五六七八九十百半\d.]+\s*(?:厘米|公分|cm|米|度)|(?:左|右)倾几度|倾斜\s*[几\d]+\s*度",
@@ -133,11 +143,11 @@ def measure(text, mode="image"):
     if mode == "video":
         is_multishot = ("素材锁定" in text and "影片质感" in text)
         if words > cjk / 2:
-            return "en", words, (160, 900 if is_multishot else 560)
-        return "zh", cjk + words, (260, 2200 if is_multishot else 1050)
+            return "en", words, (160, 1100 if is_multishot else 720)
+        return "zh", cjk + words, (260, 2600 if is_multishot else 1400)
     if words > cjk / 2:
-        return "en", words, (120, 260)
-    return "zh", cjk + words, (220, 480)
+        return "en", words, (120, 420)
+    return "zh", cjk + words, (220, 750)
 
 
 def lint_image(text):
@@ -177,6 +187,10 @@ def lint_image(text):
         warns.append("活人感提醒：缺少进行时手部或肢体微动作（如轻勾衣摆／袜口、拨发、对镜遮半脸、前倾撑扶等）")
     if not has_any(text, DYNAMIC_ANGLES):
         warns.append("机位压迫提醒：建议打破平拍居中，补充俯拍／仰拍、对镜、前景压近或坐跪卧姿态")
+    if count_hits(text, COLORS) < 2:
+        warns.append("色彩秩序提醒：建议明确环境底色、服装主色、点缀色与光源色温的搭配关系，避免画面发脏或廉价")
+    if not has_any(text, TACTILE_CUES):
+        warns.append("真实肉感提醒：建议补充织物紧绷微褶、袜口轻压、锁骨／唇面微光或自然皮肤纹理，去掉塑料假人感")
     survey_hits = sorted(set(m.group(0) for m in SURVEY_METRIC_RE.finditer(text)))
     if survey_hits:
         warns.append("测绘说明书提醒：建议删去厘米／度数等测绘词（" + "、".join(survey_hits) + "），改用直观机位词并把篇幅留给妆发气色、材质光泽与光色反差")

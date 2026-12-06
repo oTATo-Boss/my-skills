@@ -1,6 +1,6 @@
 # dy-girl
 
-抖音高颜值美女手机人像与随手拍视频导演 Skill，当前版本为 2.7.0。
+抖音高颜值美女手机人像与随手拍视频导演 Skill，当前版本为 3.0.0。
 
 ## 定位与职责
 
@@ -17,18 +17,24 @@
 ```text
 dy-girl/
 ├── SKILL.md                      # 入口、图片与视频双路径导航及第一原则
-├── package.json                  # 包元数据（v2.7.0）
+├── package.json                  # 包元数据（v3.0.0）
 ├── README.md                     # 本说明
 ├── SOURCE.md                     # 来源与版本记录
 ├── assets/
-│   └── references/               # 209 张独立精选图库与 manifest.json
+│   └── references/               # 209 张独立精选图库与 manifest.json（含八维+editorial）
 ├── references/
-│   ├── output-format.md        # 企划、参考分工、设计卡与 Prompt 及成片
-│   ├── aesthetic-method.md       # 图片方法论：读图拆动机、全维度对齐、统一图片 Prompt 与 4 项核对
-│   └── video-method.md           # 视频方法论：三大反 AI 铁律、六维正交随手拍基因库与 8 秒变速写法
+│   ├── output-format.md          # 企划、参考分工、设计卡与 Prompt 及成片
+│   ├── aesthetic-method.md       # 图片方法论：3 大张力内核、读图拆动机、全维度对齐与 4 项核对
+│   ├── video-method.md           # 视频方法论：五大反 AI 铁律、六维正交随手拍基因库与 8 秒变速写法
+│   ├── vibe-and-hooks.md         # 抖音垂类人设谱系、20+ 强张力钩子与多钩子接力
+│   ├── douyin-rhythm.md          # 抖音 9:16 UI 安全区与图文/视频双节奏
+│   ├── lighting-finish-recipes.md # 8 套抖音物理光影与氛围质感配方
+│   ├── color-order.md            # 跨维度色盘秩序与防低俗材质雷区
+│   └── troubleshooting.md        # 图文+视频双端过审排雷与翻车直修处方
 └── scripts/
-    ├── pick_refs.py              # 图片用：自有图库首轮通常抽 8 张，或按缺口取样
+    ├── pick_refs.py              # 图片用：八维抽图 + vibe/hook/palette 检索与跨会话避重
     ├── pick_video_plan.py        # 视频用：实图候选 ＋ 六维正交随手拍动态基因抽签脚本
+    ├── history_memory.py         # 全局跨会话出片记忆（图文+视频统一去重）
     ├── lint_prompt.py            # 图片（默认）与视频（--mode video）提示词机械检查脚本
     └── check_skill.py            # 包一致性、图库完整性与脚本健康检查
 ```
