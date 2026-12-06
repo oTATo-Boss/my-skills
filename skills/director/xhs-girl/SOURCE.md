@@ -5,7 +5,7 @@
 - status: `confirmed`
 - author: oTATo-Boss 提出审美方向并指定原始资料，Codex 辅助提炼与编写。
 - source: 用户指定的小红书公开创作资料整合，作为独立的图片与视频审美指导 Skill 维护。
-- version: `5.0.1`
+- version: `5.1.0`
 - collected_at: unknown；自研 Skill 无独立收集日期，各批参考图片的导入日期见下方版本记录。
 - recorded_at: `2026-12-06`
 - license: 原始资料未附单独许可声明，本记录不新增许可。
@@ -290,3 +290,8 @@ plan_set.py：post 模式改为单一场景，每张提示词共用同一套环�
 ## 5.0.1 · 2026-12-06 · 放宽图片 Prompt 篇幅上限
 
 - 同步扩充后的气质、视觉钩子、四层色彩秩序与材质光学细节需求，将图片 Prompt 建议篇幅从中文 `220–480` 字／英文 `120–260` 词放宽至中文 `220–750` 字／英文 `120–420` 词（保持下限兼容精炼短 Prompt），同步更新 `references/output-format.md`、`scripts/lint_prompt.py` 与回归测试。
+
+## 5.1.0 · 2026-12-06 · 物理光影与成像质感配方库
+
+- 新增 [references/lighting-finish-recipes.md](references/lighting-finish-recipes.md)，提供 8 套物理可落地的光影与成像质感配方（日常 iPhone 原相机直出、复古 CCD、富士日系胶片、港风暖调胶片、韩系清透轻精修、暗夜直闪高反差、自然光影切割、冷调阴天空气感），替代空泛滤镜软件名并明确同组单一配方原则。
+- 同步更新 `SKILL.md`、`references/art-direction-polish.md`、`scripts/lint_prompt.py`（兼容胶片/CCD/窗影光斑合法写法）与回归测试。

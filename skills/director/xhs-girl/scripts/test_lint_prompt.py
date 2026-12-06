@@ -119,5 +119,19 @@ class LintPromptTests(unittest.TestCase):
         self.assertTrue(any("去AI壁纸提醒" in w for w in ai_warns))
 
 
+    def test_film_and_dappled_light_recipes_pass_cleanly(self):
+        film_prompt = (
+            "3:4竖幅，图1保持她的五官、脸型、原肤色和黑长直发。朋友拿卡片机在桌对面近距离斜侧拍，"
+            "前景带一点深色木桌沿、半杯冰美式玻璃杯和随意放着的耳机。她穿米白色粗针织开衫内搭炭灰蕾丝吊带，"
+            "下装搭水洗浅蓝牛仔裤，耳畔细银耳环和细项链微亮，指尖涂低饱和裸粉甲油。"
+            "她微侧身靠在木椅背上，一手轻托下巴并拨开颊边碎发，偏头抬眼直视镜头，眼神松弛带笑意、唇面水润微亮。"
+            "午后斜射窗光穿过树叶在浅米墙面和她肩头落出柔和光斑，背景深木书柜与窗框留白层次分明。"
+            "整体呈现富士日系胶片倾向，暗部微抬带极淡青灰、高光柔和滚落，保留细腻有机胶片颗粒与真实皮肤纹理，不做单反虚化。"
+        )
+        fails, warns = self.engine.lint(film_prompt)
+        self.assertEqual(fails, [])
+        self.assertEqual(warns, [])
+
+
 if __name__ == "__main__":
     unittest.main()

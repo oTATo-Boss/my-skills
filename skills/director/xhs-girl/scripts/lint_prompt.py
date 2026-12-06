@@ -17,7 +17,7 @@ NEGATION_EN = ("no ", "zero ", "without ", "avoid ", "not ", "never ")
 BANNED_ZH = ("奶油虚化", "慢门", "光轨", "拖影", "电影感", "大片感",
              "杰作", "8K", "8k", "影棚背景")
 AI_WALLPAPER_ZH = ("柔光光晕", "发丝轮廓光", "黄金时刻", "粉橘晚霞", "水光肌", "清透底妆")
-FLASH_NIGHT_MARKS = ("直闪", "闪光", "暗底", "夜景", "压暗", "flash", "night", "dark background")
+FLASH_NIGHT_MARKS = ("直闪", "闪光", "暗底", "夜景", "压暗", "CCD", "卡片机", "胶片", "港风", "flash", "night", "dark background", "film")
 BANNED_EN = ("8k", "masterpiece", "cinematic", "editorial photography", "atmospheric lighting",
              "f/1.4", "f1.4", "creamy bokeh", "bokeh", "light trails",
              "best quality", "award-winning")
@@ -32,13 +32,14 @@ CAMERA = ("手机", "前置", "后置", "主摄", "卡片机", "CCD", "相机", 
 BG_TREATMENT = (
     "景深", "无单反虚化", "无虚化", "不做背景虚化", "全清晰", "背景可辨", "清晰可辨", "自然减弱",
     "压暗", "暗背景", "黑背景", "纯黑", "暗底", "柔光", "朦胧", "光晕", "留白", "高反差", "硬影", "直闪", "闪光",
+    "胶片", "颗粒", "CCD", "光斑", "剪影", "暗部",
     "depth of field", "deep focus", "in focus", "readable", "sharp background",
-    "dark background", "flash", "high contrast", "soft glow", "negative space",
+    "dark background", "flash", "high contrast", "soft glow", "negative space", "film", "grain",
 )
 LIGHT = ("光", "灯", "闪", "sun", "light", "flash", "lamp", "window")
 DIRECTION = ("左", "右", "侧", "前", "后", "顶", "上方", "斜", "背光", "逆光", "正面", "直闪", "机顶",
-             "日光灯", "日常照明", "日常光", "阴天", "散射光", "漫射光", "天光",
-             "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash", "fluorescent", "overcast")
+             "日光灯", "日常照明", "日常光", "阴天", "散射光", "漫射光", "天光", "窗光", "光斑", "树影", "霓虹", "暖灯",
+             "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash", "fluorescent", "overcast", "window light", "dappled")
 EYES = ("眼", "视线", "直视", "看向", "望向", "抬眼", "斜睨", "gaze", "eyes", "looking", "stare")
 MATERIALS = (
     "蕾丝", "针织", "毛呢", "牛仔", "皮", "缎", "丝", "纱", "棉", "麻", "罗纹", "褶皱", "粗花呢",
