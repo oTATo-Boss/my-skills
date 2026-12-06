@@ -4,11 +4,11 @@
 - kind: `local`
 - status: `confirmed`
 - source: 本地开发／维护目录 `skills/director/x-girl`；当前维护仓库 https://github.com/oTATo-Boss/my-skills
-- version: 6.7.0
+- version: 7.0.0
 - author: oTATo-Boss（用户本人）；2026-10-30 在当前对话明确确认本人制作，Agent 辅助编写／整理。
 - license: MIT
 - collected_at: unknown；没有可靠安装／导入日期。
-- recorded_at: `2026-12-05`
+- recorded_at: `2026-12-06`
 - evidence: [SOURCE_NOTES.md](</Users/griffith/Desktop/AI/我的项目/my skills/SOURCE_NOTES.md>)、[INSTALL_MAP.json](</Users/griffith/Desktop/AI/我的项目/my skills/INSTALL_MAP.json>)、包内声明 [package.json](<package.json>)。历史 v4.1.0 入口快照 SHA-256 为 `ea04e4beaedcc41269ee7cae7106b3e1e79762dd554362bff08a63dfe50241f4`。
 
 ## 本地调整与边界
@@ -16,6 +16,13 @@
 - 开发目录与本机安装目录保留独立实体副本，来源资料按项目约定同步。
 
 ## 版本记录
+
+- 2026-12-06，v7.0.0 **中推系统性大升级（4 大中推灵魂内核 ＋ 6 项工程升级）**：
+  - 融入 **4 大中推灵魂内核**（实时状态×表里反差剧本、四宫格 2×2 反差剥离与距离压迫心理递进、发/卖/要三档直连选图机位与光影、原生手机实拍指纹去商业柔光腔），并统一 `SKILL.md` 与 `finish-formulas.md` 中关于轻美颜和旧抖音残留表述的细微冲突；
+  - 为 199 张活动参考图补全 `visual.editorial`（13 类垂类 `vibe`、14 类强视觉 `hook`、5 大 `palette_family`），新增 `references/vibe-and-hooks.md`；`reference_index.py` 与 `draw_refs.py` 支持 `--vibe`、`--hook`、`--palette`、`--vocabulary` 与 `--avoid-recent`；
+  - 新增 `references/x-feed-rhythm.md`（X 单图与四宫格编排与自动裁切安全区）、`references/lighting-finish-recipes.md`（8 套原生手机物理光影配方）、`references/color-order.md`（跨维度四层色盘与防发平雷区），并在 `checklists/creative-review.md` 新增 6 大中推高频翻车直修处方；
+  - 新增 `scripts/history_memory.py`（全局跨会话记忆 `~/.agents/state/x-girl/history.json`，与仓库隔离）；
+  - 图片 Prompt 建议篇幅放宽至中文 `220–750` 字／英文 `120–420` 词，`lint_prompt.py` 增加色彩秩序提醒，`check_skill.py` 强制校验 199 张活动图全量 `editorial`，并新增行为单测 `scripts/test_x_girl_v7.py`。本版完成脚本、包校验与自动化行为单测，未执行实际生图审美测试。
 
 - 2026-12-05，v6.7.0 八维扩展抽图。首轮按八个视觉维度各抽一张，通常共 8 张且组内去重。逐张看完候选原图后再定画面目标，并按实际强项跨维度组合或淘汰；定向补图可指定单个维度。
 

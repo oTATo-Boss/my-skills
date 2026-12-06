@@ -123,6 +123,30 @@ def check_assets_and_cli() -> list[str]:
     manifest = ROOT / "assets" / "references" / "manifest.json"
     if not manifest.exists():
         errors.append("Missing assets/references/manifest.json")
+    else:
+        records = json.loads(manifest.read_text(encoding="utf-8"))
+        for r in records:
+            if r.get("mode") != "露点":
+                continue
+            ed = r.get("visual", {}).get("editorial")
+            if not isinstance(ed, dict):
+                errors.append(f"Missing visual.editorial: {r.get('id')}")
+                continue
+            for field in ("vibe", "hook"):
+                vals = ed.get(field)
+                if not isinstance(vals, list) or not vals or not all(isinstance(x, str) and x.strip() for x in vals):
+                    errors.append(f"Invalid editorial {field}: {r.get('id')}")
+            if not isinstance(ed.get("palette_family"), str) or not ed.get("palette_family", "").strip():
+                errors.append(f"Invalid editorial palette_family: {r.get('id')}")
+    for req in (
+        "references/vibe-and-hooks.md",
+        "references/x-feed-rhythm.md",
+        "references/lighting-finish-recipes.md",
+        "references/color-order.md",
+        "scripts/history_memory.py",
+    ):
+        if not (ROOT / req).exists():
+            errors.append(f"Missing {req}")
     ref_script = ROOT / "scripts" / "reference_index.py"
     if not ref_script.exists():
         errors.append("Missing scripts/reference_index.py")

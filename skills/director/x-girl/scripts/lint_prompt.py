@@ -39,7 +39,8 @@ CAMERA = (
 LIGHT = ("光", "灯", "闪", "日", "阳", "窗", "亮", "暗", "sun", "light", "flash", "lamp", "window", "daylight")
 DIRECTION = (
     "左", "右", "侧", "前", "后", "顶", "上方", "斜", "背光", "逆光", "正面", "直闪", "机顶", "窗", "自然", "反光",
-    "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash", "window", "natural",
+    "百叶窗", "光斑", "霓虹", "紫光", "床头", "暖灯", "CCD", "胶片", "氛围灯",
+    "left", "right", "side", "front", "behind", "overhead", "above", "backlit", "direct flash", "window", "natural", "dappled",
 )
 EYES_OR_CROP = (
     "眼", "视线", "直视", "看向", "望向", "抬眼", "抬眸", "垂眸", "斜睨", "回眸",
@@ -58,6 +59,10 @@ ACTION_MOTIVATION = (
 INTIMATE_FRAMING = (
     "极近", "贴脸", "俯拍", "仰拍", "局部", "特写", "切下巴", "唇下", "近拍", "近距", "第一人称", "对镜", "脚端", "夹框", "压近", "广角",
     "close-up", "close up", "intimate", "high-angle", "low-angle", "pov", "mirror", "cropped", "macro",
+)
+COLORS = (
+    "黑", "白", "灰", "米", "奶", "棕", "咖", "红", "酒红", "粉", "蓝", "绿", "紫", "金", "银", "暗调", "冷白", "暖调", "深色", "浅色",
+    "black", "white", "gray", "grey", "cream", "beige", "brown", "red", "burgundy", "pink", "blue", "purple", "silver", "gold", "warm", "cool",
 )
 SURVEY_METRIC_RE = re.compile(
     r"(?:约|距[离镜人]?|离她)\s*[一二三四五六七八九十百半\d.]+\s*(?:厘米|公分|cm|米|度)|(?:左|右)倾几度|倾斜\s*[几\d]+\s*度",
@@ -102,8 +107,8 @@ def measure(text):
     cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
     words = len(re.findall(r"[A-Za-z][A-Za-z'\-/]*", text))
     if words > cjk / 2:
-        return "en", words, (120, 260)
-    return "zh", cjk + words, (220, 480)
+        return "en", words, (120, 420)
+    return "zh", cjk + words, (220, 750)
 
 
 def lint(text):
@@ -142,6 +147,8 @@ def lint(text):
         warns.append("动作动机提醒：缺少正在提／拉／解／撑或明确重心支撑的动作动机，易退化成静态摆拍")
     if not has_any(text, INTIMATE_FRAMING):
         warns.append("视角侵略性提醒：建议压缩观看距离，明确极近贴脸、切下巴局部、俯仰拍、对镜或第一人称构图")
+    if count_hits(text, COLORS) < 2:
+        warns.append("色彩秩序提醒：建议写清底色、服饰主色、点缀色与光色的明暗对比，避免白床单配白衣顺色发平")
     survey_hits = sorted(set(m.group(0) for m in SURVEY_METRIC_RE.finditer(text)))
     if survey_hits:
         warns.append("测绘说明书提醒：建议删去厘米／度数等测绘词（" + "、".join(survey_hits) + "），改用直观机位词并把篇幅留给妆发气色、材质光泽与光色反差")

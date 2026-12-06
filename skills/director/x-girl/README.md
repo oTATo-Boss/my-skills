@@ -1,6 +1,6 @@
 # x-girl
 
-当前版本为 6.7.0。成人美女图片和视频创作指导，覆盖自拍、镜拍、他拍、固定机位与第一人称。有明确目标时按八维定向取材。对外交付拍摄企划、参考分工、分张与分镜设计卡、Prompt 与成片。视频在设计卡内附镜头表。
+当前版本为 7.0.0。成人美女图片和视频创作指导，覆盖自拍、镜拍、他拍、固定机位与第一人称。有明确目标时按八维与 `editorial` 高层人设/钩子定向取材。对外交付拍摄企划、参考分工、分张与分镜设计卡、Prompt 与成片。视频在设计卡内附镜头表。
 
 按问题取用：福利姬内核、造型库、创作方向、风格库、分张参数表与输出格式是必读，拍摄与画面读一份，图片或视频只读相关的那份。默认值只是起点，用户说了别的就跟用户走。
 
@@ -32,11 +32,16 @@ skills/director/x-girl/
 │   ├── director-method.md        # 完整原创必读：八维取材、深化方案、验收条件
 │   ├── capture-and-lens.md       # 按需：拍摄与镜头
 │   ├── stills.md                 # 按需：图片
-│   └── video-motion.md           # 按需：视频
+│   ├── video-motion.md           # 按需：视频
+│   ├── vibe-and-hooks.md         # 中推垂类风格、20+ 钩子与三档直连
+│   ├── x-feed-rhythm.md          # X 单图与四宫格（2×2）编排规范
+│   ├── lighting-finish-recipes.md # 8 套物理光影与原生手机成像配方
+│   └── color-order.md            # 跨维度色盘与防发平材质秩序
 ├── scripts/
-│   ├── draw_refs.py              # 零输入通常抽 8 张候选，支持组内动作补充
-│   ├── reference_index.py        # 八维视觉索引检索
-│   ├── lint_prompt.py            # 图片 Prompt 机械校验与密度提醒
+│   ├── draw_refs.py              # 零输入通常抽 8 张候选，支持 vibe/hook/palette 与避重
+│   ├── reference_index.py        # 八维 + editorial 视觉索引检索
+│   ├── history_memory.py         # 全局跨会话出片记忆（~/.agents/state/x-girl/history.json）
+│   ├── lint_prompt.py            # 图片 Prompt 机械校验与密度/色彩提醒
 │   └── check_skill.py            # 包一致性与脚本健康检查
 └── checklists/
     └── creative-review.md        # 按需：自查清单
