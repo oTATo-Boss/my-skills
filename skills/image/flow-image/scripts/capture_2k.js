@@ -38,8 +38,8 @@ async ({action, mediaId, projectUrl, beforeRequests}) => {
     return {data, width, height};
   }
 
-  // A previous invocation may have timed out while Flow was still upscaling.
-  if (entry) return {startedAt: entry.startedAt, beforeRequests: entry.beforeRequests};
+  // A previous invocation may have timed out while Flow prepared the download.
+  if (entry) return {startedAt: entry.startedAt, beforeRequests: entry.beforeRequests, original: entry.original};
   const owners = [...document.querySelectorAll('flow-grid-tile-container button[aria-expanded="true"]')]
     .filter(button => /^(更多选项|More options)$/i.test(button.getAttribute('aria-label') || ''));
   const owner = owners.length === 1
@@ -50,16 +50,19 @@ async ({action, mediaId, projectUrl, beforeRequests}) => {
   }
   const choices = [...document.querySelectorAll('button[role="menuitem"]')].filter(button =>
     button.getClientRects().length && !button.disabled && button.getAttribute('aria-disabled') !== 'true'
-    && /^2K\s+(已高清重塑|upscaled)$/i.test(button.textContent.trim()));
+    && /^2K\s+(?:已高清重塑|upscaled|(?:原始大小|original size)(?:\s*\(2K\))?)$/i.test(button.textContent.trim()));
   if (choices.length !== 1) throw new Error('The Flow 2K download option is unavailable or ambiguous');
+
+  const original = /原始大小|original size/i.test(choices[0].textContent);
 
   if (!receiver) {
     const entries = new Map();
     const originalClick = HTMLAnchorElement.prototype.click;
     const capture = function (...args) {
-      const filenameId = /(?:^|_)([0-9a-f]{8})_2K\.[a-z0-9]+$/i.exec(this.download)?.[1].toLowerCase();
-      const pending = entries.get(filenameId);
-      if (!pending || !this.href.startsWith('blob:' + location.origin + '/')) {
+      const filename = /(?:^|_)([0-9a-f]{8})(_2K)?\.[a-z0-9]+$/i.exec(this.download);
+      const pending = entries.get(filename?.[1].toLowerCase());
+      const filenameIsOriginal = filename && !filename[2];
+      if (!pending || Boolean(pending.original) !== filenameIsOriginal || !this.href.startsWith('blob:' + location.origin + '/')) {
         return originalClick.apply(this, args);
       }
       // Begin reading synchronously, before Flow revokes its temporary Blob URL.
@@ -78,7 +81,7 @@ async ({action, mediaId, projectUrl, beforeRequests}) => {
   }
 
   const startedAt = Date.now() / 1000;
-  globalThis[key].entries.set(prefix, {mediaId, startedAt, beforeRequests});
+  globalThis[key].entries.set(prefix, {mediaId, startedAt, beforeRequests, original});
   choices[0].click();
-  return {startedAt, beforeRequests};
+  return {startedAt, beforeRequests, original};
 }

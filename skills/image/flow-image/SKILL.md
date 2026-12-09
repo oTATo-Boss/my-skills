@@ -1,17 +1,17 @@
 ---
 name: flow-image
-description: "Generate and edit images with Nano Banana 2.1 in Google Flow through the existing Chrome session. Use for Flow/Nano Banana image requests and multiple references; recover generation failures and deliver Flow's native 2K download with per-image error reporting."
+description: "Generate and edit images with Nano Banana 3 in Google Flow through the existing Chrome session. Use for Flow/Nano Banana image requests and multiple references; recover generation failures and deliver Flow's native 2K download with per-image error reporting."
 metadata:
-  version: "1.2.8"
+  version: "1.2.9"
 ---
 
 # Flow 图片生成与编辑
 
-调用本机 `~/.local/bin/flow-image`，通过 Chrome DevTools CLI **1.12.0** 的常驻会话 `f10` 操作现有 Chrome。使用用户指定的 `bahadir` 主个人资料和固定 Flow 项目；在 Flow 的实际界面核对 **Nano Banana 2.1**。模型名称是页面选项，不是 API 模型参数。
+调用本机 `~/.local/bin/flow-image`，通过 Chrome DevTools CLI **1.12.0** 的常驻会话 `f10` 操作现有 Chrome。使用用户指定的 `bahadir` 主个人资料和固定 Flow 项目。CLI 在提示框中自动选择 **Nano Banana 3**，并在提交前核对当前模型。模型不可用时停止并报告页面状态。
 
 使用普通提示框（Flow 智能体关闭）。新版 Flow 从提示框的「设置触发器 → 宽高比」打开画幅菜单，选项会同时显示比例和名称，例如「3:4 纵向」。CLI 按比例精确选择，再将出图数量设为 `x1`。也支持设置面板直接显示比例的旧版布局。
 
-**默认完成条件：遇到流量异常刷新网页重试，直到成功；生成成功后用 `download-2k --output` 将 Flow 高清重塑成品直接写入约定的绝对路径，核验实际文件后交付。** `image` 和 `wait` 保存的是中间原图。用户指定最终文件路径时，先给 `image --output` 分配单独的中间路径，留出最终路径给 2K 成品。
+**默认完成条件：遇到流量异常刷新网页重试，直到成功；生成成功后用 `download-2k --output` 将 Flow 的原生 2K 或 2K 高清重塑成品直接写入约定的绝对路径，核验实际文件后交付。** `image` 和 `wait` 保存生成原图。用户指定最终文件路径时，先给 `image --output` 分配单独的中间路径，留出最终路径给 2K 成品。
 
 ## 执行
 
@@ -80,7 +80,7 @@ metadata:
 
 1. 核对错误属于本笔任务，而非页面残留的旧失败图块。先排除已成功的结果；只有已明确失败的生成才重新提交。保留完整原提示词、比例、全部参考图及顺序、原任务 ID 和失败证据，重试不擅自改写提示词或省略参考。
 2. 在提示框锁内处理页面恢复；先收取同页其他任务已经可用的结果、记录仍在途的任务。确认没有用户自己的未完成草稿后，用同一 `f10` 会话执行 `chrome-devtools --sessionId=f10 navigate_page <当前pageId> --type reload`。只刷新网页，不重启 Chrome 或 daemon，不新建项目或切换账号。
-3. 刷新后重新 `list_pages`、`take_snapshot`，核对账号、固定项目及 Nano Banana 2.1，重新设置原比例和 x1。参考图按既有 SHA-256／素材 ID 缓存逐张重新加入并核对全部就绪，不能借重试重复上传素材。
+3. 刷新后重新 `list_pages`、`take_snapshot`，核对账号、固定项目及 Nano Banana 3，重新设置原比例和 x1。参考图按既有 SHA-256／素材 ID 缓存逐张重新加入并核对全部就绪，不能借重试重复上传素材。
 4. 保留失败任务及每轮重试记录。CLI 已标记 `failed` 时可重新调用原 `image` 命令；仍为 `submitted`／`unconfirmed` 时，先按对应响应或准确关联的失败图块确认终止，再仅把该笔记录标记为 `failed` 并记录原因，之后提交下一轮。不能删除 `pending.json`、清空 jobs 或把所有在途任务都标失败来绕过保护。
 5. 仍报流量异常时再次刷新、重试；轮次之间短暂等待，避免紧密连点。每次均复用原参数与参考图，直到成功，或用户明确要求停止。登录失效、权限不足、内容拒绝等其他错误按实际原因处理，不能冒充流量异常无限重发。
 
@@ -94,8 +94,8 @@ metadata:
 
 ## 成功后下载并交付 2K
 
-1. 用本笔成功 JSON 的 `media_id` 精确定位项目中的图块，必要时核对完整提示词。用最新快照和原生 CLI 悬停该图块，打开其「更多选项 → 下载」子菜单，保留 **「2K 已高清重塑」** 选项待脚本触发。UID 每次以当前快照为准。
-2. 在该子菜单打开时运行以下命令。脚本核对菜单归属，先在当前页面准备接收，再点击 2K，将 Flow 返回的图片直接保存到 `--output`。始终使用此入口触发 Skill 的 2K 下载，禁止手动点 2K 再去 `~/Downloads` 找图。
+1. 用本笔成功 JSON 的 `media_id` 精确定位项目中的图块，必要时核对完整提示词。用最新快照和原生 CLI 悬停该图块，打开其「更多选项 → 下载」子菜单。原生 2K 图显示 **「2K 原始大小」**，较小的图可显示 **「2K 已高清重塑」**。保留该菜单供脚本使用。
+2. 在该子菜单打开时运行以下命令。脚本核对菜单归属，先在当前页面准备接收，再点击对应的 2K 选项，将 Flow 返回的图片直接保存到 `--output`。始终使用此入口触发 Skill 的 2K 下载，禁止手动点 2K 再去 `~/Downloads` 找图。
 
    ```bash
    ~/.local/bin/flow-image download-2k '<成功 JSON 的 media_id>' --output '/绝对路径/成品.jpg'
@@ -103,7 +103,7 @@ metadata:
 
 3. CLI 会核对该媒体的 2K 请求。Flow 明确拒绝时立即返回错误并释放下载锁；批次中先下载其余图片。需要恢复异常流量失败项时，按上方流程在**已生成的同一张图片**上重试 2K。菜单关闭、菜单归属错误或选项不可用时，按错误提示重新定位。
 4. 没有收到文件、也没有明确失败时，保持当前页，用同一个媒体 ID 查询迟到结果。续收沿用首次触发的 120 秒等待窗口，窗口结束后只检查当前结果。收到明确拒绝或超时时，保留该媒体 ID 和错误回执。
-5. 成功 JSON 返回成品真实路径及像素尺寸。输出后缀按图片内容确定，已有文件时选用另一个约定路径（例如 `-2K`）。查看画面后交付该 2K 文件。2K 像素尺寸随比例变化，实测 3:4 样本为 **1792×2400 JPEG**。
+5. 成功 JSON 返回成品真实路径及像素尺寸。输出后缀按图片内容确定，已有文件时选用另一个约定路径（例如 `-2K`）。查看画面后交付该 2K 文件。2K 像素尺寸随比例和生成档位变化，Nano Banana 3 原生方图实测为 **2048×2048 JPEG**。
 
 ## 维护与配置
 

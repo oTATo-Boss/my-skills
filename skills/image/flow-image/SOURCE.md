@@ -3,8 +3,8 @@
 - skill: `flow-image`
 - kind: `local`
 - status: `confirmed`
-- source: 用户在本会话指定的 Flow / Nano Banana 2.1、主 Chrome 常驻连接及 Skill 封装要求；本地开发目录 `skills/image/flow-image`。
-- version: `1.2.8`
+- source: 用户指定的 Google Flow、主 Chrome 常驻连接及 Skill 封装要求；本地开发目录 `skills/image/flow-image`。
+- version: `1.2.9`
 - author: 用户定义需求、工具与运行边界；Codex 编写本地适配脚本、测试与 Skill。
 - license: unknown；用户未声明本地源码对外许可。依赖与参考文档沿用原提供方许可。
 - collected_at: `2026-11-01`
@@ -97,3 +97,11 @@
 2026-12-06：固定项目的新界面将画幅移入「宽高比」子菜单，以「3:4 纵向」等标签显示。旧脚本在准备提示框时找不到画幅；现在按菜单选项开头的完整比例选择，兼容旧版直接选项，并继续设定 `x1`。普通提示框流程参考 [Google Flow 官方帮助](https://support.google.com/flow/answer/16729550?hl=en)，中文控件以实际页面为准。
 
 44 项离线检查通过，新增回归覆盖画幅子菜单、已打开的设置面板及相近比例排除。使用现有 Chrome 会话实测一笔双参考生成，通过同一任务 ID 收取 896×1200 JPEG，再对该图执行原生 2K 直存并核验为 1792×2400 JPEG。
+
+## 1.2.9 默认使用 Nano Banana 3
+
+2026-12-09：根据用户指定切换默认模型。现有 Chrome 会话实查「设置触发器 → 选择模型系列 → 🍌 Nano Banana 3」。CLI 自动选择精确匹配的模型，并在提交前校验。新任务记录 Nano Banana 3，历史任务保留原模型。版本发布依据为 [Google Flow 官方公告](https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/)。
+
+原生 2K 素材的下载项显示「2K 原始大小 (2K)」，其下载文件名在媒体 ID 短前缀后直接跟图片扩展名。 `download-2k` 兼容该原始下载和既有的「2K 已高清重塑」，按菜单归属、媒体 ID 和下载类型接收 Flow 返回的文件。
+
+46 项离线检查通过，覆盖从旧模型切换、近似模型名称拒绝、草稿保护、历史任务结果中的模型字段及原生 2K 直存。真实 Flow 会话验证从 Nano Banana 2.1 自动切换到 3，并完成一笔 Nano Banana 3 文生图。通过对应媒体的「2K 原始大小」直存 **2048×2048 JPEG**，与该任务收取的生成原图逐字节一致。

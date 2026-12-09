@@ -9,6 +9,8 @@ SESSION=CONFIG.get('session','f10')
 PROJECT=CONFIG.get('project','')
 PROJECT_URL='https://flow.google.com/project/'+PROJECT
 PENDING=ROOT/'pending.json'
+MODEL='Nano Banana 3'
+MODEL_LABEL=r'^(?:🍌[^\S\r\n]*)?'+re.escape(MODEL)+r'[^\S\r\n]*$'
 
 def run_cli(*args,as_json=True,timeout=90):
     command=[CLI,'--sessionId='+SESSION,*map(str,args)]
@@ -87,11 +89,12 @@ MEDIA_JS="() => {"+IMAGE_ID_JS+r"""
  return out;
 }"""
 
-def validate_state(state):
+def validate_state(state,*,require_model=True):
     if state.get('url')!=PROJECT_URL:raise ValueError('Unexpected Flow project')
     if not state.get('account_ok'):raise ValueError('The bahadir account is not verified on this Flow page')
-    if not re.search(r'Nano Banana\s+2\.1(?![\d.])',state.get('model_text','')):raise ValueError('Select Nano Banana 2.1 in the Flow page before generating')
     if state.get('draft','').strip():raise ValueError('Flow contains an unfinished prompt; it was preserved')
+    if require_model and not re.search(MODEL_LABEL,state.get('model_text',''),re.MULTILINE):
+        raise ValueError(f'Select {MODEL} in the Flow page before generating')
 
 def new_images(rows,baseline):
     first_old=min((r['position'] for r in rows if r['id'] in baseline),default=float('inf'))
@@ -114,8 +117,22 @@ def choice(snapshot_text,name,*,required=True):
     if required:raise ValueError('Flow setting is missing: '+name)
 
 def prepare(page,aspect):
-    state=evaluate(page,STATE_JS);validate_state(state)
+    state=evaluate(page,STATE_JS);validate_state(state,require_model=False)
     snap=snapshot(page)
+    settings_trigger=r'^设置触发器$|^Settings'
+    if not re.search(MODEL_LABEL,state.get('model_text',''),re.MULTILINE):
+        model_family=r'^选择模型系列$|^Select model family$'
+        family=control(snap,'button',model_family,required=False)
+        if not family:
+            run_cli('click',page,control(snap,'button',settings_trigger))
+            snap=snapshot(page)
+            family=control(snap,'button',model_family)
+        model=control(snap,'menuitem',MODEL_LABEL,required=False)
+        if not model:
+            run_cli('click',page,family)
+            model=control(snapshot(page),'menuitem',MODEL_LABEL)
+        run_cli('click',page,model)
+        snap=snapshot(page)
     # Clear leftover reference chips only when there is no unfinished prompt.
     try:clear=control(snap,'button',r'^清除提示$|^Clear prompt$')
     except ValueError:clear=None
@@ -124,7 +141,7 @@ def prepare(page,aspect):
     aspect_menu=control(snap,'button',aspect_trigger,required=False)
     ratio=choice(snap,aspect,required=False)
     if not (aspect_menu or ratio):
-        trigger=control(snap,'button',r'^设置触发器$|^Settings')
+        trigger=control(snap,'button',settings_trigger)
         run_cli('click',page,trigger);snap=snapshot(page)
         aspect_menu=control(snap,'button',aspect_trigger,required=False)
     if aspect_menu:
@@ -140,7 +157,7 @@ def prepare(page,aspect):
         count=choice(snap,'x1')
     except ValueError:
         # Clicking a ratio can close the settings popover; reopen it for the count.
-        trigger=control(snap,'button',r'^设置触发器$|^Settings')
+        trigger=control(snap,'button',settings_trigger)
         run_cli('click',page,trigger);snap=snapshot(page)
         count=choice(snap,'x1')
     run_cli('click',page,count)
@@ -468,7 +485,7 @@ def download_2k(media_id,output):
                 capture('finish')
                 return {'ok':True,'media_id':media_id,'output':str(actual),
                         'width':result['width'],'height':result['height']}
-            if before is not None or started_at is None:
+            if not attempt.get('original') and (before is not None or started_at is None):
                 try:
                     error=upscale_error(page,media_id,ignored)
                 except (RuntimeError,subprocess.TimeoutExpired):
@@ -639,7 +656,7 @@ def submit_job(prompt,output,aspect,reference=None):
         editor=control(snap,'textbox',r'您希望创作什么|What do you want|Describe|Create')
         run_cli('fill',page,editor,prompt)
         if references and not references_ready(evaluate(page,REFS_JS),len(references)):raise ValueError('Reference disappeared before submission; request was not submitted')
-        job={'request_id':uuid.uuid4().hex,'state':'submitting','prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),'project':PROJECT,'model':'Nano Banana 2.1','output':str(output),'submitted_at':time.time(),'mode':'image-to-image' if references else 'text-to-image','reference_count':len(references),'baseline_media_ids':baseline_media_ids,'page_id':page,'daemon_pid':int(re.search(r'pid=(\d+)',daemon).group(1))}
+        job={'request_id':uuid.uuid4().hex,'state':'submitting','prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),'project':PROJECT,'model':MODEL,'output':str(output),'submitted_at':time.time(),'mode':'image-to-image' if references else 'text-to-image','reference_count':len(references),'baseline_media_ids':baseline_media_ids,'page_id':page,'daemon_pid':int(re.search(r'pid=(\d+)',daemon).group(1))}
         if references:
             job['reference_sha256']=[r['sha256'] for r in attached]
             job['reference_media_ids']=[r['media_id'] for r in attached]

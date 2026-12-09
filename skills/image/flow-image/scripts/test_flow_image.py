@@ -84,7 +84,7 @@ class DriverTests(unittest.TestCase):
     panel=trigger+'\nuid=ratio radio "3:4"\nuid=count radio "x1"'
     after_ratio=trigger if closes_panel else panel
     snapshots=[panel,after_ratio]+([panel] if closes_panel else [])+[trigger]
-    state={'url':m.PROJECT_URL,'account_ok':True,'model_text':'Nano Banana 2.1 x1','draft':''}
+    state={'url':m.PROJECT_URL,'account_ok':True,'model_text':'🍌 Nano Banana 3\ncrop_3_4\nx1','draft':''}
     actions=[('click',8,'ratio')]+([('click',8,'settings')] if closes_panel else [])
     with patch.object(m,'snapshot',side_effect=snapshots), patch.object(m,'evaluate',return_value=state), patch.object(m,'run_cli') as cli:
      self.assertEqual(m.prepare(8,'3:4'),trigger)
@@ -97,7 +97,7 @@ class DriverTests(unittest.TestCase):
     panel=f'{trigger}\nuid=aspect button "{label}1:1" expandable haspopup="menu"\nuid=count radio "x1"'
     submenu=panel+f'\nuid=wrong menuitemradio "3:40"\nuid=ratio menuitemradio "3:4 {ratio_label}"'
     snapshots=([] if settings_open else [trigger])+[panel,submenu,panel.replace('1:1','3:4'),trigger]
-    state={'url':m.PROJECT_URL,'account_ok':True,'model_text':'Nano Banana 2.1 x1','draft':''}
+    state={'url':m.PROJECT_URL,'account_ok':True,'model_text':'🍌 Nano Banana 3\ncrop_3_4\nx1','draft':''}
     actions=[] if settings_open else [('click',8,'settings')]
     with patch.object(m,'snapshot',side_effect=snapshots), patch.object(m,'evaluate',return_value=state), patch.object(m,'run_cli') as cli:
      self.assertEqual(m.prepare(8,'3:4'),trigger)
@@ -119,9 +119,26 @@ class DriverTests(unittest.TestCase):
      self.assertFalse(staged.exists())
  def test_model_is_verified_before_submit(self):
   m=self.load()
-  with self.assertRaises(ValueError):m.validate_state({'url':m.PROJECT_URL,'account_ok':True,'model_text':'Nano Banana Pro x1','draft':''})
-  with self.assertRaises(ValueError):m.validate_state({'url':m.PROJECT_URL,'account_ok':True,'model_text':'Nano Banana 2.1 x1','draft':'unfinished user prompt'})
-  m.validate_state({'url':m.PROJECT_URL,'account_ok':True,'model_text':'Nano Banana 2.1 x1','draft':''})
+  state={'url':m.PROJECT_URL,'account_ok':True,'model_text':'🍌 Nano Banana 3\ncrop_9_16\nx1','draft':''}
+  m.validate_state(state)
+  for model in ('Nano Banana 2.1','Nano Banana Pro','Nano Banana 30','Nano Banana 3.1','Nano Banana 3 Pro'):
+   with self.subTest(model=model), self.assertRaisesRegex(ValueError,'Nano Banana 3'):
+    m.validate_state(dict(state,model_text=f'🍌 {model}\ncrop_9_16\nx1'))
+  with self.assertRaisesRegex(ValueError,'unfinished prompt'):
+   m.validate_state(dict(state,draft='unfinished user prompt'))
+ def test_prepare_switches_from_old_model_to_exact_nano_banana_3_option(self):
+  m=self.load()
+  trigger='uid=settings button "设置触发器"'
+  settings=trigger+'\nuid=family button "选择模型系列"'
+  menu=settings+'\nuid=wrong menuitem "🍌 Nano Banana 3.1"\nuid=model menuitem "🍌 Nano Banana 3"'
+  panel=settings+'\nuid=ratio radio "1:1"\nuid=count radio "x1"'
+  current={'url':m.PROJECT_URL,'account_ok':True,'model_text':'🍌 Nano Banana 3\ncrop_1_1\nx1','draft':''}
+  old=dict(current,model_text='🍌 Nano Banana 2.1\ncrop_1_1\nx1')
+  with patch.object(m,'snapshot',side_effect=[trigger,settings,menu,panel,panel,trigger]), patch.object(m,'evaluate',side_effect=[old,current]), patch.object(m,'run_cli') as cli:
+   self.assertEqual(m.prepare(8,'1:1'),trigger)
+  self.assertEqual([call.args for call in cli.call_args_list],[
+   ('click',8,'settings'),('click',8,'family'),('click',8,'model'),
+   ('click',8,'ratio'),('click',8,'count'),('press_key',8,'Escape')])
  def test_does_not_mistake_old_or_unready_images_for_results(self):
   m=self.load();baseline={'old'}
   rows=[{'id':'new','position':0,'width':1024,'height':1024},{'id':'old','position':1,'width':1024,'height':1024},{'id':'late-old','position':2,'width':1024,'height':1024}]
@@ -204,6 +221,7 @@ class DriverTests(unittest.TestCase):
    serial=iter([101,102]);m.find_submission=lambda *a:next(serial)
    a=m.submit_job('first',m.ROOT/'first.jpg','1:1',[])
    self.assertEqual(a['state'],'submitted')
+   self.assertEqual(a['model'],'Nano Banana 3')
    with (m.ROOT/'generation.lock').open('w') as lock:
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
    b=m.submit_job('second',m.ROOT/'second.jpg','1:1',[])
@@ -237,7 +255,9 @@ class DriverTests(unittest.TestCase):
    m.find_ui_result=lambda j:{'id':'verified','src':'test','width':1024,'height':1024}
    def save(url,path):path.write_bytes(b'\xff\xd8\xff');return path
    m.download=save
-   self.assertEqual(m.wait_job(job['request_id'],timeout=1)['media_id'],'verified')
+   result=m.wait_job(job['request_id'],timeout=1)
+   self.assertEqual(result['media_id'],'verified')
+   self.assertEqual(result['model'],'Nano Banana 2.1')
    self.assertTrue(out.exists())
  def test_reference_content_reused_across_paths_and_scoped_to_project(self):
   m=self.load()
@@ -374,6 +394,23 @@ class DriverTests(unittest.TestCase):
     self.assertEqual(result,{'ok':True,'media_id':media,'output':str(output),'width':1792,'height':2400})
     with self.assertRaises(FileExistsError):m.download_2k(media,output)
     self.assertEqual(script.call_count,4)
+ def test_native_2k_saves_the_original_without_waiting_for_upscale(self):
+  import base64
+  m=self.load()
+  media='87723799-ba98-46a3-936b-3b702b5ddde8'
+  jpeg=b'\xff\xd8\xfftest'
+  with tempfile.TemporaryDirectory() as d:
+   m.ROOT=Path(d)
+   output=m.ROOT/'image.jpg'
+   state={'url':m.PROJECT_URL,'account_ok':True}
+   attempt={'startedAt':m.time.time(),'beforeRequests':[],'original':True}
+   original={'data':base64.b64encode(jpeg).decode(),'width':2048,'height':2048}
+   with patch.object(m,'page_id',return_value=142), patch.object(m,'network_requests',return_value=[]), patch.object(m,'evaluate',side_effect=[state,attempt,None,original,True]) as script, patch.object(m,'upscale_error') as upscale, patch.object(m.time,'sleep'):
+    result=m.download_2k(media,output)
+    self.assertEqual(output.read_bytes(),jpeg)
+    self.assertEqual(result,{'ok':True,'media_id':media,'output':str(output),'width':2048,'height':2048})
+    self.assertEqual(script.call_count,5)
+    upscale.assert_not_called()
  def test_2k_service_rejection_of_exact_media_ends_wait(self):
   m=self.load()
   media='87723799-ba98-46a3-936b-3b702b5ddde8'
