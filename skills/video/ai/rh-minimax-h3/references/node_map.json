@@ -1,159 +1,164 @@
 {
-  "appId": "2101232638873858050",
-  "snapshot_date": "2026-11-19",
-  "source": "RunningHub apiCallDemo 的当前字段与用户指定的默认值。示例媒体、提示词和凭据已剔除。source_sha256 对应 2026-10-28 的原始示例。",
-  "source_sha256": "cd7c983c620e0459b600ef6d97231c63bada5a5b5fb31ebc84da86594a644dff",
+  "appId": "2084320751339032577",
+  "snapshot_date": "2026-12-09",
+  "source": "用户提供的 RunningHub API 示例，与 apiCallDemo 只读核对。已移除示例提示词与媒体，LoRA 保留应用默认值。",
+  "source_sha256": "89f4190dcf7a6e816f6933b09f0dd1a46379fea68a7be0eeebbf73df540368ad",
   "nodeInfoList": [
     {
-      "nodeId": "438",
+      "nodeId": "141",
       "fieldName": "image",
-      "fieldValue": "None",
-      "description": null
+      "fieldValue": null,
+      "description": "参考图 1"
     },
     {
-      "nodeId": "435",
+      "nodeId": "142",
       "fieldName": "image",
-      "fieldValue": "None",
-      "description": null
+      "fieldValue": null,
+      "description": "参考图 2"
     },
     {
-      "nodeId": "437",
+      "nodeId": "143",
       "fieldName": "image",
-      "fieldValue": "None",
-      "description": null
+      "fieldValue": null,
+      "description": "参考图 3"
     },
     {
-      "nodeId": "439",
-      "fieldName": "image",
-      "fieldValue": "None",
-      "description": null
-    },
-    {
-      "nodeId": "431",
-      "fieldName": "image",
-      "fieldValue": "None",
-      "description": null
-    },
-    {
-      "nodeId": "429",
-      "fieldName": "image",
-      "fieldValue": "None",
-      "description": null
-    },
-    {
-      "nodeId": "841",
-      "fieldName": "audio",
-      "fieldValue": "None",
-      "description": null
-    },
-    {
-      "nodeId": "842",
-      "fieldName": "audio",
-      "fieldValue": "None",
-      "description": null
-    },
-    {
-      "nodeId": "462",
-      "fieldName": "aspect_ratio",
-      "fieldData": "[\"COMBO\", {\"default\": \"1:1 (Square)\", \"options\": [\"1:1 (Square)\", \"2:3 (Portrait Photo)\", \"3:2 (Photo)\", \"3:4 (Portrait Standard)\", \"4:3 (Standard)\", \"9:16 (Portrait Widescreen)\", \"16:9 (Widescreen)\", \"21:9 (Ultrawide)\"], \"tooltip\": \"The aspect ratio for the output dimensions.\", \"multiselect\": false}]",
-      "fieldValue": "9:16 (Portrait Widescreen)",
-      "description": null
-    },
-    {
-      "nodeId": "462",
-      "fieldName": "megapixels",
-      "fieldValue": "1.0",
-      "description": null
-    },
-    {
-      "nodeId": "804",
-      "fieldName": "value",
-      "fieldValue": "15",
-      "description": null
-    },
-    {
-      "nodeId": "881",
-      "fieldName": "value",
-      "fieldValue": "true",
-      "description": null
-    },
-    {
-      "nodeId": "892",
-      "fieldName": "value",
-      "fieldValue": "true",
-      "description": "自动提示词"
-    },
-    {
-      "nodeId": "456",
-      "fieldName": "text",
-      "fieldValue": "",
-      "description": null
-    },
-    {
-      "nodeId": "774",
-      "fieldName": "unet_name",
-      "fieldValue": "minimax_h3_hybrid_fl2va_ref2va_b25-49-int8_r.safetensors",
-      "description": null
-    },
-    {
-      "nodeId": "813",
-      "fieldName": "lora_name",
-      "fieldValue": "MysticXXX_MMH3-V5.1.safetensors",
-      "description": null
-    },
-    {
-      "nodeId": "813",
-      "fieldName": "strength_model",
-      "fieldValue": "0.4",
-      "description": null
-    },
-    {
-      "nodeId": "817",
-      "fieldName": "lora_name",
-      "fieldValue": "Minimax-H3-Digicam-Realism Improve Lora.safetensors",
-      "description": null
-    },
-    {
-      "nodeId": "817",
-      "fieldName": "strength_model",
-      "fieldValue": "0.6",
-      "description": null
-    },
-    {
-      "nodeId": "815",
-      "fieldName": "lora_name",
-      "fieldValue": "h3-realism-people-t2v-i2v-r2v_new.safetensors",
-      "description": null
-    },
-    {
-      "nodeId": "815",
-      "fieldName": "strength_model",
-      "fieldValue": "0.4",
-      "description": null
-    },
-    {
-      "nodeId": "888",
-      "fieldName": "lora_name",
-      "fieldValue": "H3电影感V2.safetensors",
-      "description": null
-    },
-    {
-      "nodeId": "888",
-      "fieldName": "strength_model",
-      "fieldValue": "0.4",
-      "description": null
-    },
-    {
-      "nodeId": "816",
-      "fieldName": "text",
-      "fieldValue": "dynv2,r34l1sm",
-      "description": null
-    },
-    {
-      "nodeId": "824",
+      "nodeId": "171",
       "fieldName": "value",
       "fieldValue": "false",
-      "description": null
+      "description": "高一致性参考开关"
+    },
+    {
+      "nodeId": "179",
+      "fieldName": "value",
+      "fieldValue": "false",
+      "description": "文生视频开关"
+    },
+    {
+      "nodeId": "144",
+      "fieldName": "audio",
+      "fieldValue": null,
+      "description": "参考音频 1"
+    },
+    {
+      "nodeId": "164",
+      "fieldName": "video",
+      "fieldValue": null,
+      "description": "参考视频"
+    },
+    {
+      "nodeId": "163",
+      "fieldName": "value",
+      "fieldValue": "false",
+      "description": "参考视频开关"
+    },
+    {
+      "nodeId": "150",
+      "fieldName": "value",
+      "fieldValue": "",
+      "description": "提示词"
+    },
+    {
+      "nodeId": "185",
+      "fieldName": "value",
+      "fieldValue": "false",
+      "description": "提示词优化"
+    },
+    {
+      "nodeId": "115",
+      "fieldName": "aspect_ratio",
+      "fieldValue": "9:16 (Portrait Widescreen)",
+      "description": "画幅"
+    },
+    {
+      "nodeId": "186",
+      "fieldName": "value",
+      "fieldValue": "10",
+      "description": "时长（秒）"
+    },
+    {
+      "nodeId": "147",
+      "fieldName": "value",
+      "fieldValue": "0.4",
+      "description": "百万像素"
+    },
+    {
+      "nodeId": "161",
+      "fieldName": "image",
+      "fieldValue": null,
+      "description": "参考图 4"
+    },
+    {
+      "nodeId": "175",
+      "fieldName": "image",
+      "fieldValue": null,
+      "description": "参考图 5"
+    },
+    {
+      "nodeId": "176",
+      "fieldName": "image",
+      "fieldValue": null,
+      "description": "参考图 6"
+    },
+    {
+      "nodeId": "160",
+      "fieldName": "audio",
+      "fieldValue": null,
+      "description": "参考音频 2"
+    },
+    {
+      "nodeId": "189",
+      "fieldName": "audio",
+      "fieldValue": null,
+      "description": "参考音频 3"
+    },
+    {
+      "nodeId": "192",
+      "fieldName": "value",
+      "fieldValue": "10",
+      "description": "采样步数"
+    },
+    {
+      "nodeId": "159",
+      "fieldName": "lora_name",
+      "fieldValue": "MysticXXX_MMH3-V1.safetensors",
+      "description": "LoRA 槽 1"
+    },
+    {
+      "nodeId": "159",
+      "fieldName": "strength_model",
+      "fieldValue": "0.4000000000000001",
+      "description": "LoRA 槽 1"
+    },
+    {
+      "nodeId": "193",
+      "fieldName": "lora_name",
+      "fieldValue": "H3_Motion_BoosterV2 .safetensors",
+      "description": "LoRA 槽 2"
+    },
+    {
+      "nodeId": "193",
+      "fieldName": "strength_model",
+      "fieldValue": "0",
+      "description": "LoRA 槽 2"
+    },
+    {
+      "nodeId": "169",
+      "fieldName": "value",
+      "fieldValue": "false",
+      "description": "补帧开关"
+    },
+    {
+      "nodeId": "199",
+      "fieldName": "value",
+      "fieldValue": "false",
+      "description": "ZIP 输出"
+    },
+    {
+      "nodeId": "206",
+      "fieldName": "value",
+      "fieldValue": "",
+      "description": "LoRA 触发词"
     }
   ]
 }

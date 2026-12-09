@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 已确认的用户二创／整合版本；本地开发／维护目录 `skills/video/ai/rh-minimax-h3`；当前维护仓库 https://github.com/oTATo-Boss/my-skills
-- version: 4.2.0
+- version: 5.0.0
 - author: oTATo-Boss（用户本人）；2026-10-30 在当前对话明确确认本人制作，Agent 辅助编写／整理。
 - license: MIT（2026-10-14 本人决定，见 [LICENSE](<LICENSE>)）
 - collected_at: unknown；没有可靠安装／导入日期。
@@ -48,3 +48,7 @@
 ## 4.2.0 · RunningHub 小白版 V2 节点更新
 
 2026-11-19：对照同一应用的 `apiCallDemo` 核实 `827/value` 已移除、未使用参考图槽为空、自动提示词节点为 `892/value`。先前一笔单图任务使用修正字段成功出片。此次更新验证采用离线构造器和本地假服务，不含新的收费视频任务。来源与字段说明见 [api.md](references/api.md)。
+
+## 5.0.0 · 多参数视频生成量化加速 V2
+
+2026-12-09：用户提供应用 `2084320751339032577` 的 API 示例，原文 SHA-256 `89f4190dcf7a6e816f6933b09f0dd1a46379fea68a7be0eeebbf73df540368ad`。按应用默认值配置两组 LoRA 及空触发词；节点与线上示例已比对。应用及默认值来源见 [sources.md](references/sources.md)。

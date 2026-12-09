@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Build a RunningHub MiniMax H3 beginner V2 job from its node snapshot."""
+"""Build a RunningHub MiniMax H3 quantized V2 job from its node snapshot."""
 import argparse
 import json
 import math
 from pathlib import Path
 
 MAP = Path(__file__).resolve().parents[1] / 'references/node_map.json'
-APP_ID = '2101232638873858050'
-IMAGE_NODES = ('438', '435', '437', '439', '431', '429')
-AUDIO_NODES = ('841', '842')
-LEGACY_IMAGE_COUNT = ('827', 'value')
+APP_ID = '2084320751339032577'
+IMAGE_NODES = ('141', '142', '143', '161', '175', '176')
+PREFILLED_IMAGE_NODES = ('142', '143')
+AUDIO_NODES = ('144', '160', '189')
+VIDEO_NODE = '164'
+PIXEL_FIELD = ('147', 'value')
+LORA_NODES = ('159', '193')
 ASPECTS = {
     '1:1': '1:1 (Square)', '2:3': '2:3 (Portrait Photo)', '3:2': '3:2 (Photo)',
     '3:4': '3:4 (Portrait Standard)', '4:3': '4:3 (Standard)',
@@ -32,19 +35,22 @@ def main():
     parser.add_argument('--instance', choices=('default', 'plus', 'ultra'), help='默认 Plus；2 MP 或以上使用 Ultra')
     parser.add_argument('--image', type=Path, action='append', default=[])
     parser.add_argument('--audio', type=Path, action='append', default=[])
+    parser.add_argument('--video', type=Path)
     parser.add_argument('--output-format', choices=('video', 'zip'), default='video')
-    parser.add_argument('--version-switch', choices=('true', 'false'), help='应用 v1/v2 布尔开关，默认沿用已测示例 true')
-    parser.add_argument('--auto-prompt', choices=('true', 'false'), help='自动提示词开关，默认开启')
-    for number in (1, 2, 3, 4):
+    parser.add_argument('--auto-prompt', choices=('true', 'false'), default='true', help='自动提示词开关，Skill 默认开启')
+    for number in (1, 2):
         parser.add_argument(f'--lora-{number}-name')
         parser.add_argument(f'--lora-{number}-strength', type=float)
+    # Existing callers may explicitly disable an old slot that this app lacks.
+    for number in (3, 4):
+        parser.add_argument(f'--lora-{number}-strength', type=float, choices=(0.0,), help=argparse.SUPPRESS)
     parser.add_argument('--lora-trigger')
     parser.add_argument('--node-map', type=Path)
     args = parser.parse_args()
     if not 5 <= args.seconds <= 15:
         parser.error('时长须为 5–15 秒')
     if not 1 <= len(args.image) <= len(IMAGE_NODES) or len(args.audio) > len(AUDIO_NODES):
-        parser.error('须提供 1–6 张参考图，最多 2 段音频；纯文生未验证')
+        parser.error('须提供 1–6 张参考图，最多 3 段音频；纯文生未验证')
     megapixels = args.megapixels if args.megapixels is not None else QUALITY_MP.get(args.quality or '720P')
     if not math.isfinite(megapixels) or not 0.1 <= megapixels <= 16:
         parser.error('MP 须为 0.1–16 的有限数值；线上实用范围仍需验证')
@@ -57,9 +63,7 @@ def main():
     mapping = json.loads((args.node_map or MAP).read_text(encoding='utf-8'))
     if mapping.get('appId') != APP_ID:
         parser.error('节点映射的应用 ID 不匹配')
-    nodes = [{k: n[k] for k in ('nodeId', 'fieldName', 'fieldValue')}
-             for n in mapping['nodeInfoList']
-             if (str(n['nodeId']), n['fieldName']) != LEGACY_IMAGE_COUNT]
+    nodes = [{k: n[k] for k in ('nodeId', 'fieldName', 'fieldValue')} for n in mapping['nodeInfoList']]
     by_key = {(str(n['nodeId']), n['fieldName']): n for n in nodes}
 
     def set_value(node_id, field, value):
@@ -75,23 +79,27 @@ def main():
             parser.error('素材节点缺失，须核对当前应用接口')
         by_key[(node_id, field)]['fieldValue'] = {'$upload': str(path)}
 
+    media_fields = ('image', 'audio', 'video')
     for node in nodes:
-        if node['fieldName'] in ('image', 'audio'):
+        if node['fieldName'] in media_fields:
             node['fieldValue'] = None
-    set_value('456', 'text', prompt)
-    set_value('804', 'value', args.seconds)
-    set_value('462', 'megapixels', megapixels)
-    set_value('462', 'aspect_ratio', ASPECTS[args.aspect])
-    set_value('824', 'value', str(args.output_format == 'zip').lower())
-    if args.version_switch is not None:
-        set_value('881', 'value', args.version_switch)
-    if args.auto_prompt is not None:
-        set_value('892', 'value', args.auto_prompt)
+    # Clear the published sample images when these slots have no task image.
+    for node_id in PREFILLED_IMAGE_NODES:
+        set_value(node_id, 'image', 'None')
+    set_value('150', 'value', prompt)
+    set_value('186', 'value', args.seconds)
+    set_value(*PIXEL_FIELD, megapixels)
+    set_value('115', 'aspect_ratio', ASPECTS[args.aspect])
+    set_value('199', 'value', str(args.output_format == 'zip').lower())
+    set_value('185', 'value', args.auto_prompt)
+    set_value('163', 'value', str(args.video is not None).lower())
     for node_id, path in zip(IMAGE_NODES, args.image):
         media(node_id, 'image', path)
     for node_id, path in zip(AUDIO_NODES, args.audio):
         media(node_id, 'audio', path)
-    for number, node_id in enumerate(('813', '817', '815', '888'), 1):
+    if args.video is not None:
+        media(VIDEO_NODE, 'video', args.video)
+    for number, node_id in enumerate(LORA_NODES, 1):
         name = getattr(args, f'lora_{number}_name')
         strength = getattr(args, f'lora_{number}_strength')
         if name is not None:
@@ -101,8 +109,8 @@ def main():
                 parser.error('LoRA 强度须为 -100–100 的有限数值')
             set_value(node_id, 'strength_model', strength)
     if args.lora_trigger is not None:
-        set_value('816', 'text', args.lora_trigger)
-    nodes = [n for n in nodes if n['fieldName'] not in ('image', 'audio') or n['fieldValue'] is not None]
+        set_value('206', 'value', args.lora_trigger)
+    nodes = [n for n in nodes if n['fieldName'] not in media_fields or n['fieldValue'] is not None]
     job = {'name': args.name, 'appId': APP_ID, 'instanceType': instance,
            'usePersonalQueue': False, 'nodeInfoList': nodes}
     args.output.parent.mkdir(parents=True, exist_ok=True)

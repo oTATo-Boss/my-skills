@@ -24,7 +24,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import requests
-from build_jobs import APP_ID, AUDIO_NODES, IMAGE_NODES, LEGACY_IMAGE_COUNT
+from build_jobs import APP_ID, AUDIO_NODES, IMAGE_NODES, PIXEL_FIELD, PREFILLED_IMAGE_NODES, VIDEO_NODE
 from rh_queue import Queue, TERMINAL
 
 SUPPORTED_APP_IDS = {APP_ID}
@@ -104,34 +104,26 @@ def empty_media(value):
 
 
 def normalize_job(job):
-    """移除当前应用的空素材槽，兼容旧版真实图片计数。"""
+    """移除当前应用的空可选素材槽。"""
     if not isinstance(job, dict) or job.get('appId') != APP_ID:
         return job
     nodes = job.get('nodeInfoList')
     if not isinstance(nodes, list) or not all(isinstance(n, dict) for n in nodes):
         return job
     keyed_nodes = [((str(n.get('nodeId')), str(n.get('fieldName'))), n) for n in nodes]
-    optional_media = {(node_id, 'image') for node_id in IMAGE_NODES[1:]}
+    optional_media = {(node_id, 'image') for node_id in IMAGE_NODES[1:]
+                      if node_id not in PREFILLED_IMAGE_NODES}
     optional_media.update((node_id, 'audio') for node_id in AUDIO_NODES)
-    unused = {key for key, node in keyed_nodes
-              if key in optional_media and 'fieldValue' in node and empty_media(node['fieldValue'])}
-    legacy = [n for key, n in keyed_nodes if key == LEGACY_IMAGE_COUNT]
-    if legacy:
-        name = safe_name(job.get('name'))
-        try:
-            count = int(str(legacy[0].get('fieldValue')))
-        except ValueError:
-            count = 0
-        if len(legacy) != 1 or not 1 <= count <= len(IMAGE_NODES):
-            raise ValueError(f'{name}: 无法解析旧版 827 图片数量，请重建 jobs')
-        values = {key: node.get('fieldValue') for key, node in keyed_nodes}
-        if any(empty_media(values.get((node_id, 'image'))) for node_id in IMAGE_NODES[:count]):
-            raise ValueError(f'{name}: 旧版 827 图片数量与实际参考槽不符，请重建 jobs')
-        unused.update((node_id, 'image') for node_id in IMAGE_NODES[count:])
-        unused.add(LEGACY_IMAGE_COUNT)
-    if not unused:
-        return job
-    return {**job, 'nodeInfoList': [node for key, node in keyed_nodes if key not in unused]}
+    optional_media.add((VIDEO_NODE, 'video'))
+    normalized = []
+    for key, node in keyed_nodes:
+        if 'fieldValue' in node and empty_media(node['fieldValue']):
+            if key in optional_media:
+                continue
+            if key[0] in PREFILLED_IMAGE_NODES and key[1] == 'image':
+                node = {**node, 'fieldValue': 'None'}
+        normalized.append(node)
+    return {**job, 'nodeInfoList': normalized}
 
 
 def validate_jobs(jobs):
@@ -152,7 +144,7 @@ def validate_jobs(jobs):
         nodes = job.get('nodeInfoList')
         if isinstance(nodes, list):
             pixels = [n.get('fieldValue') for n in nodes if isinstance(n, dict)
-                      and str(n.get('nodeId')) == '462' and n.get('fieldName') == 'megapixels']
+                      and (str(n.get('nodeId')), n.get('fieldName')) == PIXEL_FIELD]
             if len(pixels) == 1:
                 try:
                     mp = float(pixels[0])
@@ -466,10 +458,7 @@ def main():
     jobs = data.get('jobs')
     if not isinstance(jobs, list) or not jobs:
         parser.error('jobs_json 须包含非空 jobs 数组')
-    try:
-        jobs = [normalize_job(job) for job in jobs]
-    except ValueError as error:
-        parser.error(str(error))
+    jobs = [normalize_job(job) for job in jobs]
     problems = validate_jobs(jobs)
     if problems:
         raise SystemExit('提交前检查未通过：\n- ' + '\n- '.join(problems))

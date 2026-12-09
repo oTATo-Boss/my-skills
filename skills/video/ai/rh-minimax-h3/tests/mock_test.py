@@ -27,7 +27,7 @@ class H(BaseHTTPRequestHandler):
                 STATE['runs'] += 1
                 STATE['apps'].append(self.path.rsplit('/', 1)[-1])
                 STATE['payloads'].append(payload)
-                if MODE['run'] == 'rejected' or any(n['nodeId']=='827' for n in payload['nodeInfoList']):
+                if MODE['run'] == 'rejected':
                     return self._send({'errorCode': '803', 'errorMessage': 'NODE_INFO_MISMATCH'})
                 STATE['inflight'] += 1; STATE['peak'] = max(STATE['peak'], STATE['inflight'])
             if MODE['run'] == 'hang': time.sleep(3)
@@ -59,9 +59,9 @@ def run(args, **env):
          'NO_PROXY': no_proxy, 'no_proxy': no_proxy, 'RH_POLL_SECONDS': '0.2', **env}
     return subprocess.run([sys.executable, str(HERE / 'scripts/rh_minimax_h3.py'), *args], capture_output=True, text=True, env=e, timeout=60)
 
-def jobs(tmp, n=1, node='456', field='text', prefix='j'):
+def jobs(tmp, n=1, node='150', field='value', prefix='j'):
     p = tmp / 'jobs.json'
-    p.write_text(json.dumps({'jobs': [{'name': f'{prefix}{i}', 'appId':'2101232638873858050', 'nodeInfoList': [
+    p.write_text(json.dumps({'jobs': [{'name': f'{prefix}{i}', 'appId':'2084320751339032577', 'nodeInfoList': [
         {'nodeId': node, 'fieldName': field, 'fieldValue': 'hi'}]} for i in range(n)]}))
     return str(p)
 
@@ -84,7 +84,7 @@ check('placeholder: no request', STATE['runs'] == 0)
 r = run([jobs(t), '--dry-run', '--output', str(t / 'o')], RUNNINGHUB_API_KEY='')
 check('dry-run passes without submitting', r.returncode == 0 and 'dry-run 通过' in r.stdout and STATE['runs'] == 0, r.stderr)
 # Natural prompt references and the word 真实 are not placeholder fields.
-prompt_job = Path(t/'natural.json'); prompt_job.write_text(json.dumps({'jobs':[{'name':'natural','appId':'2101232638873858050','nodeInfoList':[{'nodeId':'150','fieldName':'value','fieldValue':'<Picture 1> 是真实人物参考'}]}]}))
+prompt_job = Path(t/'natural.json'); prompt_job.write_text(json.dumps({'jobs':[{'name':'natural','appId':'2084320751339032577','nodeInfoList':[{'nodeId':'150','fieldName':'value','fieldValue':'<Picture 1> 是真实人物参考'}]}]}))
 r = run([str(prompt_job), '--dry-run', '--output', str(t/'o')], RUNNINGHUB_API_KEY='')
 check('natural prompt is not placeholder', r.returncode == 0 and STATE['runs'] == 0, r.stderr + r.stdout)
 # 3 normal success
@@ -94,42 +94,25 @@ check('success path', r.returncode == 0 and STATE['runs'] == 1, r.stdout + r.std
 rec = json.loads((t / 'o' / 'j0_submitting.json').read_text())
 chk=json.loads(next((t/'o').glob('j0_T*.json')).read_text()); check('ffprobe info recorded', any(v.get('width')==64 and v.get('duration',0)>0 for v in chk['checks'].values()), chk.get('checks'))
 check('pending record has payload, no key', rec['status'] == 'DONE' and 'testkey' not in json.dumps(rec) and rec['payload']['nodeInfoList'])
-check('current app and default to plus', rec['appId'] == '2101232638873858050' and
-      STATE['apps'] == ['2101232638873858050'] and rec['payload']['instanceType'] == 'plus')
-# Legacy jobs for the current app use the old count to distinguish real references from padding.
-reset(); t = Path(tempfile.mkdtemp())
-legacy = Path(jobs(t))
-data = json.loads(legacy.read_text())
-data['jobs'][0]['nodeInfoList'].extend([
-    {'nodeId': node, 'fieldName': field, 'fieldValue': value}
-    for node, field, value in [('827','value','2'), ('438','image','openapi/first.png'),
-                               ('435','image','openapi/second.png'), ('437','image','openapi/second.png'),
-                               ('841','audio','openapi/voice.wav'), ('842','audio','None')]
-])
-legacy.write_text(json.dumps(data))
-r = run([str(legacy), '--output', str(t/'o')])
-sent = {(n['nodeId'], n['fieldName']): n['fieldValue']
-        for n in STATE['payloads'][0]['nodeInfoList']} if STATE['payloads'] else {}
-check('legacy same-app job keeps real references and drops obsolete slots',
-      r.returncode == 0 and sent == {('456','text'):'hi', ('438','image'):'openapi/first.png',
-      ('435','image'):'openapi/second.png', ('841','audio'):'openapi/voice.wav'}, r.stdout+r.stderr)
-check('legacy job file remains unchanged', ('827','value','2') in
-      [(n['nodeId'],n['fieldName'],n['fieldValue']) for n in
-       json.loads(legacy.read_text())['jobs'][0]['nodeInfoList']])
-# API-derived jobs may still include empty optional fields without the old count.
+check('current app and default to plus', rec['appId'] == '2084320751339032577' and
+      STATE['apps'] == ['2084320751339032577'] and rec['payload']['instanceType'] == 'plus')
+# API-derived jobs can include empty media fields, including cleared sample images.
 reset(); t = Path(tempfile.mkdtemp())
 current = Path(jobs(t))
 data = json.loads(current.read_text())
 data['jobs'][0]['nodeInfoList'].extend([
     {'nodeId': node, 'fieldName': field, 'fieldValue': value}
-    for node, field, value in [('438','image','openapi/first.png'), ('435','image',''),
-                               ('437','image','null'), ('841','audio',None), ('842','audio','None')]
+    for node, field, value in [('141','image','openapi/first.png'), ('142','image',''),
+                               ('143','image','null'), ('161','image',None), ('144','audio',None), ('160','audio','None'),
+                               ('164','video',None)]
 ])
 current.write_text(json.dumps(data))
 r = run([str(current), '--output', str(t/'o')])
-sent = {(n['nodeId'], n['fieldName']) for n in STATE['payloads'][0]['nodeInfoList']} if STATE['payloads'] else set()
-check('unused optional media is omitted from API-derived jobs without 827',
-      r.returncode == 0 and sent == {('456','text'), ('438','image')}, r.stdout+r.stderr)
+sent = {(n['nodeId'], n['fieldName']): n['fieldValue']
+        for n in STATE['payloads'][0]['nodeInfoList']} if STATE['payloads'] else {}
+check('sample images are cleared and empty optional media is omitted',
+      r.returncode == 0 and sent == {('150','value'):'hi', ('141','image'):'openapi/first.png',
+      ('142','image'):'None', ('143','image'):'None'}, r.stdout+r.stderr)
 # A confirmed parameter rejection leaves no task to recover and frees only its own slot.
 reset(run='rejected'); t = Path(tempfile.mkdtemp())
 r = run([jobs(t), '--output', str(t/'o')])
@@ -154,8 +137,8 @@ check('803 in terminal query still records the known task and releases its reser
       not json.loads(queue_file.read_text()), r.stdout+r.stderr)
 # Old apps are rejected before requests are sent.
 reset(); t = Path(tempfile.mkdtemp()); unknown = t/'old.json'
-unknown.write_text(json.dumps({'jobs':[{'name':'old','appId':'2104753059472990209',
-    'nodeInfoList':[{'nodeId':'150','fieldName':'value','fieldValue':'x'}]}]}))
+unknown.write_text(json.dumps({'jobs':[{'name':'old','appId':'2101232638873858050',
+    'nodeInfoList':[{'nodeId':'456','fieldName':'text','fieldValue':'x'}]}]}))
 r = run([str(unknown), '--dry-run', '--output', str(t/'unused')])
 check('old app rejected before network', r.returncode != 0 and STATE['runs'] == 0 and
       'appId' in r.stdout+r.stderr and not (t/'unused').exists())

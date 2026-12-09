@@ -71,26 +71,26 @@ class Helpers(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             job = json.loads(output.read_text())['jobs'][0]
             nodes = {(str(n['nodeId']), n['fieldName']): n['fieldValue'] for n in job['nodeInfoList']}
-            self.assertEqual(job['appId'], '2101232638873858050')
+            self.assertEqual(job['appId'], '2084320751339032577')
             self.assertEqual(job['instanceType'], 'plus')
-            for node, file in zip(('438','435','437','439'), images):
+            for node, file in zip(('141','142','143','161'), images):
                 self.assertEqual(nodes[(node,'image')], {'$upload': str(file.resolve())})
-            for node in ('431','429'):
+            for node in ('175','176'):
                 self.assertNotIn((node,'image'), nodes)
-            for node, file in zip(('841','842'), audios):
+            for node, file in zip(('144','160'), audios):
                 self.assertEqual(nodes[(node,'audio')], {'$upload': str(file.resolve())})
-            for key, value in [(('456','text'),'test prompt'),(('462','megapixels'),'1.0'),
-                               (('804','value'),'15'),(('892','value'),'true'),(('881','value'),'true'),
-                               (('824','value'),'false'),(('816','text'),'dynv2,r34l1sm')]:
+            for key, value in [(('150','value'),'test prompt'),(('147','value'),'1.0'),
+                               (('186','value'),'15'),(('185','value'),'true'),(('192','value'),'10'),
+                               (('199','value'),'false'),(('206','value'),''), (('163','value'),'false')]:
                 self.assertEqual(nodes[key], value)
             self.assertNotIn(('827','value'), nodes)
-            expected=[('813','MysticXXX_MMH3-V5.1.safetensors',0.4),
-                      ('817','Minimax-H3-Digicam-Realism Improve Lora.safetensors',0.6),
-                      ('815','h3-realism-people-t2v-i2v-r2v_new.safetensors',0.4),
-                      ('888','H3电影感V2.safetensors',0.4)]
+            expected=[('159','MysticXXX_MMH3-V1.safetensors','0.4000000000000001'),
+                      ('193','H3_Motion_BoosterV2 .safetensors','0')]
             for node,name,strength in expected:
                 self.assertEqual(nodes[(node,'lora_name')],name)
-                self.assertEqual(float(nodes[(node,'strength_model')]),strength)
+                self.assertEqual(nodes[(node,'strength_model')],strength)
+            self.assertEqual({key[0] for key in nodes if key[1] == 'lora_name'}, {'159', '193'})
+            self.assertNotIn(('164','video'), nodes)
             dry = subprocess.run([sys.executable, str(ROOT/'scripts/rh_minimax_h3.py'), str(output),
                                   '--dry-run', '--output', str(tmp/'out')], capture_output=True, text=True)
             self.assertEqual(dry.returncode, 0, dry.stderr)
@@ -108,31 +108,40 @@ class Helpers(unittest.TestCase):
             for quality, mp, instance in [('480P',0.5,'plus'),('720P',1.0,'plus'),('1080P',2.0,'ultra')]:
                 name=quality+'.json';r=run(['--quality',quality],name);self.assertEqual(r.returncode,0,r.stderr)
                 job=json.loads((tmp/name).read_text())['jobs'][0];nodes={(str(n['nodeId']),n['fieldName']):n['fieldValue'] for n in job['nodeInfoList']}
-                self.assertEqual(float(nodes[('462','megapixels')]),mp);self.assertEqual(job['instanceType'],instance)
+                self.assertEqual(float(nodes[('147','value')]),mp);self.assertEqual(job['instanceType'],instance)
             self.assertNotEqual(run(['--seconds','16'], 'bad-length.json').returncode, 0)
             self.assertNotEqual(run(['--quality','1080P','--instance','plus'], 'bad-instance.json').returncode, 0)
-            self.assertNotEqual(run(['--audio',str(image),'--audio',str(image),'--audio',str(image)], 'too-many-audio.json').returncode, 0)
+            self.assertNotEqual(run(['--audio',str(image)] * 4, 'too-many-audio.json').returncode, 0)
+            self.assertNotEqual(run(['--lora-4-strength','0.5'], 'no-fourth-lora.json').returncode, 0)
             r=run(['--output-format','zip','--lora-4-strength','0','--lora-trigger','custom',
-                   '--version-switch','false','--auto-prompt','false'],'custom.json')
+                   '--lora-2-strength','0.25','--auto-prompt','false'],'custom.json')
             self.assertEqual(r.returncode,0,r.stderr)
             n={(str(x['nodeId']),x['fieldName']):x['fieldValue'] for x in json.loads((tmp/'custom.json').read_text())['jobs'][0]['nodeInfoList']}
-            self.assertEqual(n[('824','value')],'true');self.assertEqual(n[('881','value')],'false')
-            self.assertEqual(n[('892','value')],'false')
-            self.assertEqual(float(n[('888','strength_model')]),0);self.assertEqual(n[('816','text')],'custom')
-            self.assertEqual({key for key in n if key[1] in ('image','audio')}, {('438','image')})
-            images = [('435','image'),('437','image'),('439','image'),('431','image'),('429','image')]
-            r = run(['--image', str(image)] * 5, 'six-images.json')
+            self.assertEqual(n[('199','value')],'true');self.assertEqual(n[('185','value')],'false')
+            self.assertEqual(float(n[('193','strength_model')]),0.25)
+            self.assertEqual(n[('206','value')],'custom')
+            self.assertEqual({key for key in n if key[1] in ('image','audio','video')},
+                             {('141','image'), ('142','image'), ('143','image')})
+            self.assertEqual(n[('142','image')], 'None')
+            self.assertEqual(n[('143','image')], 'None')
+            images = [('142','image'),('143','image'),('161','image'),('175','image'),('176','image')]
+            r = run(['--image', str(image)] * 5 + ['--audio', str(image)] * 3 +
+                    ['--video', str(image)], 'full-reference.json')
             self.assertEqual(r.returncode, 0, r.stderr)
-            six = json.loads((tmp/'six-images.json').read_text())['jobs'][0]['nodeInfoList']
+            six = json.loads((tmp/'full-reference.json').read_text())['jobs'][0]['nodeInfoList']
             self.assertEqual([(n['nodeId'], n['fieldName']) for n in six if n['fieldName']=='image'],
-                             [('438','image'), *images])
+                             [('141','image'), *images])
+            media = {(n['nodeId'], n['fieldName']): n['fieldValue'] for n in six}
+            self.assertEqual(media[('163','value')], 'true')
+            self.assertEqual(media[('164','video')], {'$upload': str(image.resolve())})
+            self.assertEqual(media[('189','audio')], {'$upload': str(image.resolve())})
 
     def test_reject_other_app_and_high_resolution_on_plus(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp=Path(tmp)
-            jobs=[{'name':'old','appId':'2084320751339032577','nodeInfoList':[{'nodeId':'150','fieldName':'value','fieldValue':'x'}]},
+            jobs=[{'name':'old','appId':'2101232638873858050','nodeInfoList':[{'nodeId':'456','fieldName':'text','fieldValue':'x'}]},
                   {'name':'noid','nodeInfoList':[{'nodeId':'456','fieldName':'text','fieldValue':'x'}]},
-                  {'name':'bad','appId':'2101232638873858050','instanceType':'plus','nodeInfoList':[{'nodeId':'462','fieldName':'megapixels','fieldValue':'2'}]}]
+                  {'name':'bad','appId':'2084320751339032577','instanceType':'plus','nodeInfoList':[{'nodeId':'147','fieldName':'value','fieldValue':'2'}]}]
             for index,job in enumerate(jobs):
                 file=tmp/f'{index}.json';file.write_text(json.dumps({'jobs':[job]}))
                 dry=subprocess.run([sys.executable,str(ROOT/'scripts/rh_minimax_h3.py'),str(file),'--dry-run','--output',str(tmp/'out')],capture_output=True,text=True)
