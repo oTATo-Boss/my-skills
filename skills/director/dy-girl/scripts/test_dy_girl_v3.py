@@ -93,7 +93,7 @@ class DyGirlV3Tests(unittest.TestCase):
             vid_refs = {r["id"] for r in vid_res["visual_reference_candidates"]["references"]}
             self.assertTrue(vid_refs.isdisjoint({"D001", "D002", "D379", "D380", "D381"}))
 
-    def test_lint_prompt_supports_widened_length_tactile_and_dark_recipes(self):
+    def test_chinese_image_length_and_visual_details(self):
         rich_prompt = (
             "9:16竖幅，图1保持她的五官、脸型、原肤色和黑长微卷发。暗调卧室玄关落地镜前对镜自拍，"
             "她单手稳握带立体小熊手机壳的手机在胸侧不挡脸，身体微侧半蹲靠在门框旁，主体落在画面中上至中段避开右下角。"
@@ -104,17 +104,15 @@ class DyGirlV3Tests(unittest.TestCase):
             "单侧门缝透入冷白微光打亮冷白肩颈、锁骨皮脂高光与黑丝反光，暗调卧室背景压暗但保留镜框、床尾褶皱与高跟鞋轮廓，"
             "手机原相机高感微噪清晰自然，不做单反虚化。"
         )
-        fails, warns = self.lint.lint_image(rich_prompt)
-        self.assertEqual(fails, [])
-        self.assertEqual(warns, [])
-
-        # ~550+ chars should pass cleanly without length warn under widened 220-750 budget
-        long_ok = rich_prompt + "房间一角微弱床头暖灯勾勒出镜边暗影层次，衣料褶皱与耳畔金属耳圈在微光下层次分明。" * 6
-        fails2, warns2 = self.lint.lint_image(long_ok)
-        self.assertEqual(fails2, [])
-        self.assertFalse(any("长度" in w for w in warns2))
-
-
+        for size in (321, 699, 700, 750, 800, 801):
+            with self.subTest(size=size):
+                text = rich_prompt + "光" * (size - self.lint.measure(rich_prompt)[1])
+                self.assertEqual(self.lint.measure(text)[1], size)
+                failures, warnings = self.lint.lint_image(text, strict=True)
+                if 700 <= size <= 800:
+                    self.assertEqual((failures, warnings), ([], []))
+                else:
+                    self.assertTrue(any("长度" in message for message in failures))
 
 
 class DyGirlReferenceWorkflowTests(unittest.TestCase):
@@ -163,6 +161,10 @@ class DyGirlReferenceWorkflowTests(unittest.TestCase):
             "腿穿半透黑丝过膝袜，半透黑丝过膝袜袜口在大腿处留出极轻微的贴合勒肉弧度，左手带酒红美甲自然搭在大腿外侧。"
             "她偏头斜睨镜中镜头，单侧唇角极轻微勾起似笑非笑。门侧冷白微光勾勒出黑丝细腻反光与腰臀转折，压暗卧室床角退居暗影，保留真实肤质纹理与直出微颗粒。"
         )
+        # Synthetic length padding isolates this test of the design card and distinct hooks.
+        lint = load_module("lint_prompt")
+        p1 += "窗" * (750 - lint.measure(p1)[1])
+        p2 += "镜" * (750 - lint.measure(p2)[1])
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)
             f1, f2 = tdir / "P01.txt", tdir / "P02.txt"

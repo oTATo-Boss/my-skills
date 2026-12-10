@@ -2,10 +2,10 @@
 name: dy-girl
 description: "Use to design Douyin high-aesthetic alluring sister phone portraits (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 147-image standalone library, six distinct local references, six text contributions and same-source pose/camera design, design-card plan gate, and prompt linting."
 metadata:
-  version: "3.2.0"
+  version: "3.2.1"
 ---
 
-# 抖音高颜值美女手机人像与随手拍视频导演（v3.2.0）
+# 抖音高颜值美女手机人像与随手拍视频导演（v3.2.1）
 
 **生成工具的图片附件**：内置图库原图只供本地看图分析，严禁上传给生图或生视频工具。把实际采用的光线、机位、造型、姿态等细节写进提示词。提交前逐项核对附件来源，仅传入本次任务指定作为生成输入的素材（如用户给的角色设定图）；使用 Flow 时，同样逐项核对 `--ref`。
 
@@ -30,7 +30,7 @@ metadata:
 | 图片（单张／组图） | **角色身份图≠画面参考！** 一律运行 `python3 scripts/pick_refs.py --group --brief --avoid-recent 3`（有要求时叠加 `--vibe` / `--hook` / `--palette` / `--query` 作软优先排序，抽取六张不同的参考图！）。 | 打开用户指定的目标样图或待改图；缺口用 `pick_refs.py --role 职责 --exclude 已看图` 补查（校验时加 `--allow-fewer-refs`）。 |
 | 随手拍短视频 | 先读[视频手册](references/video-method.md)，一律运行 `python3 scripts/pick_video_plan.py --brief --avoid-recent 3`（可叠加 `--vibe` / `--hook` / `--query`）同时抽取六张实图与正交动态方案。 | 从已定首帧或指定参考设计动态，用 `pick_video_plan.py --refs 0` 单取动态候选。 |
 
-保存抽图 JSON。看完六张后，逐图记录抽取维度、实际观察和采用的细节，可跨维取材。给每个镜头记录同图的动作与机位，核对重心、视点与裁切。提示词写好后，在设计卡回填各图贡献的原句。按[提交核对](references/execution-core.md#提交核对)把抽图回执、设计卡、提示词和实际附件交给校验器，检查通过后再生成。
+保存抽图 JSON。看完六张后，逐图记录抽取维度、实际观察和采用的细节，可跨维取材。给每个镜头记录同图的动作与机位，核对重心、视点与裁切。每张中文图片提示词目标约 750 字，提交范围 700–800 字。写清六图贡献以及服装、动作和机位共同产生的张力，再在设计卡回填原句。按[提交核对](references/execution-core.md#提交核对)把抽图回执、设计卡、提示词和实际附件交给校验器，检查通过后再生成。
 
 ## 第一原则：先美到绝、再擦边、再动起来（拒绝稀释美学）
 

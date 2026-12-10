@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 3.2.0
+- version: 3.2.1
 - author: 用户确定创作方向并提供参考，Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
@@ -12,6 +12,8 @@
 - evidence: [包版本](package.json)及 [147 张图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
 
 ## 版本记录
+
+- 2026-12-10，v3.2.1：中文图片提示词目标约 750 字，提交校验接受 700–800 字。
 
 - 2026-12-10，v3.2.0：图片与视频统一六维六图。保留原有 147 张图片、视觉观察和历史编号，据已有标注拆分服装、妆造、后期取材信息；逐图核对文字贡献、同源拍摄关系和本地附件。整合本机既有的抽图去重与提示词校验。
 

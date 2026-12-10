@@ -156,7 +156,7 @@ def measure(text, mode="image"):
         return "zh", cjk + words, (260, 2600 if is_multishot else 1400)
     if words > cjk / 2:
         return "en", words, (120, 420)
-    return "zh", cjk + words, (220, 750)
+    return "zh", cjk + words, (700, 800)
 
 
 def lint_image(text, *, strict=False):
@@ -174,7 +174,9 @@ def lint_image(text, *, strict=False):
     lang, size, (low, high) = measure(text, "image")
     unit = "词" if lang == "en" else "字"
     min_bound = low if strict else low * 0.8
-    if size < min_bound or size > high * 1.3:
+    if lang == "zh" and not low <= size <= high:
+        fails.append(f"中文图片提示词长度 {size} 字，目标约 750 字，提交范围 {low}–{high} 字")
+    elif size < min_bound or size > high * 1.3:
         fails.append(f"长度 {size}{unit}，未达硬门槛范围 {low}–{high}{unit}")
     elif size < low or size > high:
         warns.append(f"长度 {size}{unit}，建议范围 {low}–{high}{unit}")
