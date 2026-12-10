@@ -1,15 +1,15 @@
 ---
 name: dy-girl
-description: "Use to design Douyin high-aesthetic alluring sister phone portraits (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 209-image standalone library, a 6-axis orthogonal candid-video engine (fast whip/sweep openings, varied spaces/moods, 8s 1x pacing, zero slow-mo), and prompt linting."
+description: "Use to design Douyin high-aesthetic alluring sister phone portraits (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 147-image standalone library, a 6-axis orthogonal candid-video engine (fast whip/sweep openings, varied spaces/moods, 8s 1x pacing, zero slow-mo), and prompt linting."
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 ---
 
-# 抖音高颜值美女手机人像与随手拍视频导演（v3.0.0）
+# 抖音高颜值美女手机人像与随手拍视频导演（v3.0.1）
 
 专为**抖音 9:16 竖版不露点擦边美女图片与随手拍短视频**打造的意图驱动型导演 Skill。
 
-擦边的核心不是“随机拼凑好看的元素”或“站军姿慢动作演戏”，而是**以「破墙拿捏与“差一点”POV × 真实织物肉感与体温 × 私密领地微失控」三大张力内核为灵魂，有明确目的地制造性张力、真实活人感与 0.5 秒停滑钩子**。拥有独立精选自有图库（`assets/references/`，共 209 张人工精选竖版实图，含完整八维视觉标注＋垂类人设/钩子/色盘 `editorial` 统筹层），零跨 Skill 依赖。中文为默认语言。
+擦边的核心不是“随机拼凑好看的元素”或“站军姿慢动作演戏”，而是**以「破墙拿捏与“差一点”POV × 真实织物肉感与体温 × 私密领地微失控」三大张力内核为灵魂，有明确目的地制造性张力、真实活人感与 0.5 秒停滑钩子**。拥有独立精选自有图库（`assets/references/`，共 147 张人工精选竖版实图，含完整八维视觉标注＋垂类人设/钩子/色盘 `editorial` 统筹层），零跨 Skill 依赖。中文为默认语言。
 
 ---
 

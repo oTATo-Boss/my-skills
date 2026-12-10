@@ -1,7 +1,7 @@
 {
   "name": "dy-girl",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "category": "director",
-  "description": "Intent-driven Douyin alluring sister phone portrait & candid short-video director skill (v3.0.0) with 3 core tension pillars, 209-image editorial+8-facet library, Douyin 9:16 rhythm & lighting recipes, global history memory, and image/video prompt linter.",
+  "description": "Intent-driven Douyin alluring sister phone portrait & candid short-video director skill (v3.0.1) with 3 core tension pillars, 147-image editorial+8-facet library, Douyin 9:16 rhythm & lighting recipes, global history memory, and image/video prompt linter.",
   "entry": "SKILL.md"
 }

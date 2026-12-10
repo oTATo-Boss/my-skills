@@ -4,14 +4,16 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 3.0.0
+- version: 3.0.1
 - author: 用户确定创作方向并提供参考，Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
-- recorded_at: `2026-12-06`
-- evidence: [包版本](package.json)及 [209 张图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
+- recorded_at: `2026-12-10`
+- evidence: [包版本](package.json)及 [147 张图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
 
 ## 版本记录
+
+- 2026-12-10，v3.0.1：按用户筛选移除 62 张参考图及对应清单记录，保留 147 张的原编号、八维标注和来源哈希。
 
 - 2026-12-06，v3.0.0 **抖音擦边女主播核心体系大升级（3 大张力内核 ＋ 7 项工程升级）**：
   - 融入 **3 大张力内核**（破墙拿捏与“差一点”POV、真实织物受力肉感与体温、私密领地窥视微失控）；
