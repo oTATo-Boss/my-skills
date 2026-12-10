@@ -119,7 +119,9 @@ FACE_HOOKS = [
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--query", default="", help="Optional keyword passed to pick_refs.py")
+    parser.add_argument("--brief", action="store_true",
+                        help="Omit text observations so the agent must visually inspect original image files")
+    parser.add_argument("--query", default="", help="Optional keyword passed to pick_refs.py (soft-boosted in 6-facet draw)")
     parser.add_argument("--vibe", action="append", default=[], help="Optional vibe filter passed to pick_refs.py")
     parser.add_argument("--hook", action="append", default=[], help="Optional hook filter passed to pick_refs.py")
     parser.add_argument("--palette", default="", help="Optional palette filter passed to pick_refs.py")
@@ -141,6 +143,10 @@ def main() -> int:
         pick_cmd = [sys.executable, str(ROOT / "scripts" / "pick_refs.py"), "--seed", str(seed)]
         if args.refs is not None:
             pick_cmd.extend(["--limit", str(args.refs)])
+        else:
+            pick_cmd.append("--group")
+        if args.brief:
+            pick_cmd.append("--brief")
         if args.query:
             pick_cmd.extend(["--query", args.query])
         for v in args.vibe:
@@ -184,11 +190,19 @@ def main() -> int:
             }
         )
 
+    draw_roles = {row.get("role"): row["id"] for row in ref_data.get("references", [])}
+    if {"场景与环境", "动作姿态与机位构图"}.issubset(draw_roles):
+        for plan in plans:
+            plan["pose_camera_ref"] = draw_roles["动作姿态与机位构图"]
+            plan["scene_ref"] = draw_roles["场景与环境"]
+            plan["space_lighting"] = f"从 {plan['scene_ref']} 的空间、背景和现场光延展。"
+
     output = {
         "seed": seed,
         "director_guide": str(ROOT / "references" / "video-method.md"),
         "hard_rules": [
             "禁止「安全高分标准答案」：不要从任何预设模板抄衣服/配饰/动作！先打开本次适用的用户参考或库图，直接从实图里学习具体穿搭层次、配饰、身体重心与丰富姿态（跪坐、低蹲、侧卧、俯趴、抱腿、倚靠等）。",
+            "六图各有文字贡献。节奏候选仅供延展，运镜与动作必须适配同源姿态和视点，场景和光源从环境图读取；保留手机拍摄质感。",
             "胸部露肤分寸：可以露事业线（乳沟），但整个胸球不能露得太狠（胸部主体必须被衣物稳妥包裹支撑，R2V 严禁写敞开开衫+蕾丝吊带/蕾丝抹胸）。",
             "拍法、路径与空间：优先采用用户指定的拍法与位移。室内外均核对实际空间、持机方和动作是否相容。",
             "用户未指定时采用随手拍、自然节奏与约 8 秒。单镜用 single-shot-prompt，多镜用 multi-shot-prompt。",

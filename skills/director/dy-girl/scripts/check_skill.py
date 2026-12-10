@@ -90,6 +90,9 @@ def check_assets_and_cli() -> list[str]:
         if missing:
             errors.append(f"Missing {len(missing)} reference image(s), e.g. {missing[0]}")
         for r in records:
+            notes = r.get("visual", {}).get("design_notes", {})
+            if not all(isinstance(notes.get(key), str) for key in ("clothing", "grooming", "gaze", "post")):
+                errors.append(f"Missing six-role design notes: {r.get('id')}")
             ed = r.get("visual", {}).get("editorial")
             if not isinstance(ed, dict):
                 errors.append(f"Missing visual.editorial: {r.get('id')}")
@@ -104,6 +107,7 @@ def check_assets_and_cli() -> list[str]:
     for req in (
         "references/aesthetic-method.md",
         "references/video-method.md",
+        "references/execution-core.md",
         "references/vibe-and-hooks.md",
         "references/douyin-rhythm.md",
         "references/lighting-finish-recipes.md",
@@ -115,11 +119,11 @@ def check_assets_and_cli() -> list[str]:
             errors.append(f"Missing {req}")
 
     for script_name, args, expected in (
-        ("pick_refs.py", [], 8),
+        ("pick_refs.py", [], 6),
         ("pick_refs.py", ["--limit", "2"], 4),
         ("pick_refs.py", ["--role", "造型参考"], 1),
         ("pick_refs.py", ["--role", "造型参考", "--query", "测试无匹配__20261204"], 0),
-        ("pick_video_plan.py", [], 8),
+        ("pick_video_plan.py", [], 6),
         ("pick_video_plan.py", ["--plans", "2", "--refs", "2"], 4),
         ("pick_video_plan.py", ["--refs", "0"], 0),
     ):
@@ -140,10 +144,9 @@ def check_assets_and_cli() -> list[str]:
         if not args:
             roles = [ref.get("role") for ref in pools.get("references", [])]
             if roles != [
-                "场景参考", "背景参考", "妆造参考", "表情参考",
-                "动作参考", "构图参考", "光影参考", "质感参考",
+                "场景与环境", "服装", "妆造", "表情与眼神", "动作姿态与机位构图", "后期与滤镜",
             ]:
-                errors.append(f"{script_name}: expected one candidate for each of the eight facets")
+                errors.append(f"{script_name}: expected one candidate for each of the six facets")
             if {ref["id"] for ref in pools.get("references", [])} != {ref["id"] for ref in references}:
                 errors.append(f"{script_name}: legacy pools should match the default reference group")
             if len({ref["id"] for ref in references}) != expected or any(

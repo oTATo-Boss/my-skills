@@ -1,6 +1,6 @@
 # dy-girl
 
-抖音高颜值美女手机人像与随手拍视频导演 Skill，当前版本为 3.0.1。
+抖音高颜值美女手机人像与随手拍视频导演 Skill，当前版本为 3.2.0。
 
 ## 定位与职责
 
@@ -8,20 +8,20 @@
   - **图片**：看实图拆动机 → 定勾人目的 → 全维度反向对齐 → 统一高密度图片 Prompt；
   - **视频**：显式锚定「随手拍」，以 8 秒正常 1 倍速变速律动（0–1.5s 甩镜／快扫／走动破冰 → 中段利落生活小动作 → 结尾微情绪钩子）结合六维正交基因库（开场、运镜、五大空间光影、姿态小动作、微表情钩子、过审层次穿搭），彻底告别慢动作假感与单一模板化。
 - 彻底与中推露点福利姬 `x-girl` 解耦，也不照搬小红书 `xhs-girl` 套路；保持通用性，不绑定单一角色或固定单品。
-- **完全自包含独立图库**：自带 `assets/references/`（147 张人工精选竖版实图＋完整八维视觉标注 `manifest.json`），零跨 Skill 依赖。
+- **完全自包含独立图库**：自带 `assets/references/`（147 张人工精选竖版实图＋六维取材索引与原始观察 `manifest.json`），零跨 Skill 依赖。
 
-图片与视频使用统一的[输出格式](references/output-format.md)。先看已有参考。零输入首轮按八维各抽一张候选原图，逐张看完再决定怎么组合，有明确缺口时定向补看，并用[同一份内部记录](references/aesthetic-method.md#七目标设计与验收记录)贯通画面目标、设计决定、Prompt 和成片核对。
+图片与视频使用统一的[输出格式](references/output-format.md)。新创作按[六图执行卡](references/execution-core.md)逐图取材，保留六张各自的文字贡献，并以同源动作与机位构建拍摄关系。内置库图仅供本地分析。
 
 ## 目录结构
 
 ```text
 dy-girl/
 ├── SKILL.md                      # 入口、图片与视频双路径导航及第一原则
-├── package.json                  # 包元数据（v3.0.1）
+├── package.json                  # 包元数据（v3.2.0）
 ├── README.md                     # 本说明
 ├── SOURCE.md                     # 来源与版本记录
 ├── assets/
-│   └── references/               # 147 张独立精选图库与 manifest.json（含八维+editorial）
+│   └── references/               # 147 张独立精选图库与 manifest.json（含六维取材信息和 editorial）
 ├── references/
 │   ├── output-format.md          # 企划、参考分工、设计卡与 Prompt 及成片
 │   ├── aesthetic-method.md       # 图片方法论：3 大张力内核、读图拆动机、全维度对齐与 4 项核对
@@ -32,7 +32,7 @@ dy-girl/
 │   ├── color-order.md            # 跨维度色盘秩序与防低俗材质雷区
 │   └── troubleshooting.md        # 图文+视频双端过审排雷与翻车直修处方
 └── scripts/
-    ├── pick_refs.py              # 图片用：八维抽图 + vibe/hook/palette 检索与跨会话避重
+    ├── pick_refs.py              # 图片用：六维抽图 + vibe/hook/palette 检索与跨会话避重
     ├── pick_video_plan.py        # 视频用：实图候选 ＋ 六维正交随手拍动态基因抽签脚本
     ├── history_memory.py         # 全局跨会话出片记忆（图文+视频统一去重）
     ├── lint_prompt.py            # 图片（默认）与视频（--mode video）提示词机械检查脚本

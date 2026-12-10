@@ -1,4 +1,4 @@
-"""Behavioral checks for dy-girl v3.0.0: editorial filtering, tactile/color linting, and global history memory."""
+"""Behavioral checks for dy-girl: editorial filtering, tactile/color linting, and global history memory."""
 import importlib.util
 import json
 from pathlib import Path
@@ -6,6 +6,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
+ROLES = ["场景与环境", "服装", "妆造", "表情与眼神", "动作姿态与机位构图", "后期与滤镜"]
 
 SCRIPTS = Path(__file__).resolve().parent
 
@@ -111,6 +113,146 @@ class DyGirlV3Tests(unittest.TestCase):
         fails2, warns2 = self.lint.lint_image(long_ok)
         self.assertEqual(fails2, [])
         self.assertFalse(any("长度" in w for w in warns2))
+
+
+
+
+class DyGirlReferenceWorkflowTests(unittest.TestCase):
+    def test_query_without_role_or_limit_never_collapses_to_one_ref_and_brief_hides_spoilers(self):
+        out = json.loads(subprocess.check_output([
+            sys.executable, str(SCRIPTS / "pick_refs.py"),
+            "--query", "针织", "--brief", "--seed", "7",
+        ], text=True))
+        self.assertEqual(out["reference_status"], "ready")
+        self.assertEqual(len(out["references"]), 6)
+        self.assertEqual(len({r["id"] for r in out["references"]}), 6)
+        self.assertEqual([r["role"] for r in out["references"]], ROLES)
+        for ref in out["references"]:
+            self.assertNotIn("styling", ref)
+            self.assertIn("inspection_mandate", ref)
+
+        vid = json.loads(subprocess.check_output([
+            sys.executable, str(SCRIPTS / "pick_video_plan.py"),
+            "--query", "镜", "--brief", "--seed", "7",
+        ], text=True))
+        self.assertEqual(len(vid["visual_reference_candidates"]["references"]), 6)
+
+    def test_attach_library_rejected_even_after_rename(self):
+        lint = load_module("lint_prompt")
+        lib = next((SCRIPTS.parent / "assets/references").glob("*.jpg"))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            renamed = folder / "renamed.jpg"
+            renamed.write_bytes(lib.read_bytes())
+            self.assertTrue(lint.check_attachments([lib]))
+            self.assertTrue(lint.check_attachments([renamed]))
+            self.assertTrue(lint.check_attachments([folder / "missing.jpg"]))
+            self.assertEqual(lint.check_attachments([]), [])
+
+    def test_plan_and_strict_gates_enforce_refs_hooks_quotes_and_diversity(self):
+        p1 = (
+            "9:16竖幅，图1保持她的五官、脸型、原肤色和黑长微卷发。暗调卧室玄关门旁近距高位前置微俯拍，持机手留画外，"
+            "主体稳稳落在画面中上至中段避开右下角UI区。她穿酒红色细蕾丝拼接修身微V领针织短裙，"
+            "两侧稳妥包裹支撑并自然托出锁骨窝与饱满事业线，针织在胸腰处拉出自然紧绷微褶；颈间戴细银链choker，"
+            "一手轻撑胡桃木门框，另一手指尖做了酒红长美甲轻搭在领口边缘差一点停住。她微抬下巴垂眸直视镜头，"
+            "眼神带戏谑掌控感、水润唇微张。单侧门缝透入冷白微光打亮冷白肩颈与锁骨皮脂高光，暗调房间背景大幅压暗保留门框轮廓，手机原相机高感微噪清晰自然。"
+        )
+        p2 = (
+            "9:16竖幅，图1保持她的五官、脸型、原肤色和黑长微卷发。同一暗调玄关落地镜前对镜自拍，她微侧身半蹲切换重心顶出沙漏腰臀弧线，"
+            "主体落在中段安全区避开右侧与底栏，右手稳握带立体小熊手机壳的手机在胸侧不挡整张脸。她穿同一套酒红细蕾丝修身微V领针织短裙，"
+            "腿穿半透黑丝过膝袜，半透黑丝过膝袜袜口在大腿处留出极轻微的贴合勒肉弧度，左手带酒红美甲自然搭在大腿外侧。"
+            "她偏头斜睨镜中镜头，单侧唇角极轻微勾起似笑非笑。门侧冷白微光勾勒出黑丝细腻反光与腰臀转折，压暗卧室床角退居暗影，保留真实肤质纹理与直出微颗粒。"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            f1, f2 = tdir / "P01.txt", tdir / "P02.txt"
+            f1.write_text(p1, encoding="utf-8")
+            f2.write_text(p2, encoding="utf-8")
+
+            bad_plan = tdir / "bad.json"
+            bad_plan.write_text(json.dumps({
+                "candidates_opened": ["D322"],
+                "hero_ref": "D322",
+                "hero_soul": "短",
+                "support_refs": [],
+                "alluring_intent": "短",
+                "vibe": "御姐",
+                "palette_4layer": "暗木×酒红×银链×冷白光",
+                "lighting_recipe": "暗调门廊冷白微光",
+                "shots": [
+                    {"id": "P01", "hook": "破墙眼神", "framing_angle": "9:16俯拍", "quote_in_prompt": "不存在的句子摘录"},
+                    {"id": "P02", "hook": "破墙眼神", "framing_angle": "9:16对镜", "quote_in_prompt": "半透黑丝过膝袜袜口"},
+                ],
+            }, ensure_ascii=False), encoding="utf-8")
+            bad_res = subprocess.run(
+                [sys.executable, str(SCRIPTS / "lint_prompt.py"), "--strict", "--plan", str(bad_plan), str(f1), str(f2)],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(bad_res.returncode, 0)
+            self.assertIn("candidates_opened", bad_res.stdout)
+            self.assertIn("同组多钩子接力失败", bad_res.stdout)
+
+            receipt = json.loads(subprocess.check_output([
+                sys.executable, str(SCRIPTS / "pick_refs.py"), "--seed", "12", "--brief"
+            ], text=True))
+            opened = [r["id"] for r in receipt["references"]]
+            draw = tdir / "draw.json"
+            draw.write_text(json.dumps(receipt))
+            quotes = ["单侧门缝透入冷白微光", "酒红色细蕾丝拼接修身微V领针织短裙", "颈间戴细银链choker",
+                      "她微抬下巴垂眸直视镜头", "一手轻撑胡桃木门框", "手机原相机高感微噪清晰自然"]
+            good_plan = tdir / "good.json"
+            good_plan.write_text(json.dumps({
+                "candidates_opened": opened,
+                "contributions": [
+                    {"id": rid, "role": role, "observed": quote, "quote_in_prompt": quote}
+                    for rid, role, quote in zip(opened, ROLES, quotes)
+                ],
+                "alluring_intent": "暗调私密玄关用酒红紧身针织留沟层次与黑丝袜口微压对比冷白肌肤，双视角制造破墙拿捏张力",
+                "vibe": "暗调夜拍御姐",
+                "palette_4layer": "深胡桃暗木压底 × 酒红主色 × 冷银choker与黑丝高光点缀 × 门侧冷白微光",
+                "lighting_recipe": "暗调门廊 / 卧室冷白微光",
+                "shots": [
+                    {"id": "P01", "pose_camera": {"ref": opened[4], "pose_quote": quotes[4], "camera_quote": "近距高位前置微俯拍"}, "hook": "极高俯拍事业线与破墙眼神", "framing_angle": "9:16高位前置微俯拍避开右下UI", "quote_in_prompt": "两侧稳妥包裹支撑并自然托出锁骨窝与饱满事业线"},
+                    {"id": "P02", "pose_camera": {"ref": opened[4], "pose_quote": "她微侧身半蹲", "camera_quote": "落地镜前对镜自拍"}, "hook": "对镜半蹲沙漏曲线与黑丝袜口", "framing_angle": "9:16对镜微侧半蹲居中上安全区", "quote_in_prompt": "半透黑丝过膝袜袜口在大腿处留出极轻微的贴合勒肉弧度"},
+                ],
+            }, ensure_ascii=False), encoding="utf-8")
+            ok_res = subprocess.run(
+                [sys.executable, str(SCRIPTS / "lint_prompt.py"), "--strict", "--draw", str(draw), "--plan", str(good_plan), str(f1), str(f2)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(ok_res.returncode, 0, ok_res.stdout + ok_res.stderr)
+
+            plan = json.loads(good_plan.read_text())
+            texts = [(str(f1), p1), (str(f2), p2)]
+            lint = load_module("lint_prompt")
+            from copy import deepcopy
+            self.assertTrue(lint.validate_plan(good_plan, texts))
+            for output in (receipt, {"visual_reference_candidates": receipt}):
+                draw.write_text(json.dumps(output))
+                self.assertEqual(lint.validate_plan(good_plan, texts, draw_path=draw), [])
+            receipt["references"].reverse()
+            draw.write_text(json.dumps(receipt))
+            self.assertTrue(lint.validate_plan(good_plan, texts, draw_path=draw))
+            receipt["references"].reverse()
+            draw.write_text(json.dumps(receipt))
+            for mistake in ("missing", "duplicate", "unused", "split", "two_sources", "old"):
+                broken = deepcopy(plan)
+                if mistake == "missing":
+                    broken["contributions"].pop()
+                elif mistake == "duplicate":
+                    broken["contributions"][1]["id"] = opened[0]
+                elif mistake == "unused":
+                    broken["contributions"][1]["quote_in_prompt"] = "没有写进任何提示词的一句"
+                elif mistake == "split":
+                    broken["shots"][0]["pose_camera"]["ref"] = "D999"
+                elif mistake == "two_sources":
+                    broken["shots"][0]["pose_camera"]["camera_ref"] = opened[0]
+                else:
+                    del broken["contributions"]
+                    broken.update(hero_ref=opened[0], support_refs=opened[1:3])
+                bad_plan.write_text(json.dumps(broken, ensure_ascii=False))
+                with self.subTest(mistake=mistake):
+                    self.assertTrue(lint.validate_plan(bad_plan, texts, draw_path=draw))
 
 
 if __name__ == "__main__":
