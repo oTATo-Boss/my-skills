@@ -30,9 +30,13 @@ def evaluate(page,source):
 def ensure_daemon():
     status=run_cli('status',as_json=False)
     if 'daemon is not running' in status:
-        if active_jobs():raise RuntimeError('Unfinished jobs depend on the previous daemon; do not restart it automatically')
-        run_cli('start','--autoConnect','--headless=false','--isolated=false','--usageStatistics=false','--performanceCrux=false','--workspace='+str(ROOT),'--workspace='+str(Path.home()/'.codex/visualizations'),'--workspace='+str(Path.home()/'Desktop'),as_json=False)
-        status=run_cli('status',as_json=False)
+        with (ROOT/'daemon-start.lock').open('a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            # Recheck under the lock: start also restarts a daemon that is already running.
+            status=run_cli('status',as_json=False)
+            if 'daemon is not running' in status:
+                run_cli('start','--autoConnect','--headless=false','--isolated=false','--usageStatistics=false','--performanceCrux=false','--workspace='+str(ROOT),'--workspace='+str(Path.home()/'.codex/visualizations'),'--workspace='+str(Path.home()/'Desktop'),as_json=False)
+                status=run_cli('status',as_json=False)
     if '1.12.0' not in status or not any(flag in status for flag in ['autoConnect','auto-connect']):raise RuntimeError('Flow daemon must use Chrome DevTools CLI 1.12.0 with autoConnect')
     return status
 

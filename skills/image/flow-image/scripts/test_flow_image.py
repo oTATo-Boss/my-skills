@@ -153,6 +153,34 @@ class DriverTests(unittest.TestCase):
   m.run_cli=fake
   self.assertIn('44561',m.ensure_daemon())
   self.assertEqual(calls,[('status',)])
+ def test_stopped_daemon_can_start_with_submitted_job_on_disk(self):
+  m=self.load()
+  stopped='chrome-devtools-mcp daemon is not running.'
+  running='chrome-devtools-mcp daemon is running.\npid=44561 version=1.12.0\nargs=["--auto-connect"]'
+  with tempfile.TemporaryDirectory() as d:
+   m.ROOT=Path(d)
+   job_id='a'*32
+   m.save_job({'request_id':job_id,'state':'submitted','daemon_pid':123,'network_request_id':1,'page_id':8})
+   receipt=m.job_path(job_id).read_bytes()
+   with patch.object(m,'run_cli',side_effect=[stopped,stopped,'',running]) as cli:
+    self.assertEqual(m.ensure_daemon(),running)
+   self.assertEqual([c.args[0] for c in cli.call_args_list],['status','status','start','status'])
+   self.assertIn('--autoConnect',cli.call_args_list[2].args)
+   with patch.object(m,'run_cli',return_value=running) as cli:
+    with patch.object(m,'network_requests') as network:
+     with self.assertRaisesRegex(RuntimeError,'request IDs cannot be reused'):
+      m.wait_job(job_id)
+     network.assert_not_called()
+   self.assertEqual(m.job_path(job_id).read_bytes(),receipt)
+ def test_rechecks_stopped_daemon_before_starting_it(self):
+  m=self.load()
+  stopped='chrome-devtools-mcp daemon is not running.'
+  running='chrome-devtools-mcp daemon is running.\npid=44561 version=1.12.0\nargs=["--auto-connect"]'
+  with tempfile.TemporaryDirectory() as d:
+   m.ROOT=Path(d)
+   with patch.object(m,'run_cli',side_effect=[stopped,running]) as cli:
+    self.assertEqual(m.ensure_daemon(),running)
+  self.assertEqual([c.args[0] for c in cli.call_args_list],['status','status'])
  def test_bad_reference_is_rejected_before_browser_or_submission(self):
   m=self.load()
   with self.assertRaisesRegex(ValueError,'Reference'):

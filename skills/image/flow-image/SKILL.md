@@ -2,7 +2,7 @@
 name: flow-image
 description: "Generate and edit images with Nano Banana 3 in Google Flow through the existing Chrome session. Use for Flow/Nano Banana image requests and multiple references; recover generation failures and deliver Flow's native 2K download with per-image error reporting."
 metadata:
-  version: "1.2.9"
+  version: "1.2.10"
 ---
 
 # Flow 图片生成与编辑
@@ -73,6 +73,8 @@ metadata:
 ## 状态与恢复
 
 必要时运行 `~/.local/bin/flow-image status`，无需每张图先检查或重新连接。账号、项目、模型或已有未完成提示词不符合时，脚本会停止，先处理明确报错。
+
+`image` 和 `status` 在确认 `f10` 已停止时会自动启动同一个本机会话，并连接现有 Chrome。并发调用只启动一次。旧的 `submitted` 回执仍可查询，新任务可以使用独立的输出路径提交。收图仍核对原 daemon，请求编号失效的回执需按其原任务查证。
 
 ### 流量异常：刷新并持续重试
 
