@@ -1,7 +1,7 @@
 {
   "name": "dy-girl",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "category": "director",
-  "description": "Douyin phone portrait and candid video direction using six local visual references, per-image text contributions, paired pose/camera, complete Markdown + JSON image prompt delivery, and independent video checks.",
+  "description": "Douyin adult fashion portraits and phone videos. Direct visual contrast and performance from six local references, verify creative decisions and deliver Markdown with a complete 98-field JSON image prompt.",
   "entry": "SKILL.md"
 }

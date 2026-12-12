@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 5.0.1
+- version: 6.0.0
 - author: 用户确定创作方向并提供参考，Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
@@ -65,8 +65,14 @@
 
 图片融合用户自研 json-prompt-system v3.1.0。来源为同仓库 skills/image/json-prompt-system，作者 oTATo-Boss，许可未注明。经用户指定，从 2026-12-12 独立保存的他拍版 fixed.md 与 mode_template.json 原样引入[固定正文](templates/prompt_template.md)与[动作卡](templates/mode_template.json)。原先分别为 modes/third-person 下的 fixed.md 和 mode_template.txt。固定第 3 节沿用原文，非他拍拍法另在动作卡明确并提示差异。
 
-结合原系统 soul、flowchart、core 中反推清单、原创动作、表情、人体可行性、输出密度，以及三种生活照的摄影和模式规则改编[图片导演流程](references/image-direction.md)。[示例](references/action-example.json)为本版新写的合成校准数据，不是实拍分析或出图实测。每张交付一份 Markdown 内嵌原始 98 字段 JSON，保留六图逐条贡献、同源拍摄关系和独立视频时间轴。运行不依赖外部 Skill。
+结合原系统 soul、flowchart、core 中反推清单、原创动作、表情、人体可行性、输出密度，以及三种生活照的摄影和模式规则改编[图片导演流程](references/image-direction.md)。[旧示例，仅供脚本回归](scripts/fixtures/window.json)为本版新写的合成校准数据，不是实拍分析或出图实测。每张交付一份 Markdown 内嵌原始 98 字段 JSON，保留六图逐条贡献、同源拍摄关系和独立视频时间轴。运行不依赖外部 Skill。
 
 ## 5.0.1 · 2026-12-12
 
 按用户要求，有角色参考图且未提供文字档案时，由 Agent 根据原图可见外观填写人物档案。校验角色附件编号，拦截空档案。保留用户给定原文以及纯服装、场景参考的适用范围。固定正文与动作卡模板不变。
+
+## 6.0.0 · 2026-12-12
+
+依据用户的创作定位与三份旧稿反馈重写图片导演入口，增加反差、穿搭、表演、逐图学习、原创取舍和审美验收方法。新图片工作流检查六项观察、定向或探索决策、逐张原句与反例损失，预检和编译不替人作审美判断。视频保留独立时间轴和七槽。5.0 的模板来源、原始字节、98 字段和本地图库不变。
+
+[八个教学草案](references/examples/README.md)由本轮编写。A–F 使用虚构输入，G、H 根据本包图库的两轮本地观察编写，再改为虚构文字身份，不包含用户附件或本机路径。未经实拍或用户确认。上游与参考资源的权利状态沿用原记录。

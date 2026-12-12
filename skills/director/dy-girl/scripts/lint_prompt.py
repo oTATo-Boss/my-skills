@@ -187,9 +187,10 @@ def lint_image(text, *, strict=False):
     if count_hits(text, MATERIALS) < 2:
         warns.append("信息密度提醒：材质对比偏少，建议至少写出 2 种异质材质碰撞（如针织／蕾丝／皮质／丝袜／金属配饰等）")
         density_gaps.append("异质材质<2")
-    if not has_any(text, HOOK_SYMBOLS):
-        warns.append("强钩子提醒：缺少高辨识度反差符号（如发箍、眼镜、玩偶手机壳、丝袜勒肉边界、长美甲或反差配饰）")
-        density_gaps.append("缺反差钩子配饰")
+    silhouette = has_any(text, ("肩线", "一字领", "斜带", "腰封", "收腰", "高领", "腰头", "露背", "硬肩", "领边"))
+    performance = has_any(text, ("直视", "对视", "迎向", "撑", "转向", "望向", "盯住", "低视", "探近", "压向"))
+    if not has_any(text, HOOK_SYMBOLS) and not (silhouette and performance):
+        warns.append("请复看剪裁、表演或轮廓能否承载反差，无需为了检查添加配饰。")
     if not has_any(text, MICRO_ACTIONS):
         warns.append("活人感提醒：缺少进行时手部或肢体微动作（如轻勾衣摆／袜口、拨发、对镜遮半脸、前倾撑扶等）")
         density_gaps.append("缺差一点进行时微动作")
@@ -204,7 +205,7 @@ def lint_image(text, *, strict=False):
         density_gaps.append("缺真实织物受力或皮脂高光")
 
     if strict and len(density_gaps) >= 2:
-        fails.append("严格模式拦截（画面细节马虎）：同时存在多项密度缺口 [" + "、".join(density_gaps) + "]，请对照本轮参考图补齐穿法留沟几何、反差符号、织物受力与微动作")
+        fails.append("严格模式拦截（画面细节马虎）：同时存在多项密度缺口 [" + "、".join(density_gaps) + "]，请对照本轮参考图补齐衣物边界、真实支点、织物受力与人物表现")
 
     survey_hits = sorted(set(m.group(0) for m in SURVEY_METRIC_RE.finditer(text)))
     if survey_hits:

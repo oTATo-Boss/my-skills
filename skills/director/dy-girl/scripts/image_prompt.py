@@ -7,7 +7,7 @@ import re
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 ROOT_KEY = "全链路视觉逆向工程配置"
 MODES = ("前置自拍", "对镜自拍", "他拍", "固定支架", "后置自拍")
-OBS_FIELDS = ("可见事实", "视觉作用", "迁移设计", "验收特征")
+OBS_FIELDS = ("可见事实", "视觉作用", "关键关系", "适配取舍", "迁移设计", "验收特征")
 MARKER = "## 5. JSON动作卡\n"
 EMPTY = re.compile(r"待填|待补|待定|占位|TODO|同上|\{\{|\}\}|^参考图 / 文内设定$|^\.{2,}$")
 NO_REFS = "本次无参考图，依据人物档案、任务设定与下方 JSON 生成。"
@@ -25,7 +25,7 @@ def require_text(value, label):
 
 def observation(row, rid):
     if not isinstance(row, dict) or set(row) != set(OBS_FIELDS):
-        raise ValueError(f"{rid} 缺少四项反推记录")
+        raise ValueError(f"{rid} 缺少六项反推记录，请按参考图学习说明补齐")
     for key in OBS_FIELDS:
         require_text(row[key], f"{rid}.{key}")
     if len(set(row.values())) != len(row):
@@ -108,6 +108,72 @@ def contains(node, quote):
     return quote_path(node, quote) is not None
 
 
+BRIEF = {"方向": "", "角色取舍": "", "候选": [], "选择理由": ""}
+DIRECTION = ("主导图", "预期", "反差", "表达", "保留关系")
+REVIEW = ("造型原句", "表现原句", "构图原句", "去掉后损失", "判定")
+
+
+def normalized(text):
+    return "".join(c for c in text.casefold() if c.isalnum())
+
+
+def check_notes(row, keys, label):
+    if not isinstance(row, dict):
+        raise ValueError(f"{label} 缺少记录，请使用 v6 设计卡")
+    seen = set()
+    for key in keys:
+        value = normalized(require_text(row.get(key), f"{label}.{key}"))
+        if not value or value in seen:
+            raise ValueError(f"{label}.{key} 不可为空或复用另一项")
+        seen.add(value)
+
+
+def preflight(plan):
+    """Check creative decisions without requiring a filled action card."""
+    brief = plan.get("brief")
+    check_notes(brief, ("方向", "角色取舍", "选择理由"), "brief")
+    count = {"定向": (1,), "探索": (2, 3)}.get(brief["方向"])
+    options = brief.get("候选")
+    if not count or not isinstance(options, list) or len(options) not in count:
+        raise ValueError("brief.候选：定向写一个方案，探索写两至三个方案，第一项为选中方案")
+    options = [normalized(require_text(item, "候选")) for item in options]
+    if not all(options) or len(set(options)) != len(options):
+        raise ValueError("候选需要不同的设计")
+    if len(normalized(require_text(plan.get("alluring_intent"), "创作目的"))) < 10:
+        raise ValueError("创作目的须说明人物态度与吸引力来源")
+    if not plan.get("shots"):
+        raise ValueError("缺少逐张创作设计")
+    for shot in plan["shots"]:
+        key = shot["id"]
+        direction = shot.get("direction")
+        check_notes(direction, DIRECTION, key)
+        if direction["主导图"] not in plan["candidates_opened"]:
+            raise ValueError(f"{key}.主导图须属于本次六图")
+        require_text(shot.get("hook"), f"{key}.hook")
+
+
+def verify_review(plan, shot, body):
+    key = shot["id"]
+    action = body["动态动作库"]
+    details = (action["整体视觉"], shot["quote_in_prompt"], shot["hook"], action["动作名称"])
+    if normalized(plan["alluring_intent"]) in {normalized(item) for item in details}:
+        raise ValueError(f"{key} 创作目的不能照抄整体视觉、主视觉摘句、钩子或动作名称")
+    review = shot.get("review")
+    check_notes(review, REVIEW, f"{key}.review")
+    if review["判定"] != "通过":
+        raise ValueError(f"{key}.判定要求退回修改，未通过不可交付")
+    framing = body["角色位置与构图模块"]
+    scopes = {
+        "造型原句": [body["角色与服装"]["服装"], body["角色与服装"]["角色"]],
+        "表现原句": [action["动作选项"]],
+        "构图原句": [action["镜头语言"], framing["人物相对裁切"], framing["镜头相对人物与背景"], framing["景别与机位"]],
+    }
+    for field, nodes in scopes.items():
+        quote = review[field]
+        if len(normalized(quote)) < 6 or not any(contains(node, quote) for node in nodes):
+            raise ValueError(f"{key}.{field} 须从对应动作卡字段逐字摘录至少六个有效字")
+
+
 def render(plan, shot):
     if plan.get("shooting_mode") not in MODES or "slots" in shot:
         raise ValueError("图片须指定 shooting_mode 并使用完整 action_json")
@@ -132,6 +198,7 @@ def render(plan, shot):
         raise ValueError("camera_quote 必须摘自镜头、机位或裁切")
     if not contains(body, shot["quote_in_prompt"]):
         raise ValueError("主视觉原句须出自动作卡")
+    verify_review(plan, shot, body)
     rules = plan["reference_rules"]
     profile = plan["profile_prompt"]
     if not isinstance(rules, list) or not isinstance(profile, str):

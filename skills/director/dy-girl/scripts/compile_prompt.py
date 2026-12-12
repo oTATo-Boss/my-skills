@@ -83,7 +83,7 @@ def draw(folder, args):
     )
     selected = []
     for role in ROLES:
-        # Six equal contributions on Douyin. For the other libraries four
+        # Six distinct contributions on Douyin. For the other libraries four
         # complete frames cover scene, expression, camera and key light.
         use_s = role in ("场景与环境", "场景参考", "表情参考", "构图参考", "光影参考")
         pool = [
@@ -217,6 +217,9 @@ def unlock(folder):
     ]
     if DY:
         if not video:
+            plan["brief"] = dict(image_prompt.BRIEF, 候选=[])
+            shot["direction"] = dict.fromkeys(image_prompt.DIRECTION, "")
+            shot["review"] = dict.fromkeys(image_prompt.REVIEW, "")
             plan.update(shooting_mode="", profile_prompt="", reference_rules=[], identity_refs=None)
         plan["alluring_intent"] = ""
         pose_ref = next(
@@ -367,6 +370,8 @@ def build(folder, plan):
     check(lock["observations"] == digest((folder / "观察.json").read_bytes()), "解锁后观察被改动")
     check(lock["chosen"] == ids, "旧会话没有解锁全部维度，不能用于新设计")
     obs = read(folder / "观察.json")["observations"]
+    if plan["mode"] == "image":
+        image_prompt.preflight(plan)
     result = {}
     for n, shot in enumerate(plan["shots"], 1):
         key = ("P" if plan["mode"] == "image" else "V") + f"{n:02}"
@@ -445,7 +450,8 @@ def main():
     d = sub.add_parser("draw")
     u = sub.add_parser("unlock")
     c = sub.add_parser("compile_and_lint")
-    for command in (d, u, c):
+    pre = sub.add_parser("preflight")
+    for command in (d, u, pre, c):
         command.add_argument("--session", type=Path, default=Path.cwd())
     d.add_argument("--blind", action="store_true", required=True)
     d.add_argument("--mode", choices=("image", "video"), default="image")
@@ -466,6 +472,13 @@ def main():
             result = draw(folder, args)
         elif args.action == "unlock":
             result = unlock(folder)
+        elif args.action == "preflight":
+            plan = read(folder / "设计卡.json")
+            receipt, ids, _ = verify_draw(folder)
+            check(receipt["mode"] == plan["mode"] == "image" and plan["candidates_opened"] == ids,
+                  "预检只用于本次图片设计")
+            image_prompt.preflight(plan)
+            result = {"设计记录": "完整，须另行判断创意是否成立", "选中方案": plan["brief"]["候选"][0]}
         else:
             result = compile_and_lint(folder, args.attachment)
         print(json.dumps(result, ensure_ascii=False, indent=2))

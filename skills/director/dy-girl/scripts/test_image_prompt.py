@@ -55,6 +55,7 @@ def image_plan(folder):
     rows = cli.read(notes)
     for key, values in zip(rows["observations"], OBS, strict=True):
         rows["observations"][key] = dict(zip(("可见事实", "视觉作用", "迁移设计", "验收特征"), values))
+        rows["observations"][key].update(关键关系="若删去就失去" + values[1], 适配取舍="保留局部关系，按这张重构" + values[2])
     notes.write_text(json.dumps(rows))
     cli.unlock(folder)
     plan = cli.read(folder / "设计卡.json")
@@ -71,9 +72,12 @@ def image_plan(folder):
     shot["pose_camera"].update(pose_quote=OBS[4][-1], camera_quote="右前方轻微俯拍")
     for row, obs in zip(plan["contributions"], OBS, strict=True):
         row["quote_in_prompt"] = obs[-1]
-    example = cli.read(cli.ROOT / "references/action-example.json")
+    example = cli.read(cli.ROOT / "scripts/fixtures/window.json")
     assert shot["action_json"] == cli.read(cli.ROOT / "templates/mode_template.json")
     shot["action_json"] = example
+    plan["brief"] = dict(方向="定向", 角色取舍="保留用户要求的长袖和肩线", 候选=["坐姿回眸"], 选择理由="侧向机位可以同时看见肩线与眼睛")
+    shot["direction"] = dict(主导图=plan["candidates_opened"][4], 预期="正装的距离感", 反差="身体背向镜头而眼神主动回应", 表达="克制地接住对方的目光", 保留关系="撑住扶手，肩先停而眼睛回转")
+    shot["review"] = dict(造型原句=OBS[1][-1], 表现原句=OBS[3][-1], 构图原句="右前方轻微俯拍", 去掉后损失="若头肩同时转正就看不出姿态差", 判定="通过")
     return receipt, plan
 
 
@@ -89,6 +93,44 @@ class ImageDelivery(unittest.TestCase):
     def compile(self, *attachments):
         (self.path / "设计卡.json").write_text(json.dumps(self.plan, ensure_ascii=False))
         return cli.compile_and_lint(self.path, attachments)
+
+    def test_intent_is_not_a_copy_of_visual_description(self):
+        self.plan["alluring_intent"] = self.card["动态动作库"]["整体视觉"] + "。"
+        with self.assertRaisesRegex(ValueError, "创作目的"):
+            self.compile()
+
+    def test_brief_before_filling_json(self):
+        self.shot["action_json"] = cli.image_prompt.schema()
+        self.plan["brief"]["方向"] = "探索"
+        with self.assertRaisesRegex(ValueError, "候选"):
+            cli.image_prompt.preflight(self.plan)
+        self.plan["brief"]["候选"].append("站在逆光处收肩")
+        cli.image_prompt.preflight(self.plan)
+
+    def test_review_must_be_specific_and_in_the_right_section(self):
+        for k, value in [("表现原句", OBS[0][-1]), ("构图原句", OBS[1][-1]),
+                         ("造型原句", "提花袖（并未出现）"), ("去掉后损失", ""), ("判定", "退回")]:
+            with self.subTest(k=k):
+                old = self.shot["review"][k]
+                self.shot["review"][k] = value
+                with self.assertRaisesRegex(ValueError, k):
+                    cli.build(self.path, self.plan)
+                self.shot["review"][k] = old
+
+    def test_missing_relation_or_invalid_lead(self):
+        for k, value in [("主导图", "D999"), ("反差", "正装的距离感"), ("保留关系", "")]:
+            with self.subTest(k=k):
+                old = self.shot["direction"][k]
+                self.shot["direction"][k] = value
+                with self.assertRaisesRegex(ValueError, k):
+                    cli.build(self.path, self.plan)
+                self.shot["direction"][k] = old
+
+    def test_review_stays_out_of_the_delivery(self):
+        text = cli.build(self.path, self.plan)["P01.md"]
+        self.assertNotIn(self.shot["review"]["去掉后损失"], text)
+        self.assertNotIn(self.plan["brief"]["选择理由"], text)
+        self.assertNotIn(self.shot["direction"]["主导图"], text)
 
     def test_complete_delivery(self):
         result = self.compile()
