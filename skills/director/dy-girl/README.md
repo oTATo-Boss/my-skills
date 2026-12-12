@@ -1,6 +1,6 @@
 # dy-girl
 
-抖音高颜值美女手机人像与随手拍视频导演 Skill，当前版本为 5.0.0。
+抖音高颜值美女手机人像与随手拍视频导演 Skill，当前版本为 5.0.1。
 
 ## 定位与职责
 
@@ -17,7 +17,7 @@
 ```text
 dy-girl/
 ├── SKILL.md                      # 入口、图片与视频双路径导航及第一原则
-├── package.json                  # 包元数据（v5.0.0）
+├── package.json                  # 包元数据（v5.0.1）
 ├── README.md                     # 本说明
 ├── SOURCE.md                     # 来源与版本记录
 ├── templates/                    # prompt_template.md 与 mode_template.json 原件

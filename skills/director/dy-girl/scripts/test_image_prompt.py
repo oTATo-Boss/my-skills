@@ -147,6 +147,25 @@ class ImageDelivery(unittest.TestCase):
         self.assertEqual(text.count(self.plan["profile_prompt"]), 1)
         self.assertEqual(text.count(ROOT), 1)
 
+    def test_identity_reference_requires_visual_profile(self):
+        self.plan["reference_rules"] = ["只参考服装", "多视图角色板，锁定五官与发型"]
+        self.plan["profile_prompt"] = "  "
+        with self.assertRaisesRegex(ValueError, "人物档案"):
+            cli.build(self.path, self.plan)
+        self.plan["identity_refs"] = [2]
+        with self.assertRaisesRegex(ValueError, "人物档案"):
+            cli.build(self.path, self.plan)
+        self.plan["profile_prompt"] = "中分酒红长卷发，眼尾平缓延伸，下颌线向圆润的下巴收窄。"
+        text = cli.build(self.path, self.plan)["P01.md"]
+        self.assertIn("## 4. 人物档案\n" + self.plan["profile_prompt"] + "\n## 5.", text)
+        self.plan["identity_refs"] = [3]
+        with self.assertRaisesRegex(ValueError, "identity_refs"):
+            cli.build(self.path, self.plan)
+
+    def test_clothing_alone_needs_no_profile(self):
+        self.plan.update(reference_rules=["只参考外套的剪裁"], identity_refs=[])
+        self.assertIn("P01.md", cli.build(self.path, self.plan))
+
     def test_all_modes(self):
         for mode in ("他拍", "前置自拍", "对镜自拍", "后置自拍", "固定支架"):
             self.plan["shooting_mode"] = mode

@@ -217,7 +217,7 @@ def unlock(folder):
     ]
     if DY:
         if not video:
-            plan.update(shooting_mode="", profile_prompt="", reference_rules=[])
+            plan.update(shooting_mode="", profile_prompt="", reference_rules=[], identity_refs=None)
         plan["alluring_intent"] = ""
         pose_ref = next(
             ref["id"] for ref in receipt["references"] if ref["role"] == "动作姿态与机位构图"

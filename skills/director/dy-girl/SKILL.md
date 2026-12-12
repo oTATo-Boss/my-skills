@@ -2,10 +2,10 @@
 name: dy-girl
 description: "抖音 9:16 手机人像完整生图提示词与随手拍短视频导演。图片逐图反推六张本地参考，融合摄影设计与完整 JSON 动作卡，每张交付 Markdown 内嵌 JSON 后停止。视频沿用独立时间轴流程。"
 metadata:
-  version: "5.0.0"
+  version: "5.0.1"
 ---
 
-# 抖音高颜值美女手机人像与随手拍视频导演（v5.0.0）
+# 抖音高颜值美女手机人像与随手拍视频导演（v5.0.1）
 
 **图片终点是完整生图提示词。** 每张交付一份固定 Markdown 正文内嵌完整 JSON 动作卡。只交提示词，禁止自动上传、调用生图、审片或发布。后续生成与审片需要用户另行指令。视频走下方原有视频流程。
 
@@ -20,7 +20,7 @@ metadata:
 ## 图片创作必读资料与执行顺序
 
 1. **先完整阅读[图片导演手册](references/aesthetic-method.md)。** 从读图方法读到最后的验收记录。带着三个问题看图：观众第一眼看哪里，机位和裁切为什么这样选，服装、动作和光怎样一起产生张力。
-2. **完整阅读[图片反推与摄影设计](references/image-direction.md)和[六图执行卡](references/execution-core.md)。** 先定画面目标，盲抽六张，逐张打开原图。每张填写可见事实、视觉作用、迁移设计和验收特征，再解锁。用户的身份参考图不占名额。
+2. **完整阅读[图片反推与摄影设计](references/image-direction.md)和[六图执行卡](references/execution-core.md)。** 先定画面目标，盲抽六张，逐张打开原图。每张填写可见事实、视觉作用、迁移设计和验收特征，再解锁。用户的身份参考图不占名额。只给角色图时按[角色读图与人物档案](references/image-direction.md#角色读图与人物档案)直接提炼外观，填写固定正文第 4 节，不能留空。
 3. **读[人设与钩子](references/vibe-and-hooks.md)、[色彩秩序](references/color-order.md)和[物理光影配方](references/lighting-finish-recipes.md)，再定拍法。** 结合手册和六图，在设计卡写出第一眼的落点与原因、拍摄者的位置、人物靠哪里承重、服装在该姿势下哪里收紧或垂落。用色盘安排背景、服装和点缀，用现场能成立的一套主光把看点照出来；逐项核对六图贡献在这个画框里确实可见。
 4. **读[抖音安全区与双节奏](references/douyin-rhythm.md)和[双端排错](references/troubleshooting.md)，核对设计。** 单张按安全区检查脸、视线和关键动作是否会被界面挡住；组图再按图文章节安排相邻图片的变化。用排错表检查衣料遮挡、支点、持机关系、现场光和张力，把会削弱画面目的的矛盾改在提示词之前。
 5. **读[图片交付格式](references/output-format.md#图片-prompt)、[固定提示词正文](templates/prompt_template.md)和[完整动作卡](templates/mode_template.json)。** 参照[字段示例](references/action-example.json)填写每张的 action_json。按执行卡运行 `compile_prompt.py compile_and_lint`，固定正文与动作卡每次都必须拼装。打开实际输出，对照六图逐张核查准确性、张力、物理逻辑与用户要求。交付 P01.md、P02.md 等完整提示词后结束。

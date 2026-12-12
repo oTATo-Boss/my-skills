@@ -136,6 +136,15 @@ def render(plan, shot):
     profile = plan["profile_prompt"]
     if not isinstance(rules, list) or not isinstance(profile, str):
         raise ValueError("reference_rules 须为有序列表，profile_prompt 须为文字")
+    identity_refs = plan.get("identity_refs")
+    if identity_refs is not None and (
+        not isinstance(identity_refs, list)
+        or any(type(i) is not int or not 1 <= i <= len(rules) for i in identity_refs)
+        or len(identity_refs) != len(set(identity_refs))
+    ):
+        raise ValueError("identity_refs 必须是角色参考图在 reference_rules 中的编号，从 1 开始且不重复")
+    if rules and identity_refs != [] and not profile.strip():
+        raise ValueError("人物档案为空：请看角色参考图提炼可见特征。仅有非身份素材时标明 identity_refs=[]")
     authored = "\n".join(values(card))
     if re.search(
         r"/Users/|/private/var/|\.reference-session|assets/references|图库|(?<![A-Za-z])D\d{3,}(?![0-9])|观察\.json|设计卡\.json",
