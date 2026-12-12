@@ -1,4 +1,4 @@
-"""Local-only reference sessions. Keep this module identical in the three standalone packages."""
+"""Local-only reference sessions. Compile complete image documents or original video timelines."""
 
 import argparse
 import hashlib
@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 import history_memory
+import image_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
 DY = ROOT.name == "dy-girl"
@@ -135,6 +136,8 @@ def draw(folder, args):
         ),
     )
     notes = {"observations": dict.fromkeys(selected, "")}
+    if args.mode == "image":
+        notes["observations"] = {rid: dict.fromkeys(image_prompt.OBS_FIELDS, "") for rid in selected}
     create(folder / "观察.json", notes)
     return receipt
 
@@ -176,7 +179,7 @@ def unlock(folder):
     check(set(obs) == set(ids), "观察记录必须与本次抽图完全一致")
     seen = set()
     for k in ids:
-        val = obs[k]
+        val = image_prompt.observation(obs[k], k) if receipt["mode"] == "image" else obs[k]
         check(isinstance(val, str), f"{k} 缺少观察")
         detail = "".join(re.findall(r"[\u4e00-\u9fff]", val))
         check(
@@ -193,8 +196,11 @@ def unlock(folder):
         hook="",
         framing_angle="",
         quote_in_prompt="",
-        slots=dict.fromkeys(SLOTS, ""),
     )
+    if video:
+        shot["slots"] = dict.fromkeys(SLOTS, "")
+    else:
+        shot["action_json"] = image_prompt.schema()
     plan = dict(
         session_token=receipt["session_token"],
         unlock_token=secrets.token_hex(24),
@@ -211,7 +217,7 @@ def unlock(folder):
     ]
     if DY:
         if not video:
-            plan["shooting_mode"] = ""
+            plan.update(shooting_mode="", profile_prompt="", reference_rules=[])
         plan["alluring_intent"] = ""
         pose_ref = next(
             ref["id"] for ref in receipt["references"] if ref["role"] == "动作姿态与机位构图"
@@ -249,7 +255,7 @@ def unlock(folder):
     return result
 
 
-def rendered(shot, mode, engine):
+def render_video(shot):
     slots = shot["slots"]
     check(set(slots) == set(SLOTS), "七槽不全或多出未知字段")
     for key in SLOTS:
@@ -284,31 +290,6 @@ def rendered(shot, mode, engine):
         and re.search("亮|暗|影|高光|反光|明暗", slots["light"]),
         "light 需光向与明暗落点",
     )
-    if mode == "image":
-        front = slots["opening"]
-        check(
-            not re.search(r"求回一句|交易感|调子句|给一半收一半|清透轻美颜", "".join(slots.values())),
-            "请把心理标签和滤镜名称改成视线、手部支点、材质与光线落点",
-        )
-        check(
-            len(front) <= 120
-            and all(
-                re.search(p, front)
-                for p in (
-                    r"竖|横|方幅|\d[:：]\d",
-                    "近|远|中景|全身|半身|特写",
-                    "仰|俯|平视|平拍|机位|侧拍|顶拍",
-                    "身份|五官|脸型|同一人|面容",
-                    "坐|撑|倚|靠|转|倾|抬|侧身|站|躺|蹲|回头|低头|屈|伏|弯",
-                    "领|肩带|袖|衣|裙|扣|腰带|褶|外套",
-                    "光|闪|影",
-                    "亮|暗|影|明暗",
-                )
-            ),
-            "opening 前120字内写齐画幅、距离、俯仰、身份、姿态、穿法和光比",
-        )
-        if DY:
-            check(re.search("9[:：]16", front), "抖音须9:16")
     text = "".join(slots[k].strip() for k in SLOTS)
 
     def units(s):
@@ -316,23 +297,13 @@ def rendered(shot, mode, engine):
 
     check(units(slots["background"]) >= 4, "背景需可读的空间锚点")
     check(100 * units(slots["background"]) <= 18 * units(text), "背景超过18%字数限额")
-    if mode == "image":
-        lo, hi = (700, 800) if DY else (240, 380 if engine == "qwen" else 750)
-        check(lo <= units(text) <= hi, f"正文 {units(text)} 字，要求 {lo}–{hi}")
-        if engine == "qwen":
-            check(
-                "<image1>" in slots["opening"]
-                and not re.search(r"图\s*\d|<image(?!(?:[1-9]|10)>)", text),
-                "Qwen 首段用 <image1> 绑定角色资料",
-            )
-    else:
-        if shot.get("video_prompt"):
-            text = shot["video_prompt"]
-            check(
-                isinstance(text, str) and all(value.strip() in text for value in slots.values()),
-                "视频原文必须兑现七槽原句",
-            )
-        check(re.search(r"\d+\s*[—–\-~至到]\s*\d+", text), "视频缺时间轴")
+    if shot.get("video_prompt"):
+        text = shot["video_prompt"]
+        check(
+            isinstance(text, str) and all(value.strip() in text for value in slots.values()),
+            "视频原文必须兑现七槽原句",
+        )
+    check(re.search(r"\d+\s*[—–\-~至到]\s*\d+", text), "视频缺时间轴")
     return text
 
 
@@ -358,8 +329,8 @@ def validate_contributions(ids, contributions, texts, observations=None):
         )
         observed = row.get("observed")
         check(
-            isinstance(observed, str)
-            and observed.strip()
+            (isinstance(observed, str) and observed.strip() or
+             isinstance(observed, dict) and image_prompt.observation(observed, rid))
             and (observations is None or observed == observations[rid]),
             f"{label} 的原图观察缺失或被替换",
         )
@@ -369,7 +340,7 @@ def validate_contributions(ids, contributions, texts, observations=None):
         check(isinstance(quotes, dict) and set(quotes) == set(texts), f"{label} 须覆盖每个成片编号")
         for key, text in texts.items():
             quote = quotes[key]
-            check(isinstance(quote, str) and quote.strip() and quote in text, f"{label} 未在 {key} 兑现")
+            check(image_prompt.contains(text, quote), f"{label} 未在 {key} 兑现")
             detail = "".join(c for c in quote.casefold() if c.isalnum())
             check(len(detail) >= 6, f"{label} 在 {key} 的摘句至少六个有效字")
             check(
@@ -400,17 +371,13 @@ def build(folder, plan):
     for n, shot in enumerate(plan["shots"], 1):
         key = ("P" if plan["mode"] == "image" else "V") + f"{n:02}"
         check(shot["id"] == key, f"按顺序填写镜号 {key}")
-        if DY and plan["mode"] == "image":
-            method = plan.get("shooting_mode", "")
-            check(
-                method in ("前置自拍", "对镜自拍", "他拍", "固定支架", "后置自拍")
-                and method in shot["slots"]["opening"],
-                "组内每张首段都须兑现同一个 shooting_mode",
-            )
-        result[key + ".txt"] = rendered(shot, plan["mode"], plan["engine"])
-    validate_contributions(
-        ids, plan.get("contributions"), {Path(k).stem: v for k, v in result.items()}, obs
-    )
+        if plan["mode"] == "image":
+            result[key + ".md"] = image_prompt.render(plan, shot)
+        else:
+            result[key + ".txt"] = render_video(shot)
+    evidence = ({shot["id"]: shot["action_json"] for shot in plan["shots"]}
+                if plan["mode"] == "image" else {Path(k).stem: v for k, v in result.items()})
+    validate_contributions(ids, plan.get("contributions"), evidence, obs)
     return result
 
 
@@ -420,16 +387,8 @@ def strict_check(plan_path, texts, mode, draw_path=None, attachments=()):
         plan = read(p)
         expected = build(p.parent, plan)
         check(plan["mode"] == mode, "媒介不匹配")
-        if plan["engine"] == "qwen" and mode == "image":
-            wanted = set(range(1, len(attachments) + 1))
-            check(
-                wanted
-                and all(
-                    {int(i) for i in re.findall(r"<image(\d+)>", text)} == wanted
-                    for text in expected.values()
-                ),
-                "Qwen 角色附件与 <imageN> 引用不一致",
-            )
+        if mode == "image":
+            check(len(plan["reference_rules"]) == len(attachments), "参考图规则须与本次用户附件逐一对应")
         if DY:
             check(
                 draw_path and Path(draw_path).resolve() == p.parent / "抽图.json", "须使用本轮抽图回执"
@@ -474,7 +433,10 @@ def compile_and_lint(folder, attachments):
         for p in paths:
             if not (folder / p.name).exists():
                 p.replace(folder / p.name)
-    return {"files": list(result), "checks": run.stdout}
+    report = {"files": list(result), "checks": run.stdout}
+    if plan["mode"] == "image":
+        report["trace"] = image_prompt.trace(plan)
+    return report
 
 
 def main():

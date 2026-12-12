@@ -4,11 +4,11 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 4.1.0
+- version: 5.0.0
 - author: 用户确定创作方向并提供参考，Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
-- recorded_at: `2026-12-10`
+- recorded_at: `2026-12-12`
 - evidence: [包版本](package.json)及 [147 张图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
 
 ## 版本记录
@@ -60,3 +60,9 @@
 ## 4.1.0 · 2026-12-12
 
 按用户反馈，维度数决定不同原图数。全部图号、维度和观察随会话保留，每条图片或视频提示词逐图核对独立原句。新增漏图、重复摘句和组内分摊的回归检查。图库内容由独立复核任务维护。
+
+## 5.0.0 · 2026-12-12
+
+图片融合用户自研 json-prompt-system v3.1.0。来源为同仓库 skills/image/json-prompt-system，作者 oTATo-Boss，许可未注明。经用户指定，从 2026-12-12 独立保存的他拍版 fixed.md 与 mode_template.json 原样引入[固定正文](templates/prompt_template.md)与[动作卡](templates/mode_template.json)。原先分别为 modes/third-person 下的 fixed.md 和 mode_template.txt。固定第 3 节沿用原文，非他拍拍法另在动作卡明确并提示差异。
+
+结合原系统 soul、flowchart、core 中反推清单、原创动作、表情、人体可行性、输出密度，以及三种生活照的摄影和模式规则改编[图片导演流程](references/image-direction.md)。[示例](references/action-example.json)为本版新写的合成校准数据，不是实拍分析或出图实测。每张交付一份 Markdown 内嵌原始 98 字段 JSON，保留六图逐条贡献、同源拍摄关系和独立视频时间轴。运行不依赖外部 Skill。

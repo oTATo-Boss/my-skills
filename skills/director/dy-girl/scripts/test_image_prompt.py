@@ -1,0 +1,203 @@
+"""Offline image delivery contracts. Scene descriptions are synthetic test data."""
+
+from copy import deepcopy
+import hashlib
+import json
+from types import SimpleNamespace
+from pathlib import Path
+import tempfile
+import unittest
+
+import compile_prompt as cli
+
+ROOT = "全链路视觉逆向工程配置"
+OBS = [
+    (
+        "光从木窗右上方照进来，窗格在木椅上投下窄影",
+        "明暗交界把人从墙边分出来",
+        "窗框留在右侧",
+        "窗棂投影压在椅背",
+    ),
+    (
+        "浅灰针织开衫只扣中间两颗，手肘把袖管挤起",
+        "肘弯把软面料压成斜纹",
+        "保留袖管挽起的松量",
+        "袖口挽起堆出斜褶",
+    ),
+    ("银色发夹靠近发际线，耳坠接住下方的反光", "两点亮银引向眼尾", "用侧光挑出发夹", "银发夹映出一线亮光"),
+    ("下巴略收，眼睑轻抬，眼神落向镜头近侧", "眼神早于转头抵达", "让嘴角慢半拍", "上眼睑刚抬起一半"),
+    (
+        "她斜坐木椅左手撑住扶手，镜头在右前方稍高",
+        "承重的手与肩线构成斜线",
+        "保持俯拍和左手支撑",
+        "左手撑住木椅扶手",
+    ),
+    ("阴影里有细颗粒，针织线圈在亮部依然分明", "暗部保留木纹层次", "压住高光不过曝", "暗部留细小颗粒"),
+]
+
+
+def image_plan(folder):
+    receipt = cli.draw(
+        folder,
+        SimpleNamespace(
+            mode="image",
+            engine="standard",
+            seed=87,
+            avoid_recent=0,
+            exclude=[],
+            query="",
+            vibe=[],
+            hook=[],
+            palette="",
+        ),
+    )
+    notes = folder / "观察.json"
+    rows = cli.read(notes)
+    for key, values in zip(rows["observations"], OBS, strict=True):
+        rows["observations"][key] = dict(zip(("可见事实", "视觉作用", "迁移设计", "验收特征"), values))
+    notes.write_text(json.dumps(rows))
+    cli.unlock(folder)
+    plan = cli.read(folder / "设计卡.json")
+    plan.update(
+        vibe="日常",
+        palette_4layer="木棕、浅灰、银色与暖白窗光",
+        lighting_recipe="右侧窗光",
+        alluring_intent="回头时让视线先越过肩线落在镜头旁",
+        shooting_mode="他拍",
+    )
+    shot = plan["shots"][0]
+    assert "slots" not in shot
+    shot.update(hook="半回头", framing_angle="右前方俯拍半身", quote_in_prompt=OBS[0][-1])
+    shot["pose_camera"].update(pose_quote=OBS[4][-1], camera_quote="右前方轻微俯拍")
+    for row, obs in zip(plan["contributions"], OBS, strict=True):
+        row["quote_in_prompt"] = obs[-1]
+    example = cli.read(cli.ROOT / "references/action-example.json")
+    assert shot["action_json"] == cli.read(cli.ROOT / "templates/mode_template.json")
+    shot["action_json"] = example
+    return receipt, plan
+
+
+class ImageDelivery(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name).resolve()
+        self.receipt, self.plan = image_plan(self.path)
+        self.shot = self.plan["shots"][0]
+        self.card = self.shot["action_json"][ROOT]
+
+    def compile(self, *attachments):
+        (self.path / "设计卡.json").write_text(json.dumps(self.plan, ensure_ascii=False))
+        return cli.compile_and_lint(self.path, attachments)
+
+    def test_complete_delivery(self):
+        result = self.compile()
+        self.assertEqual(result["files"], ["P01.md"])
+        self.assertEqual(len(result["trace"]["P01"]), 6)
+        for row in self.plan["contributions"]:
+            path = result["trace"]["P01"][row["id"]]
+            value = self.shot["action_json"]
+            for segment in path:
+                value = value[segment]
+            self.assertIn(row["quote_in_prompt"], value)
+        out = (self.path / "P01.md").read_text()
+        self.assertNotIn("{{", out)
+        self.assertIn("9:16", out)
+        self.assertIn("本次无参考图", out)
+        self.assertNotIn("可见事实", out)
+        self.assertEqual(json.loads(out.split("## 5. JSON动作卡\n")[1]), self.shot["action_json"])
+        self.assertFalse((self.path / "P01.txt").exists())
+        self.assertTrue(
+            cli.strict_check(
+                self.path / "设计卡.json", [("P01.md", out + "X")], "image", self.path / "抽图.json"
+            )
+        )
+        self.assertEqual(self.compile()["files"], result["files"])
+
+    def test_unchanged_originals(self):
+        for file, digest in (
+            ("mode_template.json", "d4aaecb54649e3b4879f26147428fbec9de2d7abac5455632d9c892225fd6dbf"),
+            ("prompt_template.md", "ed6fcfb44e5f125a61f8136111b6a340cc482c8b08e8dd9da8b434c8d946c5ca"),
+        ):
+            self.assertEqual(hashlib.sha256((cli.ROOT / "templates" / file).read_bytes()).hexdigest(), digest)
+
+    def test_no_internal_material_or_unbound_images(self):
+        for wrong in ("参考图1锁定角色", "图库D341的服装", "读取/Users/test/role.png"):
+            self.card["角色与服装"]["来源"] = wrong
+            with self.assertRaises(ValueError):
+                self.compile()
+
+    def test_missing_facets_on_second_shot(self):
+        second = deepcopy(self.shot)
+        second.update(id="P02", hook="扶椅转头", quote_in_prompt=OBS[4][-1])
+        self.plan["shots"].append(second)
+        second["action_json"][ROOT]["周边环境与空间"]["背景物件与道具"] = "木桌边缘"
+        with self.assertRaisesRegex(ValueError, "P02"):
+            self.compile()
+
+    def test_template_defaults_are_not_reference_contributions(self):
+        self.plan["contributions"][0]["quote_in_prompt"] = "普通手机生活直出"
+        with self.assertRaisesRegex(ValueError, "逐图贡献"):
+            self.compile()
+
+    def test_profile_is_verbatim_and_not_a_second_template(self):
+        self.plan["profile_prompt"] = "档案原文 {{ACTION_JSON}} 保留"
+        self.compile()
+        text = (self.path / "P01.md").read_text()
+        self.assertEqual(text.count(self.plan["profile_prompt"]), 1)
+        self.assertEqual(text.count(ROOT), 1)
+
+    def test_all_modes(self):
+        for mode in ("他拍", "前置自拍", "对镜自拍", "后置自拍", "固定支架"):
+            self.plan["shooting_mode"] = mode
+            self.card["动态动作库"]["镜头语言"]["拍摄方式"] = mode
+            self.card["动态动作库"]["执行指令"] = f"本张仅按{mode}取景，侧身回头"
+            self.assertIn(mode, cli.build(self.path, self.plan)["P01.md"])
+
+    def test_reject_missing_field_bad_pair_repeated_or_external_quote(self):
+        def invalid(key, field, bad):
+            original = key[field]
+            key[field] = bad
+            with self.assertRaises(ValueError):
+                self.compile()
+            key[field] = original
+
+        invalid(self.card, "场景基础", {})
+        invalid(self.card["角色与服装"]["服装"], "下装", "待填")
+        invalid(self.shot["pose_camera"], "ref", "D999")
+        invalid(self.shot["pose_camera"], "camera_quote", OBS[4][-1])
+        invalid(self.card["动态动作库"]["镜头语言"], "拍摄方式", "对镜自拍")
+        invalid(self.plan["contributions"][0], "quote_in_prompt", "高端智能手机原生相机")
+        invalid(self.plan["contributions"][0], "quote_in_prompt", OBS[1][-1])
+        invalid(self.plan, "contributions", self.plan["contributions"][1:])
+        self.assertFalse((self.path / "P01.md").exists())
+
+    def test_group_and_user_inputs(self):
+        second = deepcopy(self.shot)
+        second.update(id="P02", hook="撑椅抬头", framing_angle="中近景裁至上臂")
+        self.plan["shots"].append(second)
+        with self.assertRaises(ValueError):
+            self.compile()
+        body = second["action_json"][ROOT]["动态动作库"]
+        body.update(动作名称="收肩抬眼", 整体视觉="窗前停住半秒，余光扫向窗台")
+        body["动作选项"]["人物动作骨架"].update(
+            整体体位="坐直后向前靠近镜头", 头部="下巴轻抬，发丝垂到脸侧", 右手="右手停在窗边整理发夹"
+        )
+        body["镜头语言"].update(景别构图="镜头收近，只有一侧肩线入画", 离镜距离="手臂以内的近景")
+        second["action_json"][ROOT]["角色位置与构图模块"]["人物相对裁切"]["下边界"] = "下沿停在上臂外侧"
+        self.plan["profile_prompt"] = "用户指定人物档案"
+        self.plan["reference_rules"] = ["只保持身份与五官"]
+        for shot in self.plan["shots"]:
+            shot["action_json"][ROOT]["角色与服装"]["来源"] = "图1保持身份，服装按文内设定"
+        with self.assertRaises(ValueError):
+            self.compile()
+        with self.assertRaises(ValueError):
+            self.compile(self.receipt["references"][0]["file"])
+        file = self.path / "user.png"
+        file.write_bytes(b"synthetic attachment")
+        self.assertEqual(self.compile(file)["files"], ["P01.md", "P02.md"])
+        for name in ("P01.md", "P02.md"):
+            text = (self.path / name).read_text()
+            self.assertIn("图1", text)
+            self.assertIn("只保持身份与五官", text)
+            self.assertIn("用户指定人物档案", text)

@@ -105,6 +105,12 @@ def check_assets_and_cli() -> list[str]:
                 errors.append(f"Invalid editorial palette_family: {r.get('id')}")
 
     for req in (
+        "templates/prompt_template.md",
+        "templates/mode_template.json",
+        "references/image-direction.md",
+        "references/action-example.json",
+        "scripts/compile_prompt.py",
+        "scripts/image_prompt.py",
         "references/aesthetic-method.md",
         "references/video-method.md",
         "references/execution-core.md",

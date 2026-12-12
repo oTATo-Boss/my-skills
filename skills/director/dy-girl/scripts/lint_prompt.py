@@ -2,7 +2,7 @@
 
 Run from the skill root:
     python3 scripts/lint_prompt.py prompt.txt
-    python3 scripts/lint_prompt.py --strict --draw 抽图.json --plan 设计卡.json P01.txt P02.txt P03.txt
+    python3 scripts/lint_prompt.py --strict --draw 抽图.json --plan 设计卡.json P01.md P02.md P03.md
     python3 scripts/lint_prompt.py --mode video --strict --draw 抽图.json --plan 设计卡.json V01.txt
     python3 scripts/lint_prompt.py - < prompt.txt
 
@@ -13,6 +13,7 @@ verbatim quotes, and high tactile/material density.
 import argparse
 import json
 import hashlib
+import image_prompt
 from pathlib import Path
 import re
 import sys
@@ -154,9 +155,7 @@ def measure(text, mode="image"):
         if words > cjk / 2:
             return "en", words, (160, 1100 if is_multishot else 720)
         return "zh", cjk + words, (260, 2600 if is_multishot else 1400)
-    if words > cjk / 2:
-        return "en", words, (120, 420)
-    return "zh", cjk + words, (700, 800)
+    return "zh", cjk + words, None
 
 
 def lint_image(text, *, strict=False):
@@ -171,15 +170,6 @@ def lint_image(text, *, strict=False):
     marks = [p for p in IMAGE_PLACEHOLDERS if re.search(p, text)]
     if marks:
         fails.append("残留占位符或模板标记，请填成真实内容")
-    lang, size, (low, high) = measure(text, "image")
-    unit = "词" if lang == "en" else "字"
-    min_bound = low if strict else low * 0.8
-    if lang == "zh" and not low <= size <= high:
-        fails.append(f"中文图片提示词长度 {size} 字，目标约 750 字，提交范围 {low}–{high} 字")
-    elif size < min_bound or size > high * 1.3:
-        fails.append(f"长度 {size}{unit}，未达硬门槛范围 {low}–{high}{unit}")
-    elif size < low or size > high:
-        warns.append(f"长度 {size}{unit}，建议范围 {low}–{high}{unit}")
     if not has_any(text, CAMERA):
         fails.append("没有写谁在用什么拍（手机／卡片机／自拍／对镜等）")
     if not has_any(text, BG_TREATMENT):
@@ -275,30 +265,6 @@ def lint_video(text, *, strict=False):
         if video_gaps:
             fails.append("严格模式拦截（视频美学地基缩水）：" + "、".join(video_gaps))
     return fails, warns
-
-
-def _trigrams(text):
-    cleaned = re.sub(r"\s+", "", text)
-    if len(cleaned) < 3:
-        return {cleaned}
-    return {cleaned[i:i + 3] for i in range(len(cleaned) - 2)}
-
-
-def check_set_diversity(named_texts):
-    fails = []
-    for i in range(len(named_texts)):
-        for j in range(i + 1, len(named_texts)):
-            name_a, text_a = named_texts[i]
-            name_b, text_b = named_texts[j]
-            tri_a, tri_b = _trigrams(text_a), _trigrams(text_b)
-            union = len(tri_a | tri_b) or 1
-            sim = len(tri_a & tri_b) / union
-            if sim > 0.62:
-                fails.append(
-                    f"组内提示词高度雷同（{name_a} 与 {name_b} 重合度 {sim:.0%} > 62%）："
-                    "禁止只改几个词凑组图，相邻两张必须在主视觉钩子、机位高低、支点重心或远近裁切上变化至少 2 项"
-                )
-    return fails
 
 
 def _load_valid_ref_ids():
@@ -490,11 +456,27 @@ def main():
             print("FAIL [设计卡闸门]", item)
         all_fails.extend(plan_fails)
 
-    if args.mode == "image" and len(named_texts) >= 2:
-        div_fails = check_set_diversity(named_texts)
-        for item in div_fails:
-            print("FAIL [组内差异]", item)
-        all_fails.extend(div_fails)
+    if args.mode == "image":
+        cards = []
+        for name, text in named_texts:
+            try:
+                body = image_prompt.read_document(text)
+                cards.append((name, body))
+            except (ValueError, TypeError) as exc:
+                print(f"FAIL [{name}] {exc}")
+                all_fails.append(str(exc))
+        for i, (name, body) in enumerate(cards):
+            changes = image_prompt.visual_changes(body)
+            for other, previous in cards[:i]:
+                if sum(a != b for a, b in zip(changes, image_prompt.visual_changes(previous))) < 2:
+                    message = f"{other} 与 {name} 动作、表情、镜头或裁切需至少两项有变化"
+                    print("FAIL [组内差异]", message)
+                    all_fails.append(message)
+            if "他拍" not in body["动态动作库"]["镜头语言"]["拍摄方式"]:
+                print(f"WARN [{name}] 固定正文第 3 节保留他拍原文，请核对动作卡中本张实际拍法。")
+                any_warns = True
+        # Exclude Markdown, keys and negative constraints from the visual checks.
+        named_texts = [(name, "。".join(image_prompt.values(body))) for name, body in cards]
 
     multi = len(named_texts) > 1
     for name, text in named_texts:
@@ -508,10 +490,13 @@ def main():
         all_fails.extend(fails)
 
     if all_fails:
-        target = "生成视频" if args.mode == "video" else "生图"
+        target = "生成视频" if args.mode == "video" else "图片提示词"
         print(f"结果：未通过。修改设计卡或提示词后重新运行，通过前严禁提交{target}。")
         sys.exit(1)
-    guide = "references/video-method.md 第四节" if args.mode == "video" else "references/execution-core.md"
+    if args.mode == "image":
+        print("结果：提示词机械检查通过。交付前仍须逐图核对迁移效果、审美和拍摄关系。")
+        return
+    guide = "references/video-method.md 第四节"
     mode_note = "（严格模式＋设计卡闭环通过）" if args.plan else "（严格模式通过）" if strict_mode else ""
     if not any_warns and strict_mode:
         print(f"结果：机械与导演质量闸门全部通过{mode_note}。仍须人工核对原图、附件和画面。")
