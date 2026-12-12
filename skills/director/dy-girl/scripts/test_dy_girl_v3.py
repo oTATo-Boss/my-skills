@@ -222,7 +222,11 @@ class DyGirlReferenceWorkflowTests(unittest.TestCase):
                 [sys.executable, str(SCRIPTS / "lint_prompt.py"), "--strict", "--draw", str(draw), "--plan", str(good_plan), str(f1), str(f2)],
                 capture_output=True, text=True,
             )
-            self.assertEqual(ok_res.returncode, 0, ok_res.stdout + ok_res.stderr)
+            # Legacy cards still satisfy the field checks but cannot authorize submission.
+            self.assertEqual(ok_res.returncode, 1)
+            failures = [line for line in ok_res.stdout.splitlines() if line.startswith("FAIL")]
+            self.assertEqual(len(failures), 1, ok_res.stdout)
+            self.assertIn("会话", failures[0])
 
             plan = json.loads(good_plan.read_text())
             texts = [(str(f1), p1), (str(f2), p2)]

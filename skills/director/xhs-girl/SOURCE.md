@@ -5,9 +5,9 @@
 - status: `confirmed`
 - author: oTATo-Boss 提出审美方向并指定原始资料，Codex 辅助提炼与编写。
 - source: 用户指定的小红书公开创作资料整合，作为独立的图片与视频审美指导 Skill 维护。
-- version: `5.1.0`
+- version: `6.0.0`
 - collected_at: unknown；自研 Skill 无独立收集日期，各批参考图片的导入日期见下方版本记录。
-- recorded_at: `2026-12-06`
+- recorded_at: `2026-12-09`
 - license: 原始资料未附单独许可声明，本记录不新增许可。
 - evidence: 来源项目为「去皮土豆 oTATo」，以下按原项目相对路径定位；正文参考均随本包提供。
 
@@ -295,3 +295,13 @@ plan_set.py：post 模式改为单一场景，每张提示词共用同一套环�
 
 - 新增 [references/lighting-finish-recipes.md](references/lighting-finish-recipes.md)，提供 8 套物理可落地的光影与成像质感配方（日常 iPhone 原相机直出、复古 CCD、富士日系胶片、港风暖调胶片、韩系清透轻精修、暗夜直闪高反差、自然光影切割、冷调阴天空气感），替代空泛滤镜软件名并明确同组单一配方原则。
 - 同步更新 `SKILL.md`、`references/art-direction-polish.md`、`scripts/lint_prompt.py`（兼容胶片/CCD/窗影光斑合法写法）与回归测试。
+
+
+## 5.2.0 · 2026-12-09 · 防塌缩组抽、反缝合怪主母版锚点、设计卡硬闸门与一页核心执行卡
+
+- **根治抽图塌缩与文字剧透（`scripts/draw_refs.py`）**：新增 `--group`、`--brief` 与 `--query` 软优先支持，任何新画面设计（含上传角色图或带部分方向）统一抽满 8 张正交候选且不退化为 1 张；`--brief` 隐藏八维文字剧透强制多模态开原图，并结合 `history_memory` 自动提示轮换近期高频 `vibe`。
+- **根治跳过流程与平庸缝合（`references/execution-core.md` + `scripts/lint_prompt.py`）**：新增一页核心执行卡收拢每次必读规则，确立「1 张主母版灵魂锚点(65%) + 2–3 张相容副参考(35%)」与看图抓精髓四刀；升级 `lint_prompt.py` 支持多文件、`--strict` 与 `--plan 设计卡.json` 闭环闸门（强制校验 `candidates_opened>=6`、`hero_ref`、`support_refs>=2`、组内 `hook` 不重复、原文摘句兑现及组内提示词去雷同），消除 `清透底妆/水光肌` 误报，并替换 `output-format.md` 中冷灰水泥墙单一反面锚定示例为双路线高审美密度示范。
+
+## 6.0.0 · 2026-12-12
+
+合并本机 5.2.0 的独立改动，按用户确认的升级方案维护本包。279 张原图来源不变，18 张 S 经原图复核，其余 B 仅供局部取材。craft_source 区分复核记录与既有 visual.facets 整理，九区灰度来自原图。四张 S 候选与四张互补图，选一主两副。脚本为本地独立副本，使用 Python 标准库。检查记录见 scripts/test_session.py，覆盖程序约束，不代表成片质量评分。

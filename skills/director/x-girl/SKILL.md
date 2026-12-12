@@ -1,17 +1,19 @@
 ---
 name: x-girl
-description: "Use to design or review adult beauty photos and videos with a high-fashion blogger aesthetic. Develops one detailed design grounded in eight facets of visual reference, from styling and performance to framing, lighting, and finish. For video, designs private person-to-person moments and their shots. Delivers a shooting plan, reference breakdown, shot design, and self-contained prompts (with a shot list for video)."
+description: "Use to design or review adult beauty photos and videos with a high-fashion blogger aesthetic. Develops one detailed design grounded in hero+support visual references, non-collapsing 8-facet draws, rotating energy tiers, design-card plan gate, and self-contained prompts."
 metadata:
-  version: "7.0.0"
+  version: "8.0.0"
 ---
 
 # 成人美女创作指导
 
 帮用户把"想拍成什么样"说明白，判断它成不成立，指出哪里假、哪里不够、该怎么调。图片和视频都在范围内；前置自拍、镜面、他拍、架机固定、第一人称被拍都按实际拍摄关系判断，不把自拍的限制套给别的拍法。中文为默认语言。
 
-基准是"顶级中推／日推高颜值福利姬"：底子是极清透嫩白的高颜值博主审美（冷白嫩滑肌肤、高明度柔和自然光、丰胸细腰与饱满腰臀差、精致设计感情趣内衣／绑带／吊带袜／油亮白丝黑丝或外穿微辣混搭、极近身材局部或贴脸大眼自拍构图），面子是婊子／骚货／福利姬的内核（卖、要、发、主动露点＋玩自己）。真手机、干净私密房间、真人在给具体的人看——不是商业棚拍广告，也不是暗黄粗糙的素人路人照。
+> 开工先读[核心执行卡](references/execution-core.md)。新设计盲抽八张，逐张看原图，选一张 S 主参考和两张相容副参考。解锁后填卡并编译检查。
 
-本 Skill **只专注「顶级中推／日推高颜值露点福利姬」**（主动露点＋玩自己）。不露点的抖音擦边姐姐人像已独立拆出到同级 Skill `dy-girl`，本包不再维护擦边模式。
+先确定眼神、支点、衣物轮廓与主光之间的关系。用户指定的身份、构图与动作优先，避免同时堆满互相矛盾的细节。
+
+面向成年人的图片与视频指导。抖音手机人像由独立的 dy-girl 负责。
 
 ## 判断顺序
 
@@ -52,10 +54,13 @@ metadata:
 
 先确定图片、视频、造型或审阅／局部任务，写一句每张或每镜的画面目标。视频先读[视频方法](references/video-motion.md)，把已有首帧、人物、造型、场景和拍法锁定后再设计动态。没有具体方向时暂记产物和表达范围，打开实图后确定目标。
 
-- **有明确方向或参考。** 先核对用户参考，用 `python3 scripts/reference_index.py --vibe 风格 --hook 钩子 --query 关键词` 或 `--facet 维度=关键词` 为缺口定向找图（跨会话避重加 `--avoid-recent 3`），按脚本给出的相对本包路径打开原图。用户参考已够时直接深化，局部或审阅按现有画面和锁定项执行。
-- **只有「出片」或「做个视频」。** 从本 Skill 根目录运行 `python3 scripts/draw_refs.py`（可附加 `--vibe`、`--hook`、`--palette` 收敛大方向，或 `--avoid-recent 3` 避开近期已用参考），首轮通常抽 8 张不同的候选原图，场景、背景、妆造、表情、动作、构图、光影、质感各一张。**逐张打开全部候选，看完再定画面目标、取舍和组合。**按实际看见的强项决定借哪些细节，可以跨维度、一图多用、同一维度组合多张，或淘汰不合拍的图。最终留用张数取决于画面需要。资料不足时可用 `--role` 定向补查，重复传入 `--exclude 图号` 跳过已看图。留用的参考可结合角色和本次画面目标继续延伸。补分张动作与机位可用 `--role 组内动作补充 --anchor 图号`。视频在整合实图后按视频方法设计时间轴。
+- **铁律：角色身份图／多视图 ≠ 画面美学参考！凡是新画面创作（无论零输入、上传新角色还是带部分风格／单品要求），一律统一走 8 维防剧透组抽：**
+  1. 先运行 `python3 scripts/history_memory.py recent --limit 5` 查看近期已用 `tier`、`vibes` 与图号，主动轮换「发／卖／要」三档与垂类风格（严禁每次无脑选“发＋日常表里反差”）；
+  2. 按核心执行卡运行 `scripts/compile_prompt.py draw --blind --session "$TASK"`，视频增加 `--mode video`。
+  3. 逐张打开全部八张原图，写观察和选图决定，执行 unlock。按近期记录轮换发、卖、要。
+- **唯一例外（单图忠实复拍／局部审改）**：仅当用户明确上传一张目标风格样图要求复拍或仅审改局部时，才围绕该指定参考执行（单独记录复拍依据）。
 
-参考足够时直接做设计。同一维度可以继续比较或组合多张。明确需要一批候选时再传 `--limit`。无匹配时调整筛选或明记缺口。两条路径都汇入下面的八维设计流程。每张或每镜先写画面目标，再将选中的关系、主要设计决定及可见验收条件落在[分张参数表](references/design-card.md)。Prompt 原句和实际成片按[逐图核对](references/director-method.md#逐图核对)回填同一份记录。
+填好解锁生成的设计卡，再运行 `python3 scripts/compile_prompt.py compile_and_lint --session "$TASK"`，实际角色附件逐一传入 --attachment。
 
 ## 流程
 
@@ -92,18 +97,19 @@ metadata:
 
 ## 按需参考
 
-先读六份必读，再按问题取：
+**开工先读唯一收口页 [一页核心执行卡](references/execution-core.md)**，其余专项手册按当次具体问题点取 1–2 份（严禁一次性全量加载稀释上下文，也不把参考里的示例当成硬默认）：
 
 | 问题 | 读哪份 |
 | --- | --- |
-| 婊子／骚货／福利姬内核、卖／要／发、主动露点、高级感落点 | [福利姬内核](references/slut-core.md)（必读） |
-| 高级名媛／擦边网红级造型语言、廓形／领口／露肤／配饰、露点递出 | [造型库](references/lookbook.md)（必读） |
-| 先好看再骚、氛围、骚四变量、人设、造型设计、场景、网黄质感、表演关系、美感、尺度 | [创作方向](references/direction-core.md)（必读） |
-| 人设气质、服装原料、正反例、禁用清单、氛围方向与状态 | [风格库](references/style-library.md)（必读） |
-| 执行公式：三档向量×四轴、质感地板、裁切、统一图片 Prompt | [网黄质感公式](references/finish-formulas.md)（完整原创必读） |
-| 内部八字段参数、字段填写与反套路自检 | [分张参数表](references/design-card.md)（必读） |
-| 对外四部分交付、按请求裁剪、Prompt 写法 | [输出格式](references/output-format.md)（必读） |
-| 八维取材、先定为什么好看、把目标写成可验收条件、逐图核对 | [导演方法](references/director-method.md)（完整原创必读） |
+| 每次开工必读：主母版+副参考选图法、三档轮换、看图四刀、色盘光影速查与 `设计卡.json` 硬闸门 | [一页核心执行卡](references/execution-core.md)（开工必读） |
+| 婊子／骚货／福利姬内核、卖／要／发、主动露点、高级感落点 | [福利姬内核](references/slut-core.md) |
+| 高级名媛／擦边网红级造型语言、廓形／领口／露肤／配饰、露点递出 | [造型库](references/lookbook.md) |
+| 先好看再骚、氛围、骚四变量、人设、造型设计、场景、网黄质感、表演关系、美感、尺度 | [创作方向](references/direction-core.md) |
+| 人设气质、服装原料、正反例、禁用清单、氛围方向与状态 | [风格库](references/style-library.md) |
+| 执行公式：三档向量×四轴、质感地板、裁切、统一图片 Prompt | [网黄质感公式](references/finish-formulas.md) |
+| 内部八字段参数、字段填写与反套路自检 | [分张参数表](references/design-card.md) |
+| 对外四部分交付、按请求裁剪、Prompt 写法 | [输出格式](references/output-format.md) |
+| 八维取材、先定为什么好看、把目标写成可验收条件、逐图核对 | [导演方法](references/director-method.md) |
 | 谁在拍、手机在哪、画幅、机位、焦段、手怎么分工 | [拍摄与镜头](references/capture-and-lens.md) |
 | 照片、一组图、封面、姿势、光比、皮肤质感 | [图片创作](references/stills.md) |
 | 短视频、镜头运动、表演、节奏、声音、收尾 | [视频创作](references/video-motion.md) |
@@ -115,7 +121,7 @@ metadata:
 | 8 套真实手机物理光影与原生实拍指纹（防商业写真腔） | [物理光影与成像配方](references/lighting-finish-recipes.md) |
 | 四层色盘秩序与防“白床单+白衣”顺色发平 | [跨维度色盘秩序](references/color-order.md) |
 
-福利姬内核、造型库、创作方向、风格库、分张参数表和输出格式是必读，完整原创另加导演方法与网黄质感公式，其余按问题取一份到两份；不要为了完整而全部加载，也不要把参考里的默认值当成用户没说的硬指标。
+每次创作先读 [一页核心执行卡](references/execution-core.md)，视频任务加读 [视频创作](references/video-motion.md)，专项造型或审片翻车再按表点取对应文档；不要为了完整而一次全读 16 份文件。
 
 自有参考资料共 465 张。运行入口仅从当前档案标记的 199 张活动参考中抽样和检索。按[参考导航](references/reference-library.md)查找并打开原图核对。
 

@@ -99,3 +99,112 @@ class XGirlV7Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class XGirlV71HardGateTests(unittest.TestCase):
+    def test_group_draw_never_collapses_hides_spoilers_and_rotates_tier_and_vibe(self):
+        history = load_module("history_memory")
+        with tempfile.TemporaryDirectory() as tmp:
+            hist_path = Path(tmp) / "history.json"
+            history.record_entry(
+                theme="旧测试",
+                tier="发",
+                vibes=["日常表里反差"],
+                hooks=["极近贴脸压迫视角"],
+                scene="室内",
+                palette="私密室内自然对比系",
+                lighting="高明度自然窗光清透直出",
+                refs=["P024", "P056"],
+                path=hist_path,
+            )
+            out = json.loads(subprocess.check_output([
+                sys.executable, str(SCRIPTS / "draw_refs.py"),
+                "--group", "--brief", "--query", "丝袜", "--limit", "1",
+                "--avoid-recent", "2", "--history", str(hist_path), "--seed", "7",
+            ], text=True))
+            self.assertEqual(out["reference_status"], "ready")
+            self.assertEqual(len(out["references"]), 8)
+            self.assertEqual(len({r["id"] for r in out["references"]}), 8)
+            self.assertEqual(out["suggested_tiers"], ["卖", "要"])
+            self.assertIn("日常表里反差", out["recent_vibes_to_rotate"])
+            for ref in out["references"]:
+                self.assertNotIn("observations", ref)
+                self.assertIn("inspection_mandate", ref)
+
+    def test_plan_and_strict_gates_enforce_refs_tier_hooks_quotes_and_diversity(self):
+        p1 = (
+            "3:4竖幅，干净私密卧室落地镜前贴地极低机位广角微仰拍，图1保持她的五官、脸型、冷白嫩滑肤色与黑长直发。"
+            "她屈膝坐在白色长毛地毯上，单手撑地毯稳住微微后仰重心，另一手拿手机半遮脸只露挑起的掌控眼神；"
+            "身穿黑色细蕾丝交叉绑带设计款套装，另一手指尖轻勾细带主动递出胸前曲线，下身配白色薄丝大腿袜，"
+            "白色薄丝大腿袜袜口在冷白大腿处压出轻微贴合弧度，一腿伸向镜头前景占去右侧画面产生近距微透视压迫。"
+            "右侧大窗高明度自然窗光直照冷白肌肤与薄丝光泽，米白纱帘与长毛地毯拉开清晰明度边界，保留真实手机直出肌理。"
+        )
+        p2 = (
+            "3:4竖幅，同一卧室床沿半米内极近距离前置高俯拍，持机手留画外，略微歪斜的手机随手构图带近距微透视压迫，图1保持她的五官、脸型、冷白嫩滑肤色与黑长直发。"
+            "她半躺斜靠素色亚麻靠枕，左肘撑在微皱白床单上稳住身体，右手指尖轻拉黑色细蕾丝绑带边缘主动递出曲线，颈间细银链与几缕锁骨碎发紧贴冷白肌肤。"
+            "她微微抬下巴直视近距手机镜头，眼神清醒直白带掌控感、水润红唇微启。右侧高明度自然窗光切亮锁骨窝、肩头皮脂微光与黑色蕾丝锐利边界，"
+            "白床单受光边缘带极其轻微的高光轻溢，深灰床头暗部托出立体层次，真实手机清透直出画质不做单反虚化。"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            f1, f2 = tdir / "P01.txt", tdir / "P02.txt"
+            f1.write_text(p1, encoding="utf-8")
+            f2.write_text(p2, encoding="utf-8")
+
+            active_ids = [
+                r["id"] for r in json.loads((SCRIPTS.parent / "assets/references/manifest.json").read_text())
+                if r.get("mode") == "露点"
+            ]
+            opened = active_ids[:6]
+
+            bad_plan = tdir / "bad.json"
+            bad_plan.write_text(json.dumps({
+                "candidates_opened": opened[:2],
+                "hero_ref": opened[0],
+                "hero_soul": "短",
+                "support_refs": [],
+                "tier": "无效档",
+                "vibe": "日推白嫩纯欲",
+                "palette_4layer": "白毯×黑蕾丝×银链×窗光",
+                "lighting_recipe": "高明度自然窗光清透直出",
+                "shots": [
+                    {"id": "P01", "hook": "重复钩子", "framing_angle": "低位仰拍", "quote_in_prompt": "不存在的原句"},
+                    {"id": "P02", "hook": "重复钩子", "framing_angle": "极近俯拍", "quote_in_prompt": "右手指尖轻拉黑色细蕾丝绑带边缘"},
+                ],
+            }, ensure_ascii=False), encoding="utf-8")
+            bad_res = subprocess.run(
+                [sys.executable, str(SCRIPTS / "lint_prompt.py"), "--strict", "--plan", str(bad_plan), str(f1), str(f2)],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(bad_res.returncode, 0)
+            self.assertIn("candidates_opened", bad_res.stdout)
+            self.assertIn("tier", bad_res.stdout)
+            self.assertIn("同组多钩子接力失败", bad_res.stdout)
+
+            good_plan = tdir / "good.json"
+            good_plan.write_text(json.dumps({
+                "candidates_opened": opened,
+                "hero_ref": opened[0],
+                "hero_soul": "贴地极低机位立镜广角仰拍配合前景白丝长腿占满右侧画幅，高明度侧窗光衬出冷白肌肤与黑蕾丝锐利边界",
+                "support_refs": [
+                    {"id": opened[1], "borrowed_micro_detail": "黑色细蕾丝绑带与细银链在冷白胸腰肌肤上的明度边界与轻压弧度"},
+                    {"id": opened[2], "borrowed_micro_detail": "P02半米内床沿极近高俯拍单肘撑床主动提拉细带的进行时动机"},
+                ],
+                "tier": "卖",
+                "vibe": "日推白嫩纯欲 + 镜面纵深自拍",
+                "palette_4layer": "白长毛地毯与白床单底色 × 黑色细蕾丝绑带与薄白丝主色 × 细银链与水润红唇点缀 × 右侧高明度自然窗光",
+                "lighting_recipe": "高明度自然窗光清透直出",
+                "shots": [
+                    {"id": "P01", "hook": "对镜低位长腿压迫与挡脸掌控", "framing_angle": "3:4贴地低机位立镜广角微仰拍", "quote_in_prompt": "白色薄丝大腿袜袜口在冷白大腿处压出轻微贴合弧度"},
+                    {"id": "P02", "hook": "半米内极近俯视与细带蕾丝边界", "framing_angle": "3:4床沿半米内前置高俯拍", "quote_in_prompt": "右手指尖轻拉黑色细蕾丝绑带边缘"},
+                ],
+            }, ensure_ascii=False), encoding="utf-8")
+            ok_res = subprocess.run(
+                [sys.executable, str(SCRIPTS / "lint_prompt.py"), "--strict", "--plan", str(good_plan), str(f1), str(f2)],
+                capture_output=True, text=True,
+            )
+            # Legacy cards still satisfy the field checks but cannot authorize submission.
+            self.assertEqual(ok_res.returncode, 1)
+            failures = [line for line in ok_res.stdout.splitlines() if line.startswith("FAIL")]
+            self.assertEqual(len(failures), 1, ok_res.stdout)
+            self.assertIn("会话", failures[0])

@@ -97,6 +97,14 @@
         "post": "暗部偏蓝，画面整体偏冷",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白短上衣、浅色内裤、白大腿袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白短上衣、浅色内裤、白大腿袜。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "跪坐、身体前倾、双手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 整体偏冷，暗部带蓝。 原图九区平均灰度最高在右上（219），最低在左下（131）。区块明暗不代表光向。"
     }
   },
   {
@@ -197,6 +205,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑连体、白袜、白高跟",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑连体、白袜、白高跟。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "蹲姿、单膝撑地、双手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左上（186），最低在下中（85）。区块明暗不代表光向。"
     }
   },
   {
@@ -296,6 +312,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑短上衣、白袜、黑袜圈",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑短上衣、白袜、黑袜圈。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "跪坐、双手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在右上（215），最低在下中（109）。区块明暗不代表光向。"
     }
   },
   {
@@ -393,6 +417,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑吊带、黑袜圈",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑吊带、黑袜圈。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "坐姿、双手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在右上（176），最低在下中（71）。区块明暗不代表光向。"
     }
   },
   {
@@ -488,6 +520,14 @@
         "post": "暗部偏蓝，画面整体偏冷",
         "gaze": "脸转向侧面。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "蓝白上衣、白短裤",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：蓝白上衣、白短裤。 脸转向侧面。",
+      "live_moment_and_support": "坐起、手撑地。 竖幅取到全身，脚部基本入画。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 整体偏冷，暗部带蓝。 原图九区平均灰度最高在上中（202），最低在右下（100）。区块明暗不代表光向。"
     }
   },
   {
@@ -579,6 +619,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑吊带袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑吊带袜。",
+      "live_moment_and_support": "腿交叠。 只给一个身体局部，脸不在画面内。",
+      "light_physics": "窗光从一侧进来，人物一侧亮一侧暗。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左上（220），最低在中心（113）。区块明暗不代表光向。"
     }
   },
   {
@@ -677,6 +725,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白绒毛上衣、白短裙、白袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白绒毛上衣、白短裙、白袜。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "站立、双手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "窗光从一侧进来，人物一侧亮一侧暗。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左上（171），最低在右上（72）。区块明暗不代表光向。"
     }
   },
   {
@@ -775,6 +831,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白上衣、红格裙、黑袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白上衣、红格裙、黑袜。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "跪姿、双手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在右下（193），最低在右中（36）。区块明暗不代表光向。"
     }
   },
   {
@@ -871,6 +935,14 @@
         "post": "",
         "gaze": "眼睛看向镜头。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白衬衫、蓝短裙",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白衬衫、蓝短裙。 眼睛看向镜头。",
+      "live_moment_and_support": "抱腿坐。 竖幅取到全身，脚部基本入画。",
+      "light_physics": "窗光从一侧进来，人物一侧亮一侧暗。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在右上（169），最低在下中（82）。区块明暗不代表光向。"
     }
   },
   {
@@ -968,6 +1040,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑衣、黑色连体",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑衣、黑色连体。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "跪姿、双手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左上（166），最低在左下（20）。区块明暗不代表光向。"
     }
   },
   {
@@ -1063,6 +1143,14 @@
         "post": "",
         "gaze": "眼睛看向镜头。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白毛衣、白色内衣",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白毛衣、白色内衣。 眼睛看向镜头。",
+      "live_moment_and_support": "坐姿、抱枕。 竖幅取到全身，脚部基本入画。",
+      "light_physics": "窗光从一侧进来，人物一侧亮一侧暗。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左下（182），最低在右上（134）。区块明暗不代表光向。"
     }
   },
   {
@@ -1161,6 +1249,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑蕾丝、袜圈",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑蕾丝、袜圈。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "坐姿、双手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左上（142），最低在右下（66）。区块明暗不代表光向。"
     }
   },
   {
@@ -1259,6 +1355,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑内衣",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑内衣。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "抱膝坐、单手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "窗光从一侧进来，人物一侧亮一侧暗。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左上（207），最低在右下（77）。区块明暗不代表光向。"
     }
   },
   {
@@ -1356,6 +1460,14 @@
         "post": "",
         "gaze": "眼睛看向镜头。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白衬衫、黑短裙",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白衬衫、黑短裙。 眼睛看向镜头。",
+      "live_moment_and_support": "站立、手拉下摆。 竖幅取到全身，脚部基本入画。",
+      "light_physics": "窗光从一侧进来，人物一侧亮一侧暗。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在右上（195），最低在右下（120）。区块明暗不代表光向。"
     }
   },
   {
@@ -1453,6 +1565,14 @@
         "post": "",
         "gaze": "眼睛看向镜头。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白蕾丝",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白蕾丝。 眼睛看向镜头。",
+      "live_moment_and_support": "躺姿、脚向镜头。 近处部位夸张放大，远处迅速缩小。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左下（170），最低在右中（105）。区块明暗不代表光向。"
     }
   },
   {
@@ -1544,6 +1664,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑丝袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑丝袜。",
+      "live_moment_and_support": "屈膝。 只给一个身体局部，脸不在画面内。",
+      "light_physics": "窗光从一侧进来，人物一侧亮一侧暗。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在右下（165），最低在右上（27）。区块明暗不代表光向。"
     }
   },
   {
@@ -1637,6 +1765,14 @@
         "post": "",
         "gaze": "眼睛看向镜头。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白衬衫、黑绑带",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白衬衫、黑绑带。 眼睛看向镜头。",
+      "live_moment_and_support": "坐姿。 竖幅取到大腿以上。",
+      "light_physics": "窗光从一侧进来，人物一侧亮一侧暗。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在右下（187），最低在左上（74）。区块明暗不代表光向。"
     }
   },
   {
@@ -1735,6 +1871,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑衣、黑色内衣",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑衣、黑色内衣。 手机挡在脸前，只露一半。",
+      "live_moment_and_support": "半躺、双手持机。 竖幅，人物和手机一起出现在镜中。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左上（178），最低在中心（103）。区块明暗不代表光向。"
     }
   },
   {
@@ -1829,6 +1973,14 @@
         "post": "",
         "gaze": "眼睛看向镜头。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑深V短裙",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑深V短裙。 眼睛看向镜头。",
+      "live_moment_and_support": "坐姿、床上。 竖幅取到大腿以上。",
+      "light_physics": "窗光从一侧进来，人物一侧亮一侧暗。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在下中（169），最低在上中（25）。区块明暗不代表光向。"
     }
   },
   {
@@ -1925,6 +2077,14 @@
         "post": "",
         "gaze": "眼睛看向镜头。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "蕾丝长袖",
+      "micro_styling_echo": "卷发",
+      "live_moment_and_support": "近景侧脸。 脸占画面大半，背景几乎不留。",
+      "light_physics": "室内顶灯照明，影子落在下方，明暗反差偏小。 皮肤纹理与布料结构清楚。 原图九区平均灰度最高在左上（164），最低在右下（61）。区块明暗不代表光向。"
     }
   },
   {
@@ -2033,6 +2193,14 @@
         "post": "反差中等，暖粉肤色与平滑肤面",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "粉色粗针织开衫堆在手臂，粉色细带上衣与粉白缎面下装",
+      "micro_styling_echo": "黑色长发披到腰下",
+      "live_moment_and_support": "跪坐在床上，背对镜头，臀部靠近脚踝，上身挺起略后倾，左臂抬起把手机举过肩头，右臂收在身侧。 竖幅，从头顶取到膝下，人物居中偏右，臀部落在画面下半，机位与腰臀同高。",
+      "light_physics": "光从画面左侧掠来，背部左缘与针织袖受光，右侧落在阴影里，床单褶皱有柔和明暗。 偏粉暖的色调，皮肤平滑，床单细节清楚，反差中等。 原图九区平均灰度最高在左下（152），最低在上中（81）。区块明暗不代表光向。"
     }
   },
   {
@@ -2145,6 +2313,14 @@
         "post": "暖白平衡、柔和反差，暗部保留细纹",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色哑光弹力拉链连体衣，肩披米色绗缝外套",
+      "micro_styling_echo": "棕色皮质颈圈垂金铜色细链",
+      "live_moment_and_support": "正面站立，身体正对镜头，双肩略下沉，双臂自然垂在体侧，重心均匀落在双腿。 竖幅从颈下取到大腿中部，人物占满画幅宽度，身体中轴与画面中线基本重合。",
+      "light_physics": "左侧柔和窗光扫过，黑色衣料上形成由亮到暗的连续渐变，右臂与外套边缘有轮廓光，背景墙面略暗于人体。 清晰度中等，色温偏暖，反差柔和，黑色部位保留布料细纹理，画面中有两处水印。 原图九区平均灰度最高在右中（147），最低在左下（76）。区块明暗不代表光向。"
     }
   },
   {
@@ -2263,6 +2439,14 @@
         "post": "暖灰底色，适中锐度",
         "gaze": "正面直视镜头，眼睛睁大，嘴唇微张露出牙齿，脸颊有淡红晕，表情是自拍时的轻挑逗。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "红色细吊带无袖上衣",
+      "micro_styling_echo": "黑长直发齐刘海，两侧红球发饰垂白缎带，脸颊淡红",
+      "live_moment_and_support": "仰躺或半躺，双腿抬起并屈膝、脚掌正对镜头推近，双手垂在身侧撑住床面，头抬起来看镜头。 竖幅前置自拍，脚掌被推到最近处占下半并严重放大，脸在中上偏左，膝盖挡住腹部，透视压缩非常明显。",
+      "light_physics": "室内光从上方与前侧来，面部与脚底是被提亮的两个亮点，房间右侧和背景相对偏暗。 锐度中等，肤色偏白偏粉，室内呈暖灰调，脚掌的褶皱纹理清楚可见。 原图九区平均灰度最高在右上（171），最低在上中（115）。区块明暗不代表光向。"
     }
   },
   {
@@ -2377,6 +2561,14 @@
         "post": "肤面柔化、亮部偏白",
         "gaze": "双眼直视镜头上方，嘴角微微上扬，因近距离广角五官比例被放大。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色细吊带上衣，腰部两侧镂空",
+      "micro_styling_echo": "黑色长直发，碎发贴脸颊和锁骨，唇色偏红",
+      "live_moment_and_support": "上身俯身前倾，双肩耸起靠近脸，头略低向前伸，一只手臂在身后撑住身体。 机位从上方俯拍，脸占上三分之一并被透视放大，胸肩占中下，视线向下看镜头。",
+      "light_physics": "广角近距造成明显近大远小，皮肤磨皮重，白部偏亮。 原图九区平均灰度最高在左上（169），最低在上中（97）。区块明暗不代表光向。"
     }
   },
   {
@@ -2492,6 +2684,14 @@
         "post": "冷白偏灰，清晰度适中",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "灰色针织开衫叠穿白衬衫、棕米格裙、黑丝袜与深棕乐福鞋",
+      "micro_styling_echo": "酒红色蝴蝶结领带",
+      "live_moment_and_support": "坐在转椅上上身略后靠，双膝向两侧大开并朝镜头抬起；一只手举手机在脸前，另一只手垂在裙摆与大腿之间。 竖幅全身，机位在正面略低于视平，屈起的双膝在画面前方围出一个倒 V 形的洞，躯干被夹在中间，两只鞋落在下缘左右。",
+      "light_physics": "正面来的硬光把腿与胸口照得发亮，背景墙向右下明显变暗，鞋面与丝袜出现强高光反射，腿部边缘有硬阴影。 冷白偏灰，黑丝的透肉质感保留得较完整，清晰度中等，磨皮不重。 原图九区平均灰度最高在右上（179），最低在下中（54）。区块明暗不代表光向。"
     }
   },
   {
@@ -2604,6 +2804,14 @@
         "post": "低反差，抬起暗部并保留柔和肤质",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白罗纹短吊带连体衣，花朵刺绣和蕾丝荷叶边，白色凉拖",
+      "micro_styling_echo": "细金手链与粉色手机壳",
+      "live_moment_and_support": "双膝跪地、臀部坐在脚跟上，上身直立并略向一侧转，双手在脸前举着手机，两肘向外张开。 竖幅取到脚，人物居中，头顶被画框上缘切掉一点，手机正好压在面部位置，右侧有镜面边缘入画。",
+      "light_physics": "室内光分布很平，看不出明确的光源方向，墙面与地面亮度接近，白衣和皮肤略发亮。 反差低、暗部不深，皮肤柔和偏平，画面右下与右上有蓝绿色水彩涂抹覆盖，整体像手机直出的白平衡。 原图九区平均灰度最高在左上（185），最低在左中（99）。区块明暗不代表光向。"
     }
   },
   {
@@ -2711,6 +2919,14 @@
         "post": "肤质纹理柔化，发丝边缘仍清楚",
         "gaze": "双眼朝镜头，嘴唇分开，眉眼较放松。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色细肩带上衣",
+      "micro_styling_echo": "浅棕直发齐刘海，大戒指，粉红妆感和面部小装饰点",
+      "live_moment_and_support": "身体侧靠软垫，一只手弯起停在下巴旁。 人物与背景整体倾斜横置，脸占画面较大比例，头发和肩部沿对角展开。",
+      "light_physics": "鼻梁、额头与唇部反光突出，背后的灰软垫和椅架偏暗。 粉色面颊和亮唇显著，发丝边缘清楚，皮肤纹理偏柔。 原图九区平均灰度最高在中心（124），最低在右上（36）。区块明暗不代表光向。"
     }
   },
   {
@@ -2819,6 +3035,14 @@
         "post": "肤质纹理柔化，发丝边缘仍清楚",
         "gaze": "眼睛朝镜头，嘴唇微张，指尖停在下唇附近。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色细肩带衣",
+      "micro_styling_echo": "一侧遮面的黑色长卷发，深色珠链、亮色甲饰",
+      "live_moment_and_support": "一手举在嘴边，身体和头轻微侧转，另一手臂出框。 头肩占满方形画面，发顶及肩侧裁切，手由下方进入。",
+      "light_physics": "面部较均匀亮，黑发深处与衣服暗，浅墙稍亮。 黑发亮线可辨，脸色偏粉，皮肤纹理柔化观感明显但方法不明。 原图九区平均灰度最高在左上（152），最低在右中（30）。区块明暗不代表光向。"
     }
   },
   {
@@ -2926,6 +3150,14 @@
         "post": "压低饱和度，肤面平滑",
         "gaze": "眼睛向上看镜头，嘴唇轻闭。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑背心红滚边沿弧形领口贴身收束",
+      "micro_styling_echo": "红色嵌边在上衣和裤腰重复",
+      "live_moment_and_support": "斜靠皮面，手掌落在身侧，近距抬眼",
+      "light_physics": "左上方亮面沿黑皮褶弯曲，刘海下眼周偏暗"
     }
   },
   {
@@ -3033,6 +3265,14 @@
         "post": "整体降低饱和度",
         "gaze": "脸转回镜头方向，嘴轻闭，眉形平缓。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "短袖在肩头收紧，背后细绳交叉",
+      "micro_styling_echo": "卷发鬓角与后背绑带都呈细弧",
+      "live_moment_and_support": "侧坐沙发回头，近手悬起，远手贴颊",
+      "light_physics": "正面闪光把手影投到身后灰墙，边角变暗"
     }
   },
   {
@@ -3140,6 +3380,14 @@
         "post": "",
         "gaze": "脸略低，目光朝镜头，嘴微张。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色立领收紧，侧缝沿斜线排白结",
+      "micro_styling_echo": "肩前白扣与侧边绳结成两列",
+      "live_moment_and_support": "身子斜靠，手臂收在身后，低头看向画外",
+      "light_physics": "近光提亮脸和手臂，格门在背后暗下"
     }
   },
   {
@@ -3248,6 +3496,14 @@
         "post": "",
         "gaze": "眼睛斜看镜头，嘴微张，食指碰下唇。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色大白字短袖",
+      "micro_styling_echo": "下颌长黑短发带刘海，多件金属腕饰，眼线与唇光",
+      "live_moment_and_support": "身体斜躺，一手抬至嘴旁，另一臂向镜头方向伸出。 头与上身填满画面，手臂伸入左下，下半身裁切。",
+      "light_physics": "脸部和白绒面亮，鼻尖与唇面有明显亮点。 黑衣与白绒面强对照，眼线、睫毛和唇部光泽突出。 原图九区平均灰度最高在右上（203），最低在下中（65）。区块明暗不代表光向。"
     }
   },
   {
@@ -3357,6 +3613,14 @@
         "post": "整体降低饱和度",
         "gaze": "目光低向手机，嘴闭合略带笑。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "灰针织外层滑肩，内层直纹贴身",
+      "micro_styling_echo": "灰发带与同色衣面相接，链条包扣点亮下方",
+      "live_moment_and_support": "角座低头，一手看手机一手扶包",
+      "light_physics": "屏幕冷光从下方托亮脸，黑座椅吞掉边缘"
     }
   },
   {
@@ -3467,6 +3731,14 @@
         "post": "",
         "gaze": "眼睛朝镜头，双唇稍分。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "粗针挂脖沿肩内侧收成弧，领边罗纹加厚",
+      "micro_styling_echo": "细链小坠落在粗领内侧，与唇光相应",
+      "live_moment_and_support": "肘向外打开，手置脑后，侧靠软垫",
+      "light_physics": "暖背景上脸颊有冷粉亮面，腋下与发际收暗"
     }
   },
   {
@@ -3575,6 +3847,14 @@
         "post": "温和低反差",
         "gaze": "眼睛直视镜头，嘴唇轻合。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "印花立领的深蓝细包边绕出肩弧",
+      "micro_styling_echo": "发侧浅蓝蝴蝶结呼应蓝扣，手腕细链留亮点",
+      "live_moment_and_support": "掌根托颌，指尖顺脸颊停在眼下",
+      "light_physics": "侧后亮带勾出发边，刘海给眉骨投影"
     }
   },
   {
@@ -3682,6 +3962,14 @@
         "post": "",
         "gaze": "直看镜头，嘴唇稍张。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "灰色宽领长袖叠白内层",
+      "micro_styling_echo": "黑长发、黑色长甲、耳饰和鼻饰",
+      "live_moment_and_support": "一手指节靠下唇与下巴，袖口包住手背，另一手臂向画外伸出，躯干稍侧。 从头顶取到腰侧，伸臂和肩线形成斜向，手靠脸居中。",
+      "light_physics": "脸、手与白色领口较亮，灰衣褶皱有浅阴影。 低饱和灰衣，眼妆、黑甲和唇面亮点清楚。 原图九区平均灰度最高在右上（193），最低在左上（68）。区块明暗不代表光向。"
     }
   },
   {
@@ -3793,6 +4081,14 @@
         "post": "低饱和度与深暗部",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色长袖、深色连袜、黑色扣带粗跟鞋",
+      "micro_styling_echo": "黑长直发齐刘海",
+      "live_moment_and_support": "一手撑地，另一手举手机挡脸，双腿屈起，一膝高于另一膝，脚落在地面。 两格上下排列，头至鞋都可见，双腿向右侧延伸，手机朝向反射观看位置。",
+      "light_physics": "灰墙比人物亮，黑衣与连袜很暗，局部边缘仍可辨。 画面偏暗灰，鞋跟与腿部轮廓可见，面部被手机遮挡。 原图九区平均灰度最高在左上（86），最低在左下（12）。区块明暗不代表光向。"
     }
   },
   {
@@ -3902,6 +4198,14 @@
         "post": "",
         "gaze": "一眼闭合，另一眼看镜头，嘴唇轻合且发亮。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "白长袖拉到手背，斜领滑出细肩带",
+      "micro_styling_echo": "红甲和暖色唇光相接，细坠点在颈下",
+      "live_moment_and_support": "手臂横过额头，碎发压在眼前，单眼闭合",
+      "light_physics": "暖光划过鼻尖与袖面，下方发丝留深影"
     }
   },
   {
@@ -4017,6 +4321,14 @@
         "post": "整体降低饱和度",
         "gaze": "下巴略收，眼睛向上看镜头，嘴唇轻合。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "灰棕V领短针织、灰色腿袜",
+      "micro_styling_echo": "齐刘海黑长发、细链黑包、橙色宽手镯和红长甲",
+      "live_moment_and_support": "一臂向高位镜头伸出，镜中可见该手举手机；另一臂向侧边抬起，腕部橙色宽手镯明显。 近处头发占上部，躯干和腿向下缩小，镜中背面与手机补充持机关系。",
+      "light_physics": "脸与头发亮带明显，衣物和地面均匀偏暖，阴影柔和。 灰棕衣与浅木低饱和，橙色宽手镯突出，发丝纹理清楚。 原图九区平均灰度最高在左上（138），最低在上中（35）。区块明暗不代表光向。"
     }
   },
   {
@@ -4118,6 +4430,14 @@
         "post": "低饱和度与深暗部",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深灰高领紧身衣与灰裤",
+      "micro_styling_echo": "黑肩包",
+      "live_moment_and_support": "一手持手机、一手垂在胯侧。 正面镜照、裁到膝侧。",
+      "light_physics": "斜亮面切过木门和衣袖。 低饱和棕灰、深暗边缘。 原图九区平均灰度最高在左中（155），最低在右上（48）。区块明暗不代表光向。"
     }
   },
   {
@@ -4219,6 +4539,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "酒红丝绒长裙配同色手套",
+      "micro_styling_echo": "黑长卷发",
+      "live_moment_and_support": "双手撑台前倾、胯向后。 紧凑侧面、从头到腿上段。",
+      "light_physics": "顶侧亮肤、丝绒反亮。 红米配色、明暗沿绒面变化。 原图九区平均灰度最高在左上（161），最低在中心（97）。区块明暗不代表光向。"
     }
   },
   {
@@ -4321,6 +4649,14 @@
         "post": "",
         "gaze": "垂眼、唇闭。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "灰外套滑到肘弯，黑细带露出肩线",
+      "micro_styling_echo": "黑挂绳与灰靴口形成长短竖线",
+      "live_moment_and_support": "双脚错开站在廊口，手指收拢外套前襟",
+      "light_physics": "两侧亮墙夹住深廊，正脸与膝盖接光"
     }
   },
   {
@@ -4426,6 +4762,14 @@
         "post": "",
         "gaze": "低头读纸、张嘴。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "细条纹西装在腰扣处收束，袖口反折",
+      "micro_styling_echo": "黑框眼镜与深色领边相接，腕表压住袖口",
+      "live_moment_and_support": "侧坐一手撑住坐面，一手举报，脸转出纸边",
+      "light_physics": "闪光在手臂后投出硬影，纸面比灰墙更亮"
     }
   },
   {
@@ -4530,6 +4874,14 @@
         "post": "整体降低饱和度",
         "gaze": "斜头回望、唇微合。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "白衣袖口推至肘下，侧腰拉出扇褶",
+      "micro_styling_echo": "细框眼镜接上灯罩亮边，发丝松垂",
+      "live_moment_and_support": "双手撑在桌面，一手停在电脑边，肩向前送",
+      "light_physics": "左侧台灯照亮白袖，木墙下方转深棕"
     }
   },
   {
@@ -4635,6 +4987,14 @@
         "post": "",
         "gaze": "侧眼望向镜头、唇合。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "棕色挂脖裙侧腰开弧，胯侧抽绳起褶",
+      "micro_styling_echo": "深吊带与高跟鞋黑边呼应，鞋底透红",
+      "live_moment_and_support": "肘撑长桌，头偏向掌心，小腿向上折",
+      "light_physics": "前闪把手影留在墙上，桌面亮而后柜沉暗"
     }
   },
   {
@@ -4735,6 +5095,14 @@
         "post": "轻度柔肤",
         "gaze": "眼朝镜框下方、唇闭。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白高领",
+      "micro_styling_echo": "黑发团髻、黑挂绳与圆眼镜",
+      "live_moment_and_support": "双手同抬碰镜框、肘呈不同高度。 竖幅腰上、正侧间角度。",
+      "light_physics": "强侧暖光、墙上投影。 米金与黑线条、清晰柔肤。 原图九区平均灰度最高在中心（160），最低在上中（84）。区块明暗不代表光向。"
     }
   },
   {
@@ -4838,6 +5206,14 @@
         "post": "",
         "gaze": "侧头看手中物、暗镜遮眼。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑抹肩短裙、毛外套、黑丝与高跟",
+      "micro_styling_echo": "银包与暗色眼镜",
+      "live_moment_and_support": "双腿交叉、一手伸到椅背、一手举纸。 远位全身、顶面和地面都入画。",
+      "light_physics": "顶灯集中照地面和肩。 冷灰黑、银包提亮。 原图九区平均灰度最高在右上（139），最低在左下（53）。区块明暗不代表光向。"
     }
   },
   {
@@ -4942,6 +5318,14 @@
         "post": "淡暖灰与轻柔颗粒",
         "gaze": "一眼眯、袖子遮住嘴。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅字母宽领衣与黑细带",
+      "micro_styling_echo": "深色盘发",
+      "live_moment_and_support": "前景袖掩口、镜中肩背与腿可见。 近脸占右半、全身后视在左。",
+      "light_physics": "左下亮光、暖暗背景。 淡暖灰、轻柔和颗粒。 原图九区平均灰度最高在下中（207），最低在右上（30）。区块明暗不代表光向。"
     }
   },
   {
@@ -5044,6 +5428,14 @@
         "post": "",
         "gaze": "向下侧看、面部小。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "酒红外套堆至臂弯，绒边衬紧身衣扣",
+      "micro_styling_echo": "细金链包和鞋面小亮点隔膝相接",
+      "live_moment_and_support": "下蹲时一膝抬高，手落在膝旁，垂眼望向包链",
+      "light_physics": "上光勾亮发缝和肩线，黑墙吞没绒毛外缘"
     }
   },
   {
@@ -5145,6 +5537,14 @@
         "post": "温和低反差",
         "gaze": "偏侧看镜头、唇收。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深色立领花衣与长外搭",
+      "micro_styling_echo": "松盘发",
+      "live_moment_and_support": "坐在桌边、两掌分别撑后、腿交斜。 正面偏侧膝上、帘满后幅。",
+      "light_physics": "窗帘逆亮、人物偏暗。 复古米黑、花面低反差。 原图九区平均灰度最高在左中（152），最低在右下（39）。区块明暗不代表光向。"
     }
   },
   {
@@ -5246,6 +5646,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑短外套、浅紧身内衣、深色长裤",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑短外套、浅紧身内衣、深色长裤。",
+      "live_moment_and_support": "一手抬持手机、另一臂下垂。 竖幅半身近全腿、镜边斜入。",
+      "light_physics": "左上斜日把木墙分两块。 棕灰黑、衣褶深。 原图九区平均灰度最高在左中（126），最低在下中（36）。区块明暗不代表光向。"
     }
   },
   {
@@ -5347,6 +5755,14 @@
         "post": "轻度柔肤",
         "gaze": "眯一眼、唇微抿。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑露肩套装与贯肩斜带",
+      "micro_styling_echo": "棕直发",
+      "live_moment_and_support": "前臂伸向相机、另一臂抬开。 狭竖高位近中景、上方留大空。",
+      "light_physics": "墙有暖色反射线、脸亮。 暖灰黑、皮肤柔光。 原图九区平均灰度最高在左中（119），最低在下中（51）。区块明暗不代表光向。"
     }
   },
   {
@@ -5447,6 +5863,14 @@
         "post": "整体降低饱和度",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑抹肩泳装、侧系带",
+      "micro_styling_echo": "黑发",
+      "live_moment_and_support": "屈腿侧坐、上身侧斜、一手举手机。 横向腿入竖框、肩至大腿。",
+      "light_physics": "室内柔光、墙上弱影。 低彩灰黑、肤色暖。 原图九区平均灰度最高在左上（160），最低在中心（93）。区块明暗不代表光向。"
     }
   },
   {
@@ -5552,6 +5976,14 @@
         "post": "",
         "gaze": "直向镜头、唇收。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白高领、灰短裙配黑丝袜和高跟",
+      "micro_styling_echo": "工牌",
+      "live_moment_and_support": "坐桌、手扶边、腿错落伸向地面。 竖幅全身、桌和灯沿侧。",
+      "light_physics": "前光清楚、墙上投影。 冷灰黑白、桌面反光安静。 原图九区平均灰度最高在上中（143），最低在左下（45）。区块明暗不代表光向。"
     }
   },
   {
@@ -5656,6 +6088,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "红束身裙、白蕾丝袖与白袜",
+      "micro_styling_echo": "红帽、珠链",
+      "live_moment_and_support": "持手机、另一手向外抬。 正面大腿中、强中心对称。",
+      "light_physics": "白墙漫反射、袖边亮。 红白黑、珠链小高光。 原图九区平均灰度最高在右上（202），最低在左下（26）。区块明暗不代表光向。"
     }
   },
   {
@@ -5759,6 +6199,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "米白绞花短裙",
+      "micro_styling_echo": "黑卷发、颈链和腕饰",
+      "live_moment_and_support": "坐近、持手机、一手按到并膝处。 正面到大腿中、镜照。",
+      "light_physics": "前暖光、侧墙软影。 奶油白与黑发、绞花明显。 原图九区平均灰度最高在下中（191），最低在上中（78）。区块明暗不代表光向。"
     }
   },
   {
@@ -5861,6 +6309,14 @@
         "post": "",
         "gaze": "刘海下低眼。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "白长袖收进深裙腰，袖口堆在手背",
+      "micro_styling_echo": "黑挂绳、包带和鞋尖组成三处深色点线",
+      "live_moment_and_support": "站在门口重心偏一腿，双手停在工牌旁",
+      "light_physics": "正面日光提亮衣面，深灰通道与浅墙夹出轮廓"
     }
   },
   {
@@ -5961,6 +6417,14 @@
         "post": "压深暗部、保留亮点反差",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深色交叉领短裙",
+      "micro_styling_echo": "黑长卷发、长甲",
+      "live_moment_and_support": "坐姿高抬膝、手压膝侧、另一手举手机。 膝上镜面、闪点在脸位。",
+      "light_physics": "亮蓝闪点带镜面光线、墙暖暗。 暗棕蓝黑、亮点反差高。 原图九区平均灰度最高在右上（120），最低在右下（63）。区块明暗不代表光向。"
     }
   },
   {
@@ -6062,6 +6526,14 @@
         "post": "",
         "gaze": "抬眼直视、轻张嘴。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "印花外衫滑到双臂，袖口黑边压在坐面",
+      "micro_styling_echo": "黑发与领口深边相接，粉腮接粉唇",
+      "live_moment_and_support": "屈膝在沙发上前倾，双手撑住前沿",
+      "light_physics": "近闪把脸颊提亮，沙发后方迅速落暗"
     }
   },
   {
@@ -6166,6 +6638,14 @@
         "post": "",
         "gaze": "眼朝画面右侧、指近唇。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑蕾丝领衣、深短裤",
+      "micro_styling_echo": "金边白帽、透明镜框",
+      "live_moment_and_support": "上身前倾、腰侧转、抬一指。 高位大腿上、停车线延伸。",
+      "light_physics": "顶灯匀亮灰地、面侧有柔亮。 白黑冷灰、少量金黄。 原图九区平均灰度最高在左下（155），最低在右上（74）。区块明暗不代表光向。"
     }
   },
   {
@@ -6268,6 +6748,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深灰贴身长袖、黑牛仔",
+      "micro_styling_echo": "黑长发",
+      "live_moment_and_support": "抬机正立、一手靠胯。 竖幅大腿上、主体居中。",
+      "light_physics": "前光均匀、左右边缘压暗。 灰黑与白、袖边细褶。 原图九区平均灰度最高在左上（238），最低在下中（65）。区块明暗不代表光向。"
     }
   },
   {
@@ -6369,6 +6857,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑纽扣短衣、深色牛仔",
+      "micro_styling_echo": "黑长卷发",
+      "live_moment_and_support": "一手举手机、一臂扶侧边。 竖幅头至腿上、镜像侧展。",
+      "light_physics": "右上斜日、木墙明暗二分。 暗灰棕黑、轮廓边亮。 原图九区平均灰度最高在右上（125），最低在左下（48）。区块明暗不代表光向。"
     }
   },
   {
@@ -6473,6 +6969,14 @@
         "post": "",
         "gaze": "从镜框上看镜头、唇合。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "棕色斜领拉向一侧，从指尖向腰部起斜褶",
+      "micro_styling_echo": "红框眼镜与唇色相接，黑肩带衬棕衣",
+      "live_moment_and_support": "单手撑椅，另一手捏住领边，从镜框上方抬眼",
+      "light_physics": "斜光扫过近肩和鼻梁，身后走廊沉暗"
     }
   },
   {
@@ -6577,6 +7081,14 @@
         "post": "",
         "gaze": "正视、唇收。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "棕露肩衣、黑细带、深短裤",
+      "micro_styling_echo": "红窄框眼镜",
+      "live_moment_and_support": "直坐、一手抚衣领旁发丝、一手下撑。 正面略俯大腿上、肩平铺。",
+      "light_physics": "脸和前衣明、柜暗。 暖中灰与淡棕、领口明暗清晰。 原图九区平均灰度最高在左上（222），最低在右上（48）。区块明暗不代表光向。"
     }
   },
   {
@@ -6679,6 +7191,14 @@
         "post": "整体降低饱和度",
         "gaze": "侧后回头看手机、嘴唇闭。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "米色落肩宽T与黑短裤",
+      "micro_styling_echo": "发夹和长马尾",
+      "live_moment_and_support": "一手抬机、肩背扭向镜、胯背对镜面。 镜照大腿上、过肩取景。",
+      "light_physics": "暖暗前光、背景色近。 低彩灰褐黑、发丝清楚。 原图九区平均灰度最高在中心（144），最低在左下（59）。区块明暗不代表光向。"
     }
   },
   {
@@ -6780,6 +7300,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅粉贴身背心和短裙",
+      "micro_styling_echo": "腰链、黑长直发",
+      "live_moment_and_support": "一手抬机、另一手沿裙边、胯偏一侧。 镜照从头到大腿、背景方框。",
+      "light_physics": "光从前侧来、后门暗。 灰棕淡粉、针织柔光。 原图九区平均灰度最高在下中（139），最低在右中（36）。区块明暗不代表光向。"
     }
   },
   {
@@ -6883,6 +7411,14 @@
         "post": "低饱和冷粉，肤面柔化",
         "gaze": "贴近直视、唇微张。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "灰蕾丝领上衣",
+      "micro_styling_echo": "棕黑散发、淡粉唇",
+      "live_moment_and_support": "头侧靠、发散开。 斜向大特写、裁入胸口。",
+      "light_physics": "左上白亮、脸部柔淡。 低彩灰冷粉、软化明显。 原图九区平均灰度最高在左上（238），最低在右下（49）。区块明暗不代表光向。"
     }
   },
   {
@@ -6984,6 +7520,14 @@
         "post": "黑白处理，保留布纹与皮面明暗",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "灰细纹抹胸短裙",
+      "micro_styling_echo": "黑长发",
+      "live_moment_and_support": "一手抬到头顶、另一臂下搭、腿斜靠。 膝上侧面中景、身体斜放。",
+      "light_physics": "侧光柔亮、靠背灰阶较深。 黑白灰、衣细纹与皮亮反差。 原图九区平均灰度最高在下中（139），最低在左中（54）。区块明暗不代表光向。"
     }
   },
   {
@@ -7088,6 +7632,14 @@
         "post": "",
         "gaze": "低眼看屏、唇微张。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "奶色抹肩短裙",
+      "micro_styling_echo": "黑长卷发、银指饰",
+      "live_moment_and_support": "低蹲两膝交叠、持机、另一手搭膝。 全坐姿侧向镜像。",
+      "light_physics": "窗侧柔亮、门后暗半调。 暖白黑、发卷清晰。 原图九区平均灰度最高在左下（171），最低在中心（84）。区块明暗不代表光向。"
     }
   },
   {
@@ -7188,6 +7740,14 @@
         "post": "",
         "gaze": "低眼朝屏、唇微开。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑毛边抹肩衣和长袖套",
+      "micro_styling_echo": "黑长发",
+      "live_moment_and_support": "侧扭持手机、垂手沿腿。 大腿上镜像、侧向弯线。",
+      "light_physics": "一侧暖亮、门面高亮。 黑奶白、毛边柔粗。 原图九区平均灰度最高在左下（219），最低在中心（59）。区块明暗不代表光向。"
     }
   },
   {
@@ -7294,6 +7854,14 @@
         "post": "",
         "gaze": "低看镜头、唇微启。"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深蓝宽肩衣、透袜与黑高跟",
+      "micro_styling_echo": "桃粉短卷发",
+      "live_moment_and_support": "坐低台、双膝向前、一手托脸。 极低位全身、鞋在最近。",
+      "light_physics": "灰幕渐变、袜面有长高光。 粉蓝灰、透袜与亮鞋分层。 原图九区平均灰度最高在左上（166），最低在中心（69）。区块明暗不代表光向。"
     }
   },
   {
@@ -7394,6 +7962,14 @@
         "post": "",
         "gaze": "眼微眯、手盖口边。"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "酒红长手套沿肘弯堆褶，侧腰留出三角间隔",
+      "micro_styling_echo": "手套与衣面同色，浅甲从指端挑出",
+      "live_moment_and_support": "一手撑门另一手掩笑，身体侧弯",
+      "light_physics": "暖侧光沿手臂和帘褶分层，暗门衬出指尖"
     }
   },
   {
@@ -7497,6 +8073,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "灰罗纹抹肩衣与灰短裙叠搭",
+      "micro_styling_echo": "黑长发",
+      "live_moment_and_support": "一手举机、一手卡腰后、髋侧偏。 大腿上镜照、右亮左暗。",
+      "light_physics": "窄暖光照肩腿、内侧深暗。 棕灰黑、罗纹清晰。 原图九区平均灰度最高在右上（156），最低在左中（39）。区块明暗不代表光向。"
     }
   },
   {
@@ -7601,6 +8185,14 @@
         "post": "保留暗部轻微颗粒",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色紧身修身短裙、半透黑丝袜、黑色细跟尖头高跟鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色紧身修身短裙、半透黑丝袜、黑色细跟尖头高跟鞋 手机微遮下半脸、冷艳拿捏气场",
+      "live_moment_and_support": "坐高脚椅斜身跷腿，一条长腿配高跟垂落地面，一手握机对镜 竖幅全身对镜自拍，双腿斜线拉长比例",
+      "light_physics": "暗调室内顶光压暗背景，皮肤与黑丝高光突出 冷暗真实手机直出，轻微暗光颗粒 原图九区平均灰度最高在上中（134），最低在下中（48）。区块明暗不代表光向。"
     }
   },
   {
@@ -7706,6 +8298,14 @@
         "post": "",
         "gaze": "微醺眼下粉腮红、水润微张唇、冷艳抬眼"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑细带贴近肩线，颈间深带横切浅色绒饰",
+      "micro_styling_echo": "浅色绒球接上指尖和发顶亮边",
+      "live_moment_and_support": "抬肘横过额头，张开指尖，微微偏头",
+      "light_physics": "硬光穿过指缝落在刘海，眼窝压暗而肩头亮"
     }
   },
   {
@@ -7810,6 +8410,14 @@
         "post": "保留暗部轻微颗粒",
         "gaze": "眼下微醺粉腮红、水润粉唇、懒散瞥向镜头"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色细吊带上衣",
+      "micro_styling_echo": "微卷深色长发、粉腮红与水润粉唇",
+      "live_moment_and_support": "微微侧肩回眸，指尖轻靠唇颌旁 竖幅近距自拍，肩颈与脸庞紧贴画框",
+      "light_physics": "室内弱光集中照亮面部与肩颈，背景偏暗 真实手机低光自拍质感，暗部微颗粒 原图九区平均灰度最高在左上（168），最低在中心（87）。区块明暗不代表光向。"
     }
   },
   {
@@ -7913,6 +8521,14 @@
         "post": "",
         "gaze": "垂眸看手机屏幕、冷艳姐姐感"
       }
+    },
+    "quality_tier": "S",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "白衣领口贴颈，纽扣线下摆收进高腰",
+      "micro_styling_echo": "深色颈饰与金属圆框呼应，耳形发饰抬高轮廓",
+      "live_moment_and_support": "对镜低头看屏幕，一手持机另一手垂在腿侧",
+      "light_physics": "右侧亮光打在白衣，左边头发并入暗墙"
     }
   },
   {
@@ -8017,6 +8633,14 @@
         "post": "保留暗部轻微颗粒",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色修身短上衣与超短下装、透肉黑丝袜、地面黑色乐福鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色修身短上衣与超短下装、透肉黑丝袜、地面黑色乐福鞋 手机遮面、冷暗私密氛围",
+      "live_moment_and_support": "斜倚深灰沙发将黑丝双腿高高抬起贴墙，单手握机对镜 竖幅全身对镜自拍，双腿纵向拉满画面",
+      "light_physics": "冷灰低饱和室内暗光，黑丝泛细腻光泽 暗调手机对镜直出颗粒感 原图九区平均灰度最高在右下（198），最低在上中（49）。区块明暗不代表光向。"
     }
   },
   {
@@ -8121,6 +8745,14 @@
         "post": "",
         "gaze": "对镜握机看屏幕、冷艳沉静"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深灰修身露肩短裙、深灰过膝长袜、黑色细跟鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：深灰修身露肩短裙、深灰过膝长袜、黑色细跟鞋 对镜握机看屏幕、冷艳沉静",
+      "live_moment_and_support": "坐暗色单椅微侧并腿，双手自然持机对镜 竖幅全身对镜自拍，长袜与腿线占主体",
+      "light_physics": "房间极暗、人物冷白肌肤与腿线亮出画面 低光真实手机对镜质感 原图九区平均灰度最高在左上（163），最低在右中（6）。区块明暗不代表光向。"
     }
   },
   {
@@ -8224,6 +8856,14 @@
         "post": "",
         "gaze": "单手举机对镜，眼神冷淡"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深灰紧身短裙、深灰过膝长袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：深灰紧身短裙、深灰过膝长袜 单手举机对镜，眼神冷淡",
+      "live_moment_and_support": "单手撑地俯身跪坐木地板，斜伸长袜腿线，另一手握机对镜 竖幅低位对镜自拍，腿线与腰身张力强",
+      "light_physics": "暗调室内环境光，人物受光面亮于暗背景 真实手机低光直出 原图九区平均灰度最高在左上（203），最低在右中（25）。区块明暗不代表光向。"
     }
   },
   {
@@ -8327,6 +8967,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "修身短裙、油亮透肉黑丝袜、黑色细跟高跟鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：修身短裙、油亮透肉黑丝袜、黑色细跟高跟鞋 微仰头对镜，冷艳压迫感",
+      "live_moment_and_support": "斜坐黑色靠背椅高跷双腿，黑丝高跟脚尖向前延伸 竖幅全身对镜自拍，黑丝长腿斜穿画面",
+      "light_physics": "房间整体昏暗，人物腿部与肌肤高光分明 暗光手机实拍直出质感 原图九区平均灰度最高在右下（133），最低在左上（33）。区块明暗不代表光向。"
     }
   },
   {
@@ -8428,6 +9076,14 @@
         "post": "保留暗部轻微颗粒",
         "gaze": "眼下微醺重粉腮红、迷离冷艳斜睨、水润红粉唇"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "酒红吊带上衣",
+      "micro_styling_echo": "深色碎发贴颊、眼下粉腮红和水润红粉唇",
+      "live_moment_and_support": "微偏头贴近镜头，肩颈斜出 竖幅极近前置自拍，面部与锁骨占满",
+      "light_physics": "暗底近距冷白光打亮冷白肌肤与酒红衣料 低光微颗粒手机前置直出 原图九区平均灰度最高在左中（121），最低在左上（25）。区块明暗不代表光向。"
     }
   },
   {
@@ -8532,6 +9188,14 @@
         "post": "干净的冷暗调",
         "gaze": "直视镜面冷淡不笑、水润粉唇微张"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色半高领无袖露腰针织、浅色低腰下装",
+      "micro_styling_echo": "细银项链与水润粉唇",
+      "live_moment_and_support": "单手自然握机在脸侧对镜，另一手叉腰凸显纤细腰线与饱满上围 竖幅半身对镜自拍，禁欲高领与极辣曲线强烈反差",
+      "light_physics": "冷暗室内光压暗背景，冷白肌肤与黑色紧身针织形成强反差 干净冷暗手机对镜原相机质感 原图九区平均灰度最高在左中（163），最低在中心（62）。区块明暗不代表光向。"
     }
   },
   {
@@ -8633,6 +9297,14 @@
         "post": "",
         "gaze": "眼下微醺粉腮红、冷艳回眸睨视、水润微张唇"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色露肩吊带",
+      "micro_styling_echo": "蓬松深色长卷发、眼下粉腮红",
+      "live_moment_and_support": "露肩侧身回眸，手指轻触颊侧发丝 竖幅近距前置自拍，肩颈与脸部构成视觉焦点",
+      "light_physics": "前侧室内柔亮光打亮冷白脸庞与圆润肩头，背景压暗 真实手机直出细腻肤质 原图九区平均灰度最高在右上（155），最低在左下（82）。区块明暗不代表光向。"
     }
   },
   {
@@ -8736,6 +9408,14 @@
         "post": "",
         "gaze": "垂眸看手机屏幕、冷艳疏离"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色露肩露腰修身开衩长裙、黑色细高跟凉鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色露肩露腰修身开衩长裙、黑色细高跟凉鞋 垂眸看手机屏幕、冷艳疏离",
+      "live_moment_and_support": "蹲坐镜前侧身展露腰胯与细高跟鞋跟，单手胸前握机对镜 竖幅全身对镜自拍，优雅冷艳姐姐气场",
+      "light_physics": "暗调室内环境光压暗背景，冷白肩颈与黑裙轮廓鲜明 真实微暗手机对镜直出 原图九区平均灰度最高在右上（117），最低在下中（34）。区块明暗不代表光向。"
     }
   },
   {
@@ -8839,6 +9519,14 @@
         "post": "高反差，保留清楚的亮部轮廓",
         "gaze": "眼下粉腮红、冷淡垂眸看手机屏幕"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深棕黑色深V修身上衣",
+      "micro_styling_echo": "银色锁骨链、裸粉长美甲、眼下粉腮红",
+      "live_moment_and_support": "单手握机在侧，另一手纤长美甲轻搭锁骨颈侧 竖幅半身对镜近拍，锁骨深沟与美甲成焦点",
+      "light_physics": "暗底室内光集中照亮冷白颈胸肌肤与银链高光 高反差冷暗手机直出 原图九区平均灰度最高在左中（192），最低在右下（63）。区块明暗不代表光向。"
     }
   },
   {
@@ -8938,6 +9626,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅灰粉色罗纹短连衣裙",
+      "micro_styling_echo": "细银项链",
+      "live_moment_and_support": "侧卧微仰挺出极致丰胸细腰与臀胯曲线 竖幅近距身材构图，凸显罗纹针织贴肤张力",
+      "light_physics": "暗调室内侧光照亮胸腰与罗纹肌理，背景压暗 真实手机近拍质感 原图九区平均灰度最高在左上（188），最低在上中（92）。区块明暗不代表光向。"
     }
   },
   {
@@ -9041,6 +9737,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色挂脖镂空紧身包臀短裙、同色长袖套",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色挂脖镂空紧身包臀短裙、同色长袖套 手机微遮脸侧、冷艳身材主导",
+      "live_moment_and_support": "正面微侧站立顶出极致沙漏腰臀差，单手举机对镜 竖幅大腿下对镜自拍，沙漏轮廓极具视觉冲击",
+      "light_physics": "房子暗人亮，冷白肌肤与黑色镂空短裙明暗对比极强 冷暗真实手机对镜实拍 原图九区平均灰度最高在右上（152），最低在中心（19）。区块明暗不代表光向。"
     }
   },
   {
@@ -9142,6 +9846,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "粉白蕾丝修身短裙、白色透肉长筒袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：粉白蕾丝修身短裙、白色透肉长筒袜 纯欲氛围主导",
+      "live_moment_and_support": "斜坐床沿曲腿侧身，展现腰臀与长袜腿线 竖幅近中景身材构图",
+      "light_physics": "室内柔和侧光照亮冷白肌肤与蕾丝层次 真实手机近拍质感 原图九区平均灰度最高在下中（189），最低在右上（71）。区块明暗不代表光向。"
     }
   },
   {
@@ -9239,6 +9951,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "粉白蕾丝蝴蝶结绑带修身短裙",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：粉白蕾丝蝴蝶结绑带修身短裙 轻扶领口纯欲姿态",
+      "live_moment_and_support": "跪坐沙发前微前倾，单手轻触胸前蝴蝶结带 竖幅近距身材构图",
+      "light_physics": "室内均匀柔光突出冷白肤质与立体胸腰 清透手机直出质感 原图九区平均灰度最高在右下（192），最低在左上（104）。区块明暗不代表光向。"
     }
   },
   {
@@ -9337,6 +10057,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅粉蕾丝细吊带",
+      "micro_styling_echo": "蓬松深色长卷发",
+      "live_moment_and_support": "俯卧回头曲线，长发顺背铺散衬托腰臀弧度 竖幅高位俯拍构图",
+      "light_physics": "柔和自然光打亮冷白肌肤与发丝层次 细腻手机实拍质感 原图九区平均灰度最高在下中（197），最低在中心（113）。区块明暗不代表光向。"
     }
   },
   {
@@ -9436,6 +10164,14 @@
         "post": "保留暗部轻微颗粒",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白粉镂空绑带短裙、白色透肉过膝袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白粉镂空绑带短裙、白色透肉过膝袜 俏皮微撩姿态",
+      "live_moment_and_support": "侧坐床沿抬手，挺出胸腰与白袜大腿曲线 竖幅高位微俯近景",
+      "light_physics": "暗调室内光突出冷白肌肤与粉白织物 手机直出柔和颗粒感 原图九区平均灰度最高在中心（172），最低在左上（74）。区块明暗不代表光向。"
     }
   },
   {
@@ -9541,6 +10277,14 @@
         "post": "整体偏冷、细节清晰",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑白短款修身制服风套装、黑色短裙、吊带白袜与高跟",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑白短款修身制服风套装、黑色短裙、吊带白袜与高跟 高冷抬手扶帽、御姐气场",
+      "live_moment_and_support": "站姿单手扶帽、一手握机对镜，修长腿线直立 竖幅全身对镜自拍，建筑感强",
+      "light_physics": "冷调室内顶光照亮肌肤与冷灰石材形成高级对比 清晰冷调手机实拍质感 原图九区平均灰度最高在右下（171），最低在左中（80）。区块明暗不代表光向。"
     }
   },
   {
@@ -9642,6 +10386,14 @@
         "post": "",
         "gaze": "侧身扶帽回眸"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑白修身露腰短裙套装、白色过膝袜、黑色细高跟",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑白修身露腰短裙套装、白色过膝袜、黑色细高跟 侧身扶帽回眸",
+      "live_moment_and_support": "地板侧跪坐姿，展现纤细腰身与长袜细高跟曲线 竖幅全身室内实拍",
+      "light_physics": "侧窗自然光勾勒清晰腰臀与腿部轮廓 真实手机直出质感 原图九区平均灰度最高在右中（189），最低在左下（107）。区块明暗不代表光向。"
     }
   },
   {
@@ -9742,6 +10494,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑白修身短套装、白色长袜、黑色细跟高跟鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑白修身短套装、白色长袜、黑色细跟高跟鞋 直立冷艳姿态",
+      "live_moment_and_support": "正面微侧站姿双手自然落体侧，凸显极长腿比例 竖幅全身镜前构图",
+      "light_physics": "室内侧光勾勒全身线条与高跟鞋跟 手机实拍直出质感 原图九区平均灰度最高在右下（190），最低在左下（97）。区块明暗不代表光向。"
     }
   },
   {
@@ -9841,6 +10601,14 @@
         "post": "",
         "gaze": "侧身回头微抬下颌"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑白修身短裙套装、白色长袜、细高跟鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑白修身短裙套装、白色长袜、细高跟鞋 侧身回头微抬下颌",
+      "live_moment_and_support": "双膝并拢跪坐地板，身体微前倾拉出腰臀弧线 竖幅全身构图",
+      "light_physics": "侧前方室内光照亮皮肤与黑白撞色穿搭 自然手机实拍质感 原图九区平均灰度最高在右下（173），最低在左下（104）。区块明暗不代表光向。"
     }
   },
   {
@@ -9944,6 +10712,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白色露腰长袖短裙套装与白长袖套",
+      "micro_styling_echo": "浅色发饰",
+      "live_moment_and_support": "微侧身坐姿单手持机对镜，另一手自然搭腿凸显上围与细腰 竖幅半身对镜自拍",
+      "light_physics": "房子暗人亮，暗黑座椅把冷白穿搭与肌肤衬得极亮 真实暗调手机对镜直出 原图九区平均灰度最高在下中（142），最低在右下（41）。区块明暗不代表光向。"
     }
   },
   {
@@ -10046,6 +10822,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白色紧身修身短裙、长袖套",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白色紧身修身短裙、长袖套 单手握机对镜、冷艳姿态",
+      "live_moment_and_support": "侧身跪坐地板挺胸塌腰，一手握机对镜、一手轻扶腰臀 竖幅全身对镜自拍，腰臀S型曲线突出",
+      "light_physics": "冷暗背景衬托白色紧身裙与冷白大腿 暗光手机对镜原相机质感 原图九区平均灰度最高在左下（172），最低在上中（55）。区块明暗不代表光向。"
     }
   },
   {
@@ -10147,6 +10931,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "紫黑蕾丝鱼骨束腰连体修身款、系带腰饰",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：紫黑蕾丝鱼骨束腰连体修身款、系带腰饰 低头俯拍纯欲张力",
+      "live_moment_and_support": "斜倚撑身，突出鱼骨收腰、深沟与大腿根线条 竖幅近距身材特写",
+      "light_physics": "暗调室内近光照亮冷白肌肤与深色蕾丝反差 暗光手机实拍质感 原图九区平均灰度最高在左下（148），最低在左上（46）。区块明暗不代表光向。"
     }
   },
   {
@@ -10248,6 +11040,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "豹纹拼接黑色蕾丝鱼骨束腰修身款、系带腰饰",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：豹纹拼接黑色蕾丝鱼骨束腰修身款、系带腰饰 性感野性反差氛围",
+      "live_moment_and_support": "微侧斜倚展露极致沙漏腰臀差与豹纹材质碰撞 竖幅近距身材构图",
+      "light_physics": "室内侧光压暗背景，冷白肌肤与黑金豹纹反差强烈 真实手机近拍质感 原图九区平均灰度最高在右下（187），最低在中心（71）。区块明暗不代表光向。"
     }
   },
   {
@@ -10349,6 +11149,14 @@
         "post": "",
         "gaze": "微仰冷艳直视镜头、水润唇微张"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅粉白丝缎挂脖修身短裙、丝带",
+      "micro_styling_echo": "浅金粉卷发",
+      "live_moment_and_support": "斜坐地板轻抬手臂，柔和丝缎衬出冷白肩颈与长腿 竖幅全身室内自拍氛围",
+      "light_physics": "暗底室内光集中打亮人物肤质与丝缎反光 冷暗清透手机直出质感 原图九区平均灰度最高在下中（221），最低在右上（125）。区块明暗不代表光向。"
     }
   },
   {
@@ -10447,6 +11255,14 @@
         "post": "",
         "gaze": "微俯直视、纯欲仙气反差"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅粉白丝缎挂脖短裙与丝带",
+      "micro_styling_echo": "浅色头发",
+      "live_moment_and_support": "蹲坐地板双手轻扶膝前，肩颈与大腿线条饱满 竖幅全身近距构图",
+      "light_physics": "房子暗人亮，顶部室内光照亮人物整体 细腻暗光手机直出 原图九区平均灰度最高在左中（196），最低在右上（136）。区块明暗不代表光向。"
     }
   },
   {
@@ -10551,6 +11367,14 @@
         "post": "",
         "gaze": "抬头微仰直视、冷艳反差"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑白露肩短裙与白色长袜",
+      "micro_styling_echo": "黑长直发",
+      "live_moment_and_support": "斜坐单人扶手椅曲腿搭扶手，凸显冷白腿线与腰身 竖幅高位俯拍全身构图",
+      "light_physics": "暗调室内顶光压暗四周，人物与浅灰椅面亮出画面 真实冷暗手机实拍质感 原图九区平均灰度最高在中心（186），最低在右上（105）。区块明暗不代表光向。"
     }
   },
   {
@@ -10653,6 +11477,14 @@
         "post": "",
         "gaze": "冷艳直视镜头、夜拍直闪反差"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑白毛绒边露肩修身短裙、透肉黑丝袜、细高跟鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑白毛绒边露肩修身短裙、透肉黑丝袜、细高跟鞋 冷艳直视镜头、夜拍直闪反差",
+      "live_moment_and_support": "夜色下侧蹲在地，单手撑膝、一腿斜伸展露黑丝细高跟 竖幅全身夜景直闪构图",
+      "light_physics": "纯黑背景配强机顶直闪，人物冷白肌肤与黑丝发光跳出 真实手机夜间直闪实拍质感 原图九区平均灰度最高在下中（74），最低在上中（1）。区块明暗不代表光向。"
     }
   },
   {
@@ -10748,6 +11580,14 @@
         "post": "",
         "gaze": "微仰冷艳侧睨镜头、慵懒掌控感"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色修身深V短袖包臀裙配薄透黑丝袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色修身深V短袖包臀裙配薄透黑丝袜 微仰冷艳侧睨镜头、慵懒掌控感",
+      "live_moment_and_support": "斜躺沙发靠垫，一手撑头一手持机自拍，双腿黑丝交叠伸展 对角线全身横卧构图，放大腿长与腰臀曲线",
+      "light_physics": "低照度暖黄室内光打亮脸部与黑丝反光，窗外夜色压暗 真实手机夜景自拍质感 原图九区平均灰度最高在左下（110），最低在右下（52）。区块明暗不代表光向。"
     }
   },
   {
@@ -10843,6 +11683,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑白格纹荷叶边束腰裙、白蕾丝围裙和白过膝袜",
+      "micro_styling_echo": "毛绒猫耳发箍",
+      "live_moment_and_support": "双膝跪坐毛绒垫，一手举机遮脸一手轻提双马尾发梢 正面全身对镜竖构图",
+      "light_physics": "均匀柔和的室内漫射光 高清手机对镜自拍直出 原图九区平均灰度最高在左下（186），最低在左中（127）。区块明暗不代表光向。"
     }
   },
   {
@@ -10938,6 +11786,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅黄红领结JK上衣配深黑透肉连裤袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：浅黄红领结JK上衣配深黑透肉连裤袜 手机遮脸、冷淡私密氛围",
+      "live_moment_and_support": "席地侧坐屈膝蜷腿，一手举机遮脸一手轻拎黑漆皮玛丽珍鞋 低机位竖幅对镜全身",
+      "light_physics": "卧室微暗暖顶光，压暗四周突出白皙手臂与黑丝双腿轮廓 真实夜拍手机对镜质感 原图九区平均灰度最高在右下（132），最低在右上（61）。区块明暗不代表光向。"
     }
   },
   {
@@ -11033,6 +11889,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色抹胸紧身连衣裙配透肉黑丝袜与尖头细高跟",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色抹胸紧身连衣裙配透肉黑丝袜与尖头细高跟 手机遮脸、高冷御姐气场",
+      "live_moment_and_support": "半卧黑沙发扶手，一条黑丝长腿大幅斜伸至画面左下角尖头高跟落地 高反差对角线全身对镜",
+      "light_physics": "柔和室内自然光，深色沙发与浅色地毯衬出腿部修长剪影 手机对镜实拍直出 原图九区平均灰度最高在上中（180），最低在左下（110）。区块明暗不代表光向。"
     }
   },
   {
@@ -11128,6 +11992,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑蕾丝挂脖上衣、灰色包臀短裙和黑过膝吊带袜",
+      "micro_styling_echo": "黑色兔耳发箍",
+      "live_moment_and_support": "侧坐金属细脚椅，双腿交叠斜伸露出大腿吊带袜绝对领域 门框套框全身对镜竖构图",
+      "light_physics": "卫浴间暖色暗光与镜前微光，肤色与吊带袜层次清晰 真实酒店卫浴对镜自拍质感 原图九区平均灰度最高在右下（177），最低在下中（103）。区块明暗不代表光向。"
     }
   },
   {
@@ -11222,6 +12094,14 @@
         "post": "高反差，保留清楚的亮部轮廓",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色西装短裙、黑丝袜、厚底黑皮鞋",
+      "micro_styling_echo": "黑色猫耳发箍",
+      "live_moment_and_support": "坐地将一条黑丝长腿高高斜举向左上角，另一腿屈膝收拢，单手举机自拍 强烈对角线全身对镜构图",
+      "light_physics": "柔和室内侧光，暗黑穿搭在浅背景中轮廓极锐利 手机直出高对比质感 原图九区平均灰度最高在右上（213），最低在下中（46）。区块明暗不代表光向。"
     }
   },
   {
@@ -11316,6 +12196,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色JK百褶短裙、透肉黑丝袜与黑色厚底小皮鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色JK百褶短裙、透肉黑丝袜与黑色厚底小皮鞋 不露脸、神秘撩人局部视角",
+      "live_moment_and_support": "坐姿曲腿交叠，白皙纤手在腰侧比出微倾剪刀手 主观第一视角俯拍腿部与腰臀局部特写",
+      "light_physics": "室内微暗暖光，浅景深虚化背景突出黑丝与白皙手指对比 真实手机近拍随手质感 原图九区平均灰度最高在上中（140），最低在左下（23）。区块明暗不代表光向。"
     }
   },
   {
@@ -11410,6 +12298,14 @@
         "post": "",
         "gaze": "单眼微眨、甜魅反差眼神"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "蓝金刺绣挂脖露肩贴身连体衣配袖套与高跟鞋",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：蓝金刺绣挂脖露肩贴身连体衣配袖套与高跟鞋 单眼微眨、甜魅反差眼神",
+      "live_moment_and_support": "正面低蹲双膝微开，双手轻搭腿侧展现肩颈锁骨与大腿曲线 微俯拍全身蹲姿竖构图",
+      "light_physics": "清晰柔和的室内照明 手机实拍高清晰质感 原图九区平均灰度最高在左中（148），最低在左上（88）。区块明暗不代表光向。"
     }
   },
   {
@@ -11503,6 +12399,14 @@
         "post": "",
         "gaze": "单眼微眨、近距离魅惑直视"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "蓝金挂脖露肩修身礼服配长手套",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：蓝金挂脖露肩修身礼服配长手套 单眼微眨、近距离魅惑直视",
+      "live_moment_and_support": "上半身近景，一手轻抬靠近耳侧发丝展现颈肩锁骨线条 近景半身人像竖构图",
+      "light_physics": "室内柔和正面光打亮精致脸庞与锁骨肌肤 清晰手机近拍质感 原图九区平均灰度最高在中心（134），最低在左上（35）。区块明暗不代表光向。"
     }
   },
   {
@@ -11597,6 +12501,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白短袖打结叠穿深蓝高叉紧身衣",
+      "micro_styling_echo": "毛绒猫耳发箍",
+      "live_moment_and_support": "赤脚单腿站立，另一条光洁长腿向后勾起，一手叉腰展开、一手举机对镜 正面全身对镜竖构图",
+      "light_physics": "干净明亮的室内漫射光 真实手机对镜直出 原图九区平均灰度最高在左下（226），最低在上中（153）。区块明暗不代表光向。"
     }
   },
   {
@@ -11691,6 +12603,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白短袖打结叠穿深蓝高叉紧身衣",
+      "micro_styling_echo": "毛绒猫耳发箍",
+      "live_moment_and_support": "赤脚侧跪地面，臀部微坐脚跟，上身微倾拉出腰背与大腿侧弧线 中近景全身对镜竖构图",
+      "light_physics": "均匀柔和室内光 真实手机对镜实拍 原图九区平均灰度最高在左下（217），最低在中心（126）。区块明暗不代表光向。"
     }
   },
   {
@@ -11785,6 +12705,14 @@
         "post": "",
         "gaze": "楚楚动人直视镜头、微启双唇"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅绿蕾丝刺绣吊带纱裙",
+      "micro_styling_echo": "白色花环与精灵耳饰",
+      "live_moment_and_support": "半身近景，单手轻触下颌颈侧展现锁骨与肩臂 近景半身竖构图",
+      "light_physics": "正面柔光照亮冷白肌肤与浅绿薄纱质感 细腻手机人像直出 原图九区平均灰度最高在中心（190），最低在右上（32）。区块明暗不代表光向。"
     }
   },
   {
@@ -11877,6 +12805,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅绿薄纱短裙",
+      "micro_styling_echo": "缠绕花藤",
+      "live_moment_and_support": "斜坐客厅地毯，双腿自然前伸交错露出赤脚与修长小腿 全身广角室内竖构图",
+      "light_physics": "明亮通透的室内顶光 真实手机客厅实拍 原图九区平均灰度最高在中心（194），最低在左上（135）。区块明暗不代表光向。"
     }
   },
   {
@@ -11971,6 +12907,14 @@
         "post": "保留暗部轻微颗粒",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白色红边修身短袖开衫解开胸口纽扣内搭白色细带文胸",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：白色红边修身短袖开衫解开胸口纽扣内搭白色细带文胸 手机遮脸、暗夜私密掌控感",
+      "live_moment_and_support": "正面近身对镜，一手举机一手微抬，腰身微收放大胸口与腰线反差 中近景对镜方正构图",
+      "light_physics": "低照度顶侧光精准打亮胸口、锁骨与白皙肌肤，周围环境全压暗 真实夜拍手机对镜颗粒感 原图九区平均灰度最高在中心（132），最低在左上（1）。区块明暗不代表光向。"
     }
   },
   {
@@ -12065,6 +13009,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "明黄紧身连体衣、黑色连裤袜",
+      "micro_styling_echo": "黄色长耳头饰",
+      "live_moment_and_support": "双膝微开跪坐地面，臀部轻落，展示饱满胯线与黑丝双腿 全身低机位对镜竖构图",
+      "light_physics": "暗调卫浴间顶光打亮明黄衣身与黑丝高光，暗背景反衬极强 真实手机酒店暗调对镜 原图九区平均灰度最高在左下（196），最低在右上（19）。区块明暗不代表光向。"
     }
   },
   {
@@ -12159,6 +13111,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "明黄紧身连体衣、黑丝袜与尖头细高跟",
+      "micro_styling_echo": "长耳头饰",
+      "live_moment_and_support": "侧蹲曲膝，一条黑丝长腿前探高跟点地，勾勒修长小腿与腰臀折角 全身对镜竖构图",
+      "light_physics": "暗调室内顶光突出人物明黄轮廓与黑丝光泽 真实手机暗光对镜直出 原图九区平均灰度最高在左下（187），最低在右上（27）。区块明暗不代表光向。"
     }
   },
   {
@@ -12254,6 +13214,14 @@
         "post": "黑白处理",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色蕾丝露腰女仆内搭、白色蕾丝荷叶围裙与过膝黑丝袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色蕾丝露腰女仆内搭、白色蕾丝荷叶围裙与过膝黑丝袜 手机遮脸、高反差冷艳纯欲",
+      "live_moment_and_support": "双膝跪坐毛绒地毯，挺胸收腰展现极细腰线与胸胯对比 方正中全身对镜黑白构图",
+      "light_physics": "高反差黑白光影强化肌肤明度与黑丝蕾丝层次 黑白手机对镜实拍质感 原图九区平均灰度最高在左上（181），最低在右下（88）。区块明暗不代表光向。"
     }
   },
   {
@@ -12349,6 +13317,14 @@
         "post": "",
         "gaze": "微吐粉舌、挑逗魅惑局部脸部"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色丝绒露肩镂空连衣裙与白领",
+      "micro_styling_echo": "银色十字架颈链",
+      "live_moment_and_support": "俯拍第一视角贴身自拍，强调饱满胸线、纤腰与侧臀反光曲线 极近距离俯拍半身竖构图",
+      "light_physics": "暖暗室内侧光在黑丝绒与冷白肌肤上打出丝滑高光 真实手机近距离俯拍质感 原图九区平均灰度最高在左中（176），最低在右中（37）。区块明暗不代表光向。"
     }
   },
   {
@@ -12443,6 +13419,14 @@
         "post": "",
         "gaze": "水润大眼仰望镜头、无辜又危险的反差眼神"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色丝绒一字肩紧身裙与白色立领",
+      "micro_styling_echo": "银十字架",
+      "live_moment_and_support": "侧身微俯高角度前置自拍，露出白皙香肩锁骨与精致全脸 贴脸近景前置自拍竖构图",
+      "light_physics": "柔和自然室内光打亮眼眸与冷白肌肤 高颜值手机前置自拍直出 原图九区平均灰度最高在左上（169），最低在左下（40）。区块明暗不代表光向。"
     }
   },
   {
@@ -12538,6 +13522,14 @@
         "post": "",
         "gaze": "清冷迷离直视镜头、纤指轻捏细棒抵唇"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅紫白蕾丝吊带上衣",
+      "micro_styling_echo": "粉白毛绒猫耳发箍和微卷长发",
+      "live_moment_and_support": "正面贴脸近景，手部轻抵下唇制造强烈视觉锚点与锁骨留白 近景特写前置自拍",
+      "light_physics": "柔和暖白室内光，肌肤通透水润 高清手机前置自拍质感 原图九区平均灰度最高在下中（173），最低在右中（82）。区块明暗不代表光向。"
     }
   },
   {
@@ -12632,6 +13624,14 @@
         "post": "",
         "gaze": "微侧冷拽低眸看镜、辣妹掌控感"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "烟灰紫一字肩超短露腰长袖配翻腰撕边低腰牛仔短裤",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：烟灰紫一字肩超短露腰长袖配翻腰撕边低腰牛仔短裤 微侧冷拽低眸看镜、辣妹掌控感",
+      "live_moment_and_support": "微侧身顶胯展露纤细马甲线与盆骨线条，单手持机 中全身生活感对镜竖构图",
+      "light_physics": "自然生活室内光，真实不造作 真实手机日常对镜直出 原图九区平均灰度最高在左上（174），最低在中心（76）。区块明暗不代表光向。"
     }
   },
   {
@@ -12725,6 +13725,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "酒红色挂脖一字肩带袖套修身针织高开叉连衣裙",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：酒红色挂脖一字肩带袖套修身针织高开叉连衣裙 不露全脸、成熟魅惑氛围",
+      "live_moment_and_support": "站姿双臂轻环胸下，侧胯微顶，高开叉裙摆自然露出修长白皙大腿 中全身日常竖构图",
+      "light_physics": "柔和室内自然光，酒红针织衬托冷白肌肤 真实生活感手机实拍 原图九区平均灰度最高在右上（168），最低在中心（34）。区块明暗不代表光向。"
     }
   },
   {
@@ -12820,6 +13828,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色修身立领短夹克、黑色系带抹胸短上衣与深色低腰紧身长裤",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色修身立领短夹克、黑色系带抹胸短上衣与深色低腰紧身长裤 手机遮脸、高冷暗黑御姐感",
+      "live_moment_and_support": "单手扶门框、单手举机，腰部大幅扭转挺胸顶胯秀出极窄细腰与长腿比例 全身暗调过道对镜竖构图",
+      "light_physics": "侧后方微弱室内光勾勒冷白腰腹与黑色皮质反光，暗部深沉 真实手机暗光对镜直出 原图九区平均灰度最高在右上（125），最低在左下（48）。区块明暗不代表光向。"
     }
   },
   {
@@ -12917,6 +13933,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色漆皮抹胸连体衣、白过膝丝袜与白手套",
+      "micro_styling_echo": "兔耳头饰",
+      "live_moment_and_support": "站姿挺胸收腰微侧顶胯，清晰呈现漆皮反光胸腰臀与白丝绝对领域 正面与侧身全身对镜",
+      "light_physics": "明亮柔和的室内自然光，漆皮高光与白丝质感分明 高清手机对镜实拍 原图九区平均灰度最高在上中（188），最低在右中（105）。区块明暗不代表光向。"
     }
   },
   {
@@ -13010,6 +14034,14 @@
         "post": "",
         "gaze": "半眯微醺迷离眼神、纤手轻掩唇边"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅薄荷绿抹胸上衣",
+      "micro_styling_echo": "长美甲与自然微乱的黑长发",
+      "live_moment_and_support": "近距离微仰前置自拍，长美甲手指轻触鼻尖唇边勾起暧昧情绪 贴脸近景方正自拍",
+      "light_physics": "柔和自然侧光勾勒冷白肩颈与精致五官 真实手机前置自拍直出 原图九区平均灰度最高在左上（219），最低在中心（101）。区块明暗不代表光向。"
     }
   },
   {
@@ -13104,6 +14136,14 @@
         "post": "",
         "gaze": "低眸侧脸清冷贵气、不看镜头的高级疏离感"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "浅香槟色丝缎吊带短裙外搭蓬松米白皮草披肩",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：浅香槟色丝缎吊带短裙外搭蓬松米白皮草披肩 低眸侧脸清冷贵气、不看镜头的高级疏离感",
+      "live_moment_and_support": "斜坐窗边沙发，皮草半滑露肩，双腿微曲露出一截修长白皙大腿 中全身暗夜窗景竖构图",
+      "light_physics": "低照度暗夜氛围光打亮锁骨、皮草绒毛与腿部肌肤，窗外灯火璀璨 暗夜手机质感实拍 原图九区平均灰度最高在下中（146），最低在上中（28）。区块明暗不代表光向。"
     }
   },
   {
@@ -13198,6 +14238,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色露肩长袖褶皱紧身超短包臀裙",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色露肩长袖褶皱紧身超短包臀裙 手机遮脸、高冷千金御姐气场",
+      "live_moment_and_support": "正面微顶胯站姿，一手举机一手自然垂落，极致凸显蚂蚁腰、饱满胯线与笔直双腿 中全身对镜竖构图",
+      "light_physics": "高级室内暖暗顶光，肤色白皙通透、黑裙收身轮廓利落 高清手机对镜自拍直出 原图九区平均灰度最高在左下（150），最低在中心（58）。区块明暗不代表光向。"
     }
   },
   {
@@ -13292,6 +14340,14 @@
         "post": "保留暗部轻微颗粒",
         "gaze": "歪头轻笑/慵懒媚眼、温婉又勾人的姐姐感"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "奶白大V领露肩坑条针织裙",
+      "micro_styling_echo": "慵懒低盘发",
+      "live_moment_and_support": "一手轻撩耳侧发丝、一手轻环腰腹，侧身拉出丰腴腰臀S曲线 中全身暗调竖构图",
+      "light_physics": "暗夜低照度冷暖柔光精准打亮锁骨与奶白紧身针织起伏，四周沉暗 暗光微颗粒手机实拍质感 原图九区平均灰度最高在中心（189），最低在左上（25）。区块明暗不代表光向。"
     }
   },
   {
@@ -13387,6 +14443,14 @@
         "post": "",
         "gaze": "清冷帅气直视镜头"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色镂空短上衣与黑手套",
+      "micro_styling_echo": "战术腰包与猫耳耳机",
+      "live_moment_and_support": "侧身微拧腰展示纤细腰腹与机能绑带层次，单手抬起做手势 中全身竖构图",
+      "light_physics": "柔和室内自然光，黑色机能绑带与冷白腰腹形成强对比 清晰手机室内实拍 原图九区平均灰度最高在右下（173），最低在中心（55）。区块明暗不代表光向。"
     }
   },
   {
@@ -13481,6 +14545,14 @@
         "post": "保留暗部轻微颗粒",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "粉白色低胸蕾丝紧身吊带超短蓬蓬裙",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：粉白色低胸蕾丝紧身吊带超短蓬蓬裙 手机遮半脸、暗夜纯欲侧颜",
+      "live_moment_and_support": "侧身回眸对镜，大幅塌腰挺胸翘臀，清晰勾勒侧面S曲线与纤薄肩背 中全身暗调侧身对镜竖构图",
+      "light_physics": "极低照度暗室微光勾勒暖白肌肤与浅粉蕾丝轮廓 真实手机暗光对镜颗粒感 原图九区平均灰度最高在下中（93），最低在左中（22）。区块明暗不代表光向。"
     }
   },
   {
@@ -13575,6 +14647,14 @@
         "post": "",
         "gaze": "清冷直视镜头、微启红唇"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白色修身短袖衬衫、黑色高腰紧身裙",
+      "micro_styling_echo": "黑色猫耳发箍",
+      "live_moment_and_support": "正面微倾上半身，紧身白衬衫勒出极致立体胸型与细腰反差 中近景半身竖构图",
+      "light_physics": "清晰室内顶光打亮白衬衫起伏与冷白肤质 真实手机实拍质感 原图九区平均灰度最高在中心（178），最低在右下（111）。区块明暗不代表光向。"
     }
   },
   {
@@ -13669,6 +14749,14 @@
         "post": "",
         "gaze": "冷淡迷离直视镜头"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "纯白极修身长袖挂脖露肩紧身连衣裙",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：纯白极修身长袖挂脖露肩紧身连衣裙 冷淡迷离直视镜头",
+      "live_moment_and_support": "坐姿一手高高抬过头顶轻撩发丝，顺势拉起上身极度凸显饱满胸线与腰身 中近景半身竖构图",
+      "light_physics": "柔和室内自然光，纯白紧身衣与深灰沙发对比清晰 真实手机室内实拍 原图九区平均灰度最高在下中（181），最低在左下（137）。区块明暗不代表光向。"
     }
   },
   {
@@ -13764,6 +14852,14 @@
         "post": "",
         "gaze": "冷艳撩人直视镜头、微抬下巴"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色胸口大镂空修身长袖、金属扣皮带与破洞黑丝打底",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色胸口大镂空修身长袖、金属扣皮带与破洞黑丝打底 冷艳撩人直视镜头、微抬下巴",
+      "live_moment_and_support": "高坐姿侧身面向镜头，完整呈现胸口镂空饱满弧线与破洞黑丝大腿 中近景坐姿竖构图",
+      "light_physics": "室内柔和侧光突出胸口冷白肌肤与黑色衣料反差 真实手机室内实拍 原图九区平均灰度最高在左下（172），最低在下中（92）。区块明暗不代表光向。"
     }
   },
   {
@@ -13859,6 +14955,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色白毛边一字肩短裙、黑过膝袜",
+      "micro_styling_echo": "带毛绒挂件的手提包",
+      "live_moment_and_support": "正面立定微顶胯，一手举机一手挎包，衬出冷白香肩、细腰与过膝袜大腿留白 中全身暗调对镜竖构图",
+      "light_physics": "昏暗过道暖光聚焦白毛边与冷白锁骨大腿，背景深沉压暗 真实手机暗光对镜直出 原图九区平均灰度最高在右上（95），最低在左下（26）。区块明暗不代表光向。"
     }
   },
   {
@@ -13954,6 +15058,14 @@
         "post": "",
         "gaze": "冷淡疏离微启红唇、暗黑娃娃感"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑蕾丝刺绣高领连衣裙与长袖露指手套",
+      "micro_styling_echo": "黑蕾丝头饰",
+      "live_moment_and_support": "一手高抬轻靠耳侧，一手自然垂落，紧身剪裁勾勒丰满上围与极细腰身 中近景半身竖构图",
+      "light_physics": "暗调室内正面柔光将冷白脸庞从全黑穿搭与暗背景中极致跳出 高清暗调手机人像质感 原图九区平均灰度最高在右上（137），最低在下中（16）。区块明暗不代表光向。"
     }
   },
   {
@@ -14048,6 +15160,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "灰白细条纹超收腰低扣衬衫、深灰百褶超短裙与黑色过膝袜",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：灰白细条纹超收腰低扣衬衫、深灰百褶超短裙与黑色过膝袜 手机遮半脸、禁欲御姐学院反差",
+      "live_moment_and_support": "站姿单手举机、微侧顶胯，把极致收腰版型、百褶短裙与过膝袜大腿线条拉满 中全身对镜竖构图",
+      "light_physics": "柔和室内自然光，冷白大腿与深灰穿搭层次利落 真实手机对镜自拍直出 原图九区平均灰度最高在右上（166），最低在下中（56）。区块明暗不代表光向。"
     }
   },
   {
@@ -14143,6 +15263,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑毛绒边连帽短外套、黑短上衣、镂空短裤与腿环黑袜",
+      "micro_styling_echo": "猫耳口罩",
+      "live_moment_and_support": "站姿双手握拳抬至胸侧作猫爪状，展示细腰与超短裤腿环大腿留白 中全身室内竖构图",
+      "light_physics": "柔和日常客厅室内光 真实手机客厅实拍直出 原图九区平均灰度最高在右上（158），最低在下中（57）。区块明暗不代表光向。"
     }
   },
   {
@@ -14238,6 +15366,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色短款机车皮衣、浅灰紧身短款露脐背心与深蓝修身低腰长裤",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色短款机车皮衣、浅灰紧身短款露脐背心与深蓝修身低腰长裤 手机遮脸、高冷飒爽御姐范",
+      "live_moment_and_support": "一手扶门框一手举机，腰部自然侧拧顶胯展现纤细裸腰与修长腿部比例 全身暗调过道对镜竖构图",
+      "light_physics": "门外侧光勾勒皮衣质感与白皙腰腹，过道暗部自然沉下 真实手机暗光对镜直出 原图九区平均灰度最高在左中（126），最低在下中（36）。区块明暗不代表光向。"
     }
   },
   {
@@ -14332,6 +15468,14 @@
         "post": "",
         "gaze": "微仰冷艳侧望镜头、不羁辣妹气场"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色前襟割破镂空超短T恤、低腰做旧金属扣牛仔裤",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：黑色前襟割破镂空超短T恤、低腰做旧金属扣牛仔裤 微仰冷艳侧望镜头、不羁辣妹气场",
+      "live_moment_and_support": "一手轻撩耳后发丝、侧身挺胸收腹展现镂空胸口隐约肌肤与细腰 中近景半身竖构图",
+      "light_physics": "微暗室内侧光打亮冷白肌肤与牛仔纹理 真实手机室内实拍质感 原图九区平均灰度最高在右上（99），最低在下中（42）。区块明暗不代表光向。"
     }
   },
   {
@@ -14427,6 +15571,14 @@
         "post": "",
         "gaze": "甜酷单眼微眨、手机举在胸侧"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "白毛绒短针织、高叉细带内搭",
+      "micro_styling_echo": "黑色贝雷帽",
+      "live_moment_and_support": "一手高举轻扶帽檐、一手持粉壳手机自拍，完整露出白皙细腰与高叉细带胯线 中近景对镜竖构图",
+      "light_physics": "暖调室内顶光，白色毛绒针织柔和显白 真实手机试衣间对镜直出 原图九区平均灰度最高在左上（196），最低在上中（114）。区块明暗不代表光向。"
     }
   },
   {
@@ -14522,6 +15674,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深灰褶皱紧身露脐短上衣与超短包臀裙、蓬松灰白皮草大衣半披、透肉黑丝与过膝靴",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：深灰褶皱紧身露脐短上衣与超短包臀裙、蓬松灰白皮草大衣半披、透肉黑丝与过膝靴 不露全脸、顶级暗夜御姐气场",
+      "live_moment_and_support": "站姿大幅顶胯S曲线，皮草半披滑落双臂，凸显极致沙漏腰臀比与黑丝长腿 中全身暗调对镜竖构图",
+      "light_physics": "低照度冷灰暗光精准打亮皮草绒毛与紧身褶皱起伏 真实手机暗光直出质感 原图九区平均灰度最高在右下（135），最低在中心（56）。区块明暗不代表光向。"
     }
   },
   {
@@ -14617,6 +15777,14 @@
         "post": "",
         "gaze": ""
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "深酒红色暗纹蕾丝一字肩长袖超短包臀连衣裙",
+      "micro_styling_echo": "复看造型与表情的呼应，未见配饰不补写：深酒红色暗纹蕾丝一字肩长袖超短包臀连衣裙 不露全脸、极简私密熟女氛围",
+      "live_moment_and_support": "正面立定微收腰顶胯，一手轻抬抚发，把极致沙漏腰臀比与冷白大腿直线呈现 中全身暗调卧室竖构图",
+      "light_physics": "柔和微暗室内光，深酒红蕾丝极度衬托冷白锁骨与修长双腿 真实手机卧室实拍直出 原图九区平均灰度最高在左下（189），最低在中心（29）。区块明暗不代表光向。"
     }
   },
   {
@@ -14711,6 +15879,14 @@
         "post": "",
         "gaze": "冷艳勾人直视镜头、红唇轻咬/微触指尖"
       }
+    },
+    "quality_tier": "B",
+    "craft_source": "prior-facets-unverified",
+    "craft_dna": {
+      "cut_and_wear_tension": "黑色微闪亮片抹胸上衣",
+      "micro_styling_echo": "黑色颈链、黑长卷发、长美甲和红唇",
+      "live_moment_and_support": "侧身回眸贴脸近景，长美甲手指轻抵红唇边，露出冷白香肩锁骨 贴脸近景前置自拍竖构图",
+      "light_physics": "微暗室内正面暖光打亮冷白肌肤、清透眼眸与抹胸细闪 高颜值手机前置自拍直出 原图九区平均灰度最高在右下（150），最低在上中（79）。区块明暗不代表光向。"
     }
   }
 ]

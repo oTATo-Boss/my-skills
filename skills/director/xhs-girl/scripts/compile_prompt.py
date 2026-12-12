@@ -1,0 +1,515 @@
+"""Local-only reference sessions. Keep this module identical in the three standalone packages."""
+
+import argparse
+import hashlib
+from difflib import SequenceMatcher
+import json
+from pathlib import Path
+import random
+import re
+import secrets
+import subprocess
+import sys
+import tempfile
+
+import history_memory
+
+ROOT = Path(__file__).resolve().parents[1]
+DY = ROOT.name == "dy-girl"
+X = ROOT.name == "x-girl"
+if DY:
+    import pick_refs as selector
+else:
+    import draw_refs as selector
+
+MANIFEST = next((ROOT / "assets").glob("*/manifest.json"))
+ROLES = selector.GROUP_FACETS
+SLOTS = ("opening", "pose", "wear", "styling", "expression", "light", "background")
+
+
+def check(cond, message):
+    if not cond:
+        raise ValueError(message)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(p):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def create(p, data):
+    with p.open("x", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def library():
+    return {r["id"]: r for r in read(MANIFEST)}
+
+
+def eligible(row, role):
+    if DY:
+        return all(selector.observation(row, k) for k in ROLES[role])
+    return row["quality_tier"] == "S" or (
+        row["visual"]["facets"][ROLES[role]]["evidence"] == "observed"
+        and (not X or row["mode"] == "露点")
+    )
+
+
+def draw(folder, args):
+    folder.mkdir(exist_ok=True, parents=True)
+    session = folder / ".reference-session"
+    check(not session.exists(), "已有会话，请沿用本次抽图回执")
+    check(
+        not any((folder / n).exists() for n in ("抽图.json", "观察.json", "设计卡.json")),
+        "已有任务文件，禁止覆盖",
+    )
+    rows = library()
+    rng = random.Random(args.seed)
+    recent = (
+        set(history_memory.recent_excluded_refs(last=args.avoid_recent)) if args.avoid_recent else set()
+    )
+    recent_vibes = (
+        {
+            v.casefold()
+            for e in history_memory.recent_entries(limit=args.avoid_recent)
+            for v in e.get("vibes", [])
+        }
+        if args.avoid_recent
+        else set()
+    )
+    selected = []
+    for role in ROLES:
+        # Six equal contributions on Douyin. For the other libraries four
+        # complete frames cover scene, expression, camera and key light.
+        use_s = role in ("场景与环境", "场景参考", "表情参考", "构图参考", "光影参考")
+        pool = [
+            r
+            for k, r in rows.items()
+            if k not in selected
+            and k not in args.exclude
+            and (DY and not use_s or (r["quality_tier"] == "S") == use_s)
+            and eligible(r, role)
+        ]
+        check(pool, f"{role} 没有合格且不重复的候选，检查排除范围和图库")
+
+        def score(r):
+            return (
+                r["id"] not in recent,
+                selector.matches_editorial(r, args.vibe, args.hook, args.palette),
+                selector.query_score(r, args.query.split()),
+                not selector.has_overused_vibe(r, recent_vibes),
+                rng.random(),
+            )
+
+        selected.append(max(pool, key=score)["id"])
+    for rid in selected:
+        src = ROOT / rows[rid]["file"]
+        check(
+            src.is_file() and digest(src.read_bytes()) == rows[rid]["visual"]["review"]["image_sha256"],
+            f"缺少或已更改 {rid} 原图",
+        )
+    session.mkdir(mode=0o700)
+    refs = []
+    for role, rid in zip(ROLES, selected):
+        src = ROOT / rows[rid]["file"]
+        link = session / (rid + src.suffix)
+        link.symlink_to(src)
+        refs.append(dict(id=rid, role=role, file=str(link)))
+    receipt = dict(
+        session_token=secrets.token_hex(24),
+        skill=ROOT.name,
+        mode=args.mode,
+        engine=args.engine,
+        references=refs,
+    )
+    create(folder / "抽图.json", receipt)
+    create(
+        session / "draw.json",
+        dict(
+            path=str(folder),
+            manifest=digest(MANIFEST.read_bytes()),
+            receipt=digest((folder / "抽图.json").read_bytes()),
+        ),
+    )
+    notes = {"observations": dict.fromkeys(selected, "")}
+    if not DY:
+        notes.update(hero_ref="", support_refs=[])
+    create(folder / "观察.json", notes)
+    return receipt
+
+
+def verify_draw(folder):
+    state = read(folder / ".reference-session/draw.json")
+    check(
+        state["path"] == str(folder)
+        and state["manifest"] == digest(MANIFEST.read_bytes())
+        and state["receipt"] == digest((folder / "抽图.json").read_bytes()),
+        "抽图会话、图库或回执已改变",
+    )
+    receipt = read(folder / "抽图.json")
+    rows = library()
+    refs = receipt["references"]
+    ids = [r["id"] for r in refs]
+    check(
+        receipt["skill"] == ROOT.name
+        and len(set(ids)) == len(ROLES)
+        and [r["role"] for r in refs] == list(ROLES),
+        "会话不属于本包或缺图",
+    )
+    for ref in refs:
+        row = rows[ref["id"]]
+        src = ROOT / row["file"]
+        check(
+            Path(ref["file"]).resolve() == src.resolve()
+            and digest(src.read_bytes()) == row["visual"]["review"]["image_sha256"],
+            "参考原图不匹配",
+        )
+    return receipt, ids, rows
+
+
+def unlock(folder):
+    receipt, ids, rows = verify_draw(folder)
+    notes = read(folder / "观察.json")
+    obs = notes["observations"]
+    check(set(obs) == set(ids), "观察记录必须与本次抽图完全一致")
+    seen = set()
+    for k in ids:
+        val = obs[k]
+        check(isinstance(val, str), f"{k} 缺少观察")
+        detail = "".join(re.findall(r"[\u4e00-\u9fff]", val))
+        check(
+            len(detail) >= 12
+            and len(set(detail)) >= 9
+            and all(SequenceMatcher(None, detail, old).ratio() < 0.86 for old in seen)
+            and not re.search("待填|占位|待观察|未看|未打开|待补", val),
+            f"{k} 需独立写清可见细节和位置",
+        )
+        seen.add(detail)
+    video = receipt["mode"] == "video"
+    shot = dict(
+        id="V01" if video else "P01",
+        hook="",
+        framing_angle="",
+        quote_in_prompt="",
+        slots=dict.fromkeys(SLOTS, ""),
+    )
+    plan = dict(
+        session_token=receipt["session_token"],
+        unlock_token=secrets.token_hex(24),
+        mode=receipt["mode"],
+        engine=receipt["engine"],
+        candidates_opened=ids,
+        vibe="",
+        palette_4layer="",
+        lighting_recipe="",
+        shots=[shot],
+    )
+    if DY:
+        chosen = ids
+        if not video:
+            plan["shooting_mode"] = ""
+        plan["alluring_intent"] = ""
+        plan["contributions"] = [
+            dict(id=i, role=role, observed=obs[i], quote_in_prompt="") for role, i in zip(ROLES, ids)
+        ]
+        shot["pose_camera"] = dict(ref=ids[4], pose_quote="", camera_quote="")
+    else:
+        hero, supports = notes["hero_ref"], notes["support_refs"]
+        check(hero in ids and rows[hero]["quality_tier"] == "S", "主参考须为本轮 S 级，保留观察并另选")
+        check(
+            isinstance(supports, list)
+            and len(set(supports)) == len(supports) == 2
+            and all(k in ids and k != hero for k in supports),
+            "选两张不同的本轮副参考",
+        )
+        chosen = [hero, *supports]
+        plan.update(
+            hero_ref=hero,
+            hero_soul="",
+            hero_quote="",
+            support_refs=[dict(id=k, borrowed_micro_detail="", quote_in_prompt="") for k in supports],
+        )
+        if X:
+            plan["tier"] = ""
+    result = {"craft_dna": {}}
+    for k in chosen:
+        row = rows[k]
+        dna = row["craft_dna"].copy()
+        if not DY and k != chosen[0]:
+            dna.pop("light_physics")
+        result["craft_dna"][k] = {"source": row["craft_source"], "details": dna}
+    if DY and video:
+        output = subprocess.check_output(
+            [sys.executable, str(ROOT / "scripts/pick_video_plan.py"), "--refs", "0"]
+        )
+        result["motion"] = json.loads(output)["candid_video_plan_candidates"]
+    if X:
+        recent = [e.get("tier") for e in history_memory.recent_entries(limit=3)]
+        result["suggested_tiers"] = [t for t in "发卖要" if t not in recent[:1]]
+    check(not (folder / "设计卡.json").exists(), "禁止覆盖已有设计卡")
+    create(
+        folder / ".reference-session/unlock.json",
+        dict(
+            token=plan["unlock_token"],
+            session=plan["session_token"],
+            chosen=chosen,
+            observations=digest((folder / "观察.json").read_bytes()),
+        ),
+    )
+    create(folder / "设计卡.json", plan)
+    create(folder / ".reference-session/details.json", result)
+    return result
+
+
+def rendered(shot, mode, engine):
+    slots = shot["slots"]
+    check(set(slots) == set(SLOTS), "七槽不全或多出未知字段")
+    for key in SLOTS:
+        value = slots[key]
+        check(
+            isinstance(value, str)
+            and len(re.sub(r"\s+", "", value)) >= 6
+            and not re.search(r"待填|占位|TODO|待补", value),
+            f"{key} 需写清画面",
+        )
+    wear = slots["wear"]
+    check(
+        re.search("扣|开|叠|敞|滑|卷|挽|系|松|斜|收|垂|掖|扎|翻|束|拉|贴|堆|落|搭|压", wear)
+        and re.search("褶|边|肩|腰|口|领|弧|勒|缝|纹|紧绷|折痕|衣摆|袖", wear),
+        "wear 需同时写穿法和受力边界，例如卷起袖口，肘弯堆起斜褶",
+    )
+    cues = re.findall(
+        "耳[钉环坠饰夹]|项链|发[夹带饰箍]|戒指|指环|手[链镯表]|腕[表带]|眼镜|腰带|领针|吊坠|美甲|甲面|唇|眼[影线尾]|腮红|眉|睫毛|雀斑|泪痣|丝巾|帽檐|胸针|鼻梁",
+        slots["styling"],
+    )
+    check(len(set(cues)) >= 2, "styling 需两处不同妆面或配饰呼应")
+    check(
+        re.search("撑|靠|倚|支|坐|站|蹲|跪|躺|卧|踩|踏|重心|压|扶|抵|落脚|贴", slots["pose"]),
+        "pose 需写清支点或重心",
+    )
+    check(
+        re.search("视|看|望|眼|眸|目光|遮脸|裁|画外|下巴|不露脸", slots["expression"]),
+        "expression 缺视线或裁切",
+    )
+    check(
+        re.search("窗|左|右|顶|侧|正面|后方|斜|逆|直闪", slots["light"])
+        and re.search("亮|暗|影|高光|反光|明暗", slots["light"]),
+        "light 需光向与明暗落点",
+    )
+    if mode == "image":
+        front = slots["opening"]
+        check(
+            not re.search(r"求回一句|交易感|调子句|给一半收一半|清透轻美颜", "".join(slots.values())),
+            "请把心理标签和滤镜名称改成视线、手部支点、材质与光线落点",
+        )
+        check(
+            len(front) <= 120
+            and all(
+                re.search(p, front)
+                for p in (
+                    r"竖|横|方幅|\d[:：]\d",
+                    "近|远|中景|全身|半身|特写",
+                    "仰|俯|平视|平拍|机位|侧拍|顶拍",
+                    "身份|五官|脸型|同一人|面容",
+                    "坐|撑|倚|靠|转|倾|抬|侧身|站|躺|蹲|回头|低头|屈|伏|弯",
+                    "领|肩带|袖|衣|裙|扣|腰带|褶|外套",
+                    "光|闪|影",
+                    "亮|暗|影|明暗",
+                )
+            ),
+            "opening 前120字内写齐画幅、距离、俯仰、身份、姿态、穿法和光比",
+        )
+        if DY:
+            check(re.search("9[:：]16", front), "抖音须9:16")
+    text = "".join(slots[k].strip() for k in SLOTS)
+
+    def units(s):
+        return len(re.findall(r"[\u4e00-\u9fff]|[A-Za-z][A-Za-z'\\/-]*", s))
+
+    check(units(slots["background"]) >= 4, "背景需可读的空间锚点")
+    check(100 * units(slots["background"]) <= 18 * units(text), "背景超过18%字数限额")
+    if mode == "image":
+        lo, hi = (700, 800) if DY else (240, 380 if engine == "qwen" else 750)
+        check(lo <= units(text) <= hi, f"正文 {units(text)} 字，要求 {lo}–{hi}")
+        if engine == "qwen":
+            check(
+                "<image1>" in slots["opening"]
+                and not re.search(r"图\s*\d|<image(?!(?:[1-9]|10)>)", text),
+                "Qwen 首段用 <image1> 绑定角色资料",
+            )
+    else:
+        if shot.get("video_prompt"):
+            text = shot["video_prompt"]
+            check(
+                isinstance(text, str) and all(value.strip() in text for value in slots.values()),
+                "视频原文必须兑现七槽原句",
+            )
+        check(re.search(r"\d+\s*[—–\-~至到]\s*\d+", text), "视频缺时间轴")
+    return text
+
+
+def build(folder, plan):
+    receipt, ids, rows = verify_draw(folder)
+    lock = read(folder / ".reference-session/unlock.json")
+    check(
+        plan.get("unlock_token") == lock["token"]
+        and plan.get("session_token") == lock["session"] == receipt["session_token"],
+        "unlock_token 与会话不匹配",
+    )
+    check(
+        plan["candidates_opened"] == ids
+        and plan["engine"] == receipt["engine"]
+        and plan["mode"] == receipt["mode"],
+        "抽图顺序、引擎或媒介被更改",
+    )
+    check(lock["observations"] == digest((folder / "观察.json").read_bytes()), "解锁后观察被改动")
+    if DY:
+        contributions = plan["contributions"]
+        obs = read(folder / "观察.json")["observations"]
+        check(
+            [row["id"] for row in contributions] == ids
+            and all(row["observed"] == obs[row["id"]] for row in contributions),
+            "六图观察被替换",
+        )
+        quotes = [row["quote_in_prompt"] for row in contributions]
+    else:
+        check(
+            [plan["hero_ref"]] + [r["id"] for r in plan["support_refs"]] == lock["chosen"],
+            "主副参考与解锁记录不一致",
+        )
+        quotes = [plan["hero_quote"]] + [r["quote_in_prompt"] for r in plan["support_refs"]]
+    result = {}
+    for n, shot in enumerate(plan["shots"], 1):
+        key = ("P" if plan["mode"] == "image" else "V") + f"{n:02}"
+        check(shot["id"] == key, f"按顺序填写镜号 {key}")
+        if DY and plan["mode"] == "image":
+            method = plan.get("shooting_mode", "")
+            check(
+                method in ("前置自拍", "对镜自拍", "他拍", "固定支架", "后置自拍")
+                and method in shot["slots"]["opening"],
+                "组内每张首段都须兑现同一个 shooting_mode",
+            )
+        result[key + ".txt"] = rendered(shot, plan["mode"], plan["engine"])
+    check(
+        result
+        and len(set(quotes)) == len(quotes)
+        and all(
+            isinstance(q, str) and len(q.strip()) >= 6 and any(q in text for text in result.values())
+            for q in quotes
+        ),
+        "每张入选图须有独立的至少六字原句，且实际写入提示词",
+    )
+    return result
+
+
+def strict_check(plan_path, texts, mode, draw_path=None, attachments=()):
+    try:
+        p = Path(plan_path).resolve()
+        plan = read(p)
+        expected = build(p.parent, plan)
+        check(plan["mode"] == mode, "媒介不匹配")
+        if plan["engine"] == "qwen" and mode == "image":
+            wanted = set(range(1, len(attachments) + 1))
+            check(
+                wanted
+                and all(
+                    {int(i) for i in re.findall(r"<image(\d+)>", text)} == wanted
+                    for text in expected.values()
+                ),
+                "Qwen 角色附件与 <imageN> 引用不一致",
+            )
+        if DY:
+            check(
+                draw_path and Path(draw_path).resolve() == p.parent / "抽图.json", "须使用本轮抽图回执"
+            )
+        check(
+            [(Path(n).name, t.strip()) for n, t in texts] == list(expected.items()),
+            "提交文本与编译结果不一致",
+        )
+        return []
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        return [f"会话校验失败：{exc}"]
+
+
+def compile_and_lint(folder, attachments):
+    plan = read(folder / "设计卡.json")
+    result = build(folder, plan)
+    cmd = [
+        sys.executable,
+        str(ROOT / "scripts/lint_prompt.py"),
+        "--strict",
+        "--mode",
+        plan["mode"],
+        "--plan",
+        str(folder / "设计卡.json"),
+    ]
+    if DY:
+        cmd += ["--draw", str(folder / "抽图.json")]
+    for path in attachments:
+        cmd += ["--attachment", path]
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        paths = [Path(tmp) / k for k in result]
+        for p in paths:
+            p.write_text(result[p.name] + "\n", encoding="utf-8")
+        run = subprocess.run(cmd + paths, capture_output=True, text=True)
+        check(run.returncode == 0, run.stdout + run.stderr)
+        for p in paths:
+            dest = folder / p.name
+            check(
+                not dest.exists() or (not dest.is_symlink() and dest.read_bytes() == p.read_bytes()),
+                f"已有不同内容的 {dest.name}，请保留旧版后再编译",
+            )
+        for p in paths:
+            if not (folder / p.name).exists():
+                p.replace(folder / p.name)
+    return {"files": list(result), "checks": run.stdout}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    d = sub.add_parser("draw")
+    u = sub.add_parser("unlock")
+    c = sub.add_parser("compile_and_lint")
+    for command in (d, u, c):
+        command.add_argument("--session", type=Path, default=Path.cwd())
+    d.add_argument("--blind", action="store_true", required=True)
+    d.add_argument("--mode", choices=("image", "video"), default="image")
+    d.add_argument("--engine", choices=("standard", "qwen") if X else ("standard",))
+    d.add_argument("--seed", type=int)
+    d.add_argument("--avoid-recent", type=int, default=3)
+    d.add_argument("--exclude", nargs="*", default=[])
+    d.add_argument("--query", default="")
+    d.add_argument("--vibe", action="append", default=[])
+    d.add_argument("--hook", action="append", default=[])
+    d.add_argument("--palette", default="")
+    c.add_argument("--attachment", action="append", default=[])
+    args = parser.parse_args()
+    folder = args.session.resolve()
+    try:
+        if args.action == "draw":
+            args.engine = args.engine or ("qwen" if X and args.mode == "image" else "standard")
+            result = draw(folder, args)
+        elif args.action == "unlock":
+            result = unlock(folder)
+        else:
+            result = compile_and_lint(folder, args.attachment)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        subprocess.CalledProcessError,
+    ) as exc:
+        print(f"FAIL 会话：{exc}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

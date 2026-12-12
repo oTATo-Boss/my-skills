@@ -2,10 +2,10 @@
 name: dy-girl
 description: "Use to design Douyin high-aesthetic alluring sister phone portraits (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 147-image standalone library, six distinct local references, six text contributions and same-source pose/camera design, design-card plan gate, and prompt linting."
 metadata:
-  version: "3.2.1"
+  version: "4.0.0"
 ---
 
-# 抖音高颜值美女手机人像与随手拍视频导演（v3.2.1）
+# 抖音高颜值美女手机人像与随手拍视频导演（v4.0.0）
 
 **生成工具的图片附件**：内置图库原图只供本地看图分析，严禁上传给生图或生视频工具。把实际采用的光线、机位、造型、姿态等细节写进提示词。提交前逐项核对附件来源，仅传入本次任务指定作为生成输入的素材（如用户给的角色设定图）；使用 Flow 时，同样逐项核对 `--ref`。
 
@@ -18,18 +18,18 @@ metadata:
 ## 图片创作必读资料与执行顺序
 
 1. **先完整阅读[图片导演手册](references/aesthetic-method.md)。** 从读图方法读到最后的验收记录。带着三个问题看图：观众第一眼看哪里，机位和裁切为什么这样选，服装、动作和光怎样一起产生张力。
-2. **读[六图执行卡](references/execution-core.md)，再抽图。** 运行 `python3 scripts/pick_refs.py --group --brief --avoid-recent 3`，保存抽图 JSON，在本地逐张打开六个原图。每张记下实际可见的细节，以及准备怎样用它；动作、支点、机位和裁切从同一张图成套取用。用户提供的角色图单列为身份输入。
+2. **读[六图执行卡](references/execution-core.md)，再抽图。** 按卡运行 `compile_prompt.py draw --blind --session "$TASK"`，逐张打开六个原图，填观察后运行 unlock。每张记下实际可见的细节，以及准备怎样用它；动作、支点、机位和裁切从同一张图成套取用。用户提供的角色图单列为身份输入。
 3. **读[人设与钩子](references/vibe-and-hooks.md)、[色彩秩序](references/color-order.md)和[物理光影配方](references/lighting-finish-recipes.md)，再定拍法。** 结合手册和六图，在设计卡写出第一眼的落点与原因、拍摄者的位置、人物靠哪里承重、服装在该姿势下哪里收紧或垂落。用色盘安排背景、服装和点缀，用现场能成立的一套主光把看点照出来；逐项核对六图贡献在这个画框里确实可见。
 4. **读[抖音安全区与双节奏](references/douyin-rhythm.md)和[双端排错](references/troubleshooting.md)，核对设计。** 单张按安全区检查脸、视线和关键动作是否会被界面挡住；组图再按图文章节安排相邻图片的变化。用排错表检查衣料遮挡、支点、持机关系、现场光和张力，把会削弱画面目的的矛盾改在提示词之前。
-5. **最后读[输出格式](references/output-format.md)，按「图片 Prompt」写提示词。** 按 P 编号关联设计卡、提交原文和成片。每张中文目标约 750 字（700–800 字）。回填六图贡献和同源动作、机位的原句，按执行卡用 `lint_prompt.py --strict` 核对当次抽图回执、设计卡、提示词与实际附件。出片后对照设计卡，记录哪些细节在成片里可见、哪些只部分兑现。
+5. **最后读[输出格式](references/output-format.md)，按「图片 Prompt」写提示词。** 按 P 编号关联设计卡、提交原文和成片。每张中文目标约 750 字（700–800 字）。回填六图贡献和同源动作、机位的原句，按执行卡用 `compile_prompt.py compile_and_lint` 核对当次抽图回执、设计卡、提示词与实际附件。出片后对照设计卡，记录哪些细节在成片里可见、哪些只部分兑现。
 
 ## 视频创作必读资料与执行顺序
 
 1. **先完整阅读[图片导演手册](references/aesthetic-method.md)，再完整阅读[视频导演手册](references/video-method.md)。** 前者用于判断关键画面里的造型、受力、眼神和光影；后者用于决定人物与拍摄者怎样移动、动作在哪里发生变化，以及镜头何时结束。先确认用户锁定的角色、首帧、时长、镜数和拍法。
-2. **读[六图执行卡](references/execution-core.md)，再抽六图与动态方案。** 运行 `python3 scripts/pick_video_plan.py --brief --avoid-recent 3`，保存抽图 JSON，在本地逐张打开六个原图。记录六张图各自可用的视觉细节；每个镜头先按同一张图确定支点、机位与裁切，再从这个姿态推导动作的起点、变化和落点。
+2. **读[六图执行卡](references/execution-core.md)，再抽六图与动态方案。** 按卡运行 `compile_prompt.py draw --blind --mode video --session "$TASK"`，逐张打开六个原图，填观察后运行 unlock。记录六张图各自可用的视觉细节；每个镜头先按同一张图确定支点、机位与裁切，再从这个姿态推导动作的起点、变化和落点。
 3. **读[人设与钩子](references/vibe-and-hooks.md)、[色彩秩序](references/color-order.md)和[物理光影配方](references/lighting-finish-recipes.md)，再写镜头表。** 说明开头什么画面能让人停下、哪个动作改变了人物与镜头的关系、结尾停在哪个眼神或手势。明确服装、配饰和主色如何在镜头间延续，人物转身或镜头移动时，受光面与阴影如何随位置变化。
 4. **读[抖音安全区与双节奏](references/douyin-rhythm.md)和[双端排错](references/troubleshooting.md)，核对时间轴。** 按安全区及视频节奏章节检查开头、中段、收尾，用户指定的时长与节奏优先。用共用和视频专属排错项逐镜核对持机方、移动空间、动作速度与造型连续性；无首帧参考生视频时，再核对该拍法的服装要求。
-5. **最后读[输出格式](references/output-format.md)，按「视频 Prompt」写提示词。** 连续单镜用 `single-shot-prompt`，有实际切镜时用 `multi-shot-prompt`。按镜号或时段回填六图贡献与同源动作、机位的原句，按执行卡用 `lint_prompt.py --mode video --strict` 核对抽图回执、设计卡、实际提示词与附件。出片后回看对应时段，记录动作、机位和节奏的兑现情况。
+5. **最后读[输出格式](references/output-format.md)，按「视频 Prompt」写提示词。** 连续单镜用 `single-shot-prompt`，有实际切镜时用 `multi-shot-prompt`。按镜号或时段回填六图贡献与同源动作、机位的原句，按执行卡用 `compile_prompt.py compile_and_lint` 核对抽图回执、设计卡、实际提示词与附件。出片后回看对应时段，记录动作、机位和节奏的兑现情况。
 
 ---
 
@@ -43,7 +43,7 @@ metadata:
 
 | 产物 | 新画面创作（无论零输入、上传新角色身份图还是带部分风格／单品要求） | 单图忠实复拍／已有成片局部审改 |
 |---|---|---|
-| 图片（单张／组图） | 按[图片创作必读资料与执行顺序](#图片创作必读资料与执行顺序)执行。定向抽图可用 `--vibe`、`--hook`、`--palette` 或 `--query`。 | 打开用户指定的目标样图或待改图；缺口用 `pick_refs.py --role 职责 --exclude 已看图` 补查（校验时加 `--allow-fewer-refs`）。 |
+| 图片（单张／组图） | 按[图片创作必读资料与执行顺序](#图片创作必读资料与执行顺序)执行。定向抽图可用 `--vibe`、`--hook`、`--palette` 或 `--query`。 | 打开用户指定的目标样图或待改图；缺口用 `pick_refs.py --role 职责 --exclude 已看图` 补查（复拍单独记录依据）。 |
 | 随手拍短视频 | 按[视频创作必读资料与执行顺序](#视频创作必读资料与执行顺序)执行。定向抽取可用 `--vibe`、`--hook` 或 `--query`。 | 从已定首帧或指定参考设计动态，用 `pick_video_plan.py --refs 0` 单取动态候选。 |
 
 保存抽图 JSON。看完六张后，逐图记录抽取维度、实际观察和采用的细节，可跨维取材。给每个镜头记录同图的动作与机位，核对重心、视点与裁切。每张中文图片提示词目标约 750 字，提交范围 700–800 字。写清六图贡献以及服装、动作和机位共同产生的张力，再在设计卡回填原句。按[提交核对](references/execution-core.md#提交核对)把抽图回执、设计卡、提示词和实际附件交给校验器，检查通过后再生成。

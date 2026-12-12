@@ -428,15 +428,25 @@ def validate_plan(plan_path, named_texts, *, allow_fewer_refs=False, draw_path=N
 def check_attachments(paths):
     if not paths:
         return []
-    records = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    hashes = {r["source_sha256"] for r in records}
+    hashes = set()
+    for name in ("xhs-girl", "dy-girl", "x-girl"):
+        for manifest in (ROOT.parent / name / "assets").glob("*/manifest.json"):
+            records = json.loads(manifest.read_text(encoding="utf-8"))
+            hashes.update(r["source_sha256"] for r in records)
+            hashes.update(r["visual"]["review"]["image_sha256"] for r in records)
     errors = []
+    seen = set()
     for arg in paths:
         path = Path(arg).expanduser().resolve()
         if not path.is_file():
             errors.append(f"附件不存在：{arg}")
-        elif path.is_relative_to(MANIFEST_PATH.parent) or hashlib.sha256(path.read_bytes()).hexdigest() in hashes:
+            continue
+        fingerprint = hashlib.sha256(path.read_bytes()).hexdigest()
+        if path.is_relative_to(MANIFEST_PATH.parent) or fingerprint in hashes:
             errors.append(f"图库原图仅供本地分析，不能作为生成附件：{path.name}")
+        if fingerprint in seen:
+            errors.append(f"请勿重复传入同一附件：{path.name}")
+        seen.add(fingerprint)
     return errors
 
 
@@ -467,6 +477,12 @@ def main():
     for message in all_fails:
         print("FAIL [附件]", message)
     any_warns = False
+    if strict_mode:
+        from compile_prompt import strict_check
+        errors = strict_check(args.plan, named_texts, args.mode, getattr(args, "draw", None), args.attachment) if args.plan else ["缺少会话设计卡 --plan"]
+        for message in errors:
+            print("FAIL [会话]", message)
+        all_fails.extend(errors)
 
     if args.plan:
         plan_fails = validate_plan(args.plan, named_texts, allow_fewer_refs=args.allow_fewer_refs, draw_path=args.draw)
@@ -498,7 +514,7 @@ def main():
     guide = "references/video-method.md 第四节" if args.mode == "video" else "references/execution-core.md"
     mode_note = "（严格模式＋设计卡闭环通过）" if args.plan else "（严格模式通过）" if strict_mode else ""
     if not any_warns and strict_mode:
-        print(f"结果：机械与导演质量闸门全部通过{mode_note}。可进入提交。")
+        print(f"结果：机械与导演质量闸门全部通过{mode_note}。仍须人工核对原图、附件和画面。")
     else:
         print(f"结果：机械检查通过{mode_note}。仍需对照 {guide} 确认前排权重与安全区兑现。")
 

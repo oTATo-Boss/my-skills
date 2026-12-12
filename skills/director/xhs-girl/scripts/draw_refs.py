@@ -1,8 +1,9 @@
-"""Draw real library references for zero-input briefs; the agent still designs from the images.
+"""Draw real library references for briefs; the agent must inspect the actual image files.
 
 Run from the skill root:
-    python3 scripts/draw_refs.py              # one candidate per visual facet
-    python3 scripts/draw_refs.py --seed 7     # reproducible group
+    python3 scripts/draw_refs.py --group --brief --avoid-recent 3
+    python3 scripts/draw_refs.py --group --brief --vibe 韩系 --query 针织 --avoid-recent 3
+    python3 scripts/draw_refs.py --seed 7
     python3 scripts/draw_refs.py --role 造型参考 --anchor R12 --exclude R40
 
 Use to explore a direction or fill a named reference gap. Library images are for
@@ -12,6 +13,7 @@ import argparse
 import json
 from pathlib import Path
 import random
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +69,28 @@ def eligible(record, role):
     return True
 
 
+def record_text(record):
+    parts = [record.get("title", ""), record.get("id", "")]
+    for facet in record["visual"]["facets"].values():
+        if facet.get("evidence") == "not_visible":
+            continue
+        parts.extend(facet.get("tags", ()))
+        parts.append(facet.get("observation", ""))
+    editorial = record.get("visual", {}).get("editorial") or {}
+    parts.extend(editorial.get("vibe", ()))
+    parts.extend(editorial.get("hook", ()))
+    if editorial.get("palette_family"):
+        parts.append(editorial["palette_family"])
+    return " ".join(str(p) for p in parts).casefold()
+
+
+def query_score(record, query_terms):
+    if not query_terms:
+        return 0
+    haystack = record_text(record)
+    return sum(1 for term in query_terms if term in haystack)
+
+
 def matches_editorial(record, vibes=(), hooks=(), palette=""):
     editorial = record.get("visual", {}).get("editorial") or {}
     if vibes:
@@ -84,27 +108,41 @@ def matches_editorial(record, vibes=(), hooks=(), palette=""):
     return True
 
 
-def describe(record, role):
+def has_overused_vibe(record, rotate_vibes):
+    if not rotate_vibes:
+        return False
+    editorial = record.get("visual", {}).get("editorial") or {}
+    rec_vibes = {v.casefold() for v in editorial.get("vibe", ())}
+    return bool(rec_vibes.intersection(rotate_vibes))
+
+
+def describe(record, role, *, brief=False):
     facets = record["visual"]["facets"]
     item = {
         "role": role,
-        "role_note": "仅作首轮随机抽样栏位，不做最终参考分工；开图后请按该图最出彩的强项自主决定学什么，可换维度、身兼多维、淘汰或延伸。",
+        "role_note": "仅作首轮抽样栏位，不做最终参考分工；必须亲眼打开 file 原图，按最抓人的视觉强项重分工（1主母版+2~3副参考）。",
         "id": record["id"],
         "title": record["title"],
         "file": str((ROOT / record["file"]).resolve()),
-        "borrow": "先看原图再定：优先提炼这张图最出彩的视觉强项作灵感与信息源，允许换维度或在其基础上延伸，不强制按抽样栏位照搬",
-        "observations": {name: facets[name]["observation"] for name in facets
-                         if facets[name]["evidence"] != "not_visible"},
-        "transferable_mechanism": record["visual"]["transferable_mechanism"],
-        "limitations": record["visual"]["limitations"],
+        "borrow": "先开原图看像素：选1张做主母版继承其光比×距离×情绪化学反应，再从2~3张副参考提炼剪裁穿法、微配饰呼应与进行时神态，禁止8张平均拼贴",
     }
+    if not brief:
+        item["observations"] = {
+            name: facets[name]["observation"] for name in facets
+            if facets[name]["evidence"] != "not_visible"
+        }
+        item["transferable_mechanism"] = record["visual"]["transferable_mechanism"]
+        item["limitations"] = record["visual"]["limitations"]
+    else:
+        item["inspection_mandate"] = "已启用防剧透模式（--brief）：未输出文字观察，请必须用看图工具打开 file 原图提取剪裁几何、穿法失衡、配饰呼应与真实光比。"
     if record["visual"].get("editorial"):
         item["editorial"] = record["visual"]["editorial"]
     return item
 
 
 def draw(records, rng, exclude=(), scenes=(), *, role="主参考", anchor=None, limit=1,
-         vibes=(), hooks=(), palette="", soft_editorial=False):
+         vibes=(), hooks=(), palette="", query="", soft_editorial=False,
+         rotate_vibes=(), brief=False):
     if limit < 1:
         raise ValueError("--limit must be positive")
     used = set(exclude)
@@ -119,6 +157,7 @@ def draw(records, rng, exclude=(), scenes=(), *, role="主参考", anchor=None, 
         if row["id"] not in used and eligible(row, role)
         and (not allowed_scenes or scene_class(row) in allowed_scenes)
     ]
+    query_terms = [t.casefold() for t in re.split(r"[\s,，、;；]+", str(query).strip()) if t]
     has_editorial_filter = bool(vibes or hooks or palette)
     if has_editorial_filter:
         matched = [row for row in base_pool if matches_editorial(row, vibes=vibes, hooks=hooks, palette=palette)]
@@ -131,22 +170,38 @@ def draw(records, rng, exclude=(), scenes=(), *, role="主参考", anchor=None, 
             rng.shuffle(matched)
             pool = matched
     else:
-        pool = base_pool
+        pool = list(base_pool)
         rng.shuffle(pool)
+
+    if query_terms:
+        if soft_editorial:
+            pool.sort(key=lambda row: -query_score(row, query_terms))
+        else:
+            filtered = [row for row in pool if query_score(row, query_terms) == len(query_terms)]
+            pool = filtered
+
+    if rotate_vibes and not vibes:
+        fresh = [row for row in pool if not has_overused_vibe(row, rotate_vibes)]
+        stale = [row for row in pool if has_overused_vibe(row, rotate_vibes)]
+        if len(fresh) >= limit:
+            pool = fresh + stale
+
     anchor_scene = scene_class(anchor_record) if anchor_record else None
     if anchor_scene and role != "主参考":
         pool.sort(key=lambda row: scene_class(row) != anchor_scene)
-    return [describe(row, role) for row in pool[:limit]]
+    return [describe(row, role, brief=brief) for row in pool[:limit]]
 
 
-def draw_group(records, rng, exclude=(), scenes=(), *, vibes=(), hooks=(), palette=""):
+def draw_group(records, rng, exclude=(), scenes=(), *, vibes=(), hooks=(), palette="",
+               query="", rotate_vibes=(), brief=False):
     used = set(exclude)
     picks = []
     for role in GROUP_FACETS:
         role_scenes = scenes if role == "场景参考" else ()
         selected = draw(
             records, rng, used, scenes=role_scenes, role=role,
-            vibes=vibes, hooks=hooks, palette=palette, soft_editorial=True,
+            vibes=vibes, hooks=hooks, palette=palette, query=query,
+            soft_editorial=True, rotate_vibes=rotate_vibes, brief=brief,
         )
         picks.extend(selected)
         used.update(item["id"] for item in selected)
@@ -156,6 +211,12 @@ def draw_group(records, rng, exclude=(), scenes=(), *, vibes=(), hooks=(), palet
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--seed", type=int, help="Repeat a previous draw")
+    parser.add_argument("--group", action="store_true",
+                        help="Force full 8-facet orthogonal group draw (8 distinct images) even with filters")
+    parser.add_argument("--brief", action="store_true",
+                        help="Omit text observations so the agent must visually inspect original image files")
+    parser.add_argument("--query", default="",
+                        help="Soft-boost keyword(s) in group mode, or filter in targeted --role mode")
     parser.add_argument("--exclude", action="append", default=[], metavar="R_ID",
                         help="Skip a rejected reference; repeatable")
     parser.add_argument("--scene", action="append", default=[], choices=SCENE_CLASSES,
@@ -177,10 +238,17 @@ def main():
     records = json.loads((ROOT / "assets/reference-covers/manifest.json").read_text())
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
     rng = random.Random(seed)
-    targeted = args.role is not None or args.anchor is not None or args.limit is not None
+    targeted = (not args.group) and (args.role is not None or args.anchor is not None or args.limit is not None)
     role = args.role or "主参考"
     limit = args.limit if args.limit is not None else 1
     avoided_recent = history_memory.recent_excluded_refs(last=args.avoid_recent, path=args.history) if args.avoid_recent > 0 else []
+    recent_vibes = []
+    if args.avoid_recent > 0:
+        for entry in history_memory.recent_entries(limit=min(args.avoid_recent, 2), path=args.history):
+            for v in entry.get("vibes", ()):
+                if v not in recent_vibes:
+                    recent_vibes.append(v)
+    rotate_vibes = {v.casefold() for v in recent_vibes[:2]}
     combined_exclude = list(args.exclude) + avoided_recent
     try:
         if targeted:
@@ -188,35 +256,40 @@ def main():
                 records, rng, combined_exclude, scenes=args.scene, role=role,
                 anchor=args.anchor, limit=limit,
                 vibes=args.vibe, hooks=args.hook, palette=args.palette,
+                query=args.query, brief=args.brief,
             )
         else:
             picks = draw_group(
                 records, rng, combined_exclude, scenes=args.scene,
                 vibes=args.vibe, hooks=args.hook, palette=args.palette,
+                query=args.query, rotate_vibes=rotate_vibes, brief=args.brief,
             )
     except ValueError as exc:
         parser.error(str(exc))
     picked_roles = {pick["role"] for pick in picks}
     expected_roles = (role,) if targeted else tuple(GROUP_FACETS)
-    missing_roles = [role for role in expected_roles if role not in picked_roles]
+    missing_roles = [r for r in expected_roles if r not in picked_roles]
     expected_count = limit if targeted else len(GROUP_FACETS)
     status = "ready" if len(picks) == expected_count else "partial" if picks else "empty"
-    first_step = ("逐张打开 file，判断这张图最出彩的地方是否能补足本次画面缺口，也允许改用到更合适的维度。" if targeted else
-                  "逐张打开整组候选原图，看完再确定画面目标、取舍和组合。比较每张图最出彩的可见关系，允许换维度、一图多用、同一维度组合多张或淘汰不合拍的图，再按实际缺口补图。")
+    first_step = ("逐张打开 file 原图，判断这张图最出彩的视觉微结构能否补足本次缺口。" if targeted else
+                  "必须用看图工具逐张打开整组候选原图（至少开满 6–8 张），看完再定方案：选定 1 张『主母版灵魂锚点』完整继承其光比×构图距离×情绪张力的化学反应，再选 2–3 张高度相容的『副参考』补剪裁穿法、微配饰呼应与进行时动作，严禁把 8 张图平均揉成平庸缝合怪。")
     output = {
         "seed": seed,
         "reference_status": status,
+        "selection_strategy": "1张主母版灵魂锚点(占65%光影×距离×核心张力) + 2~3张兼容副参考(占35%剪裁穿法/配饰呼应/微动作) -> 落盘 设计卡.json 并过 lint_prompt.py --strict --plan",
         "next_steps": [
             first_step,
-            "把留用参考当灵感与信息源：提炼它最强的一处视觉机制后可结合角色主动延伸，绝不为了迁就抽样栏位去借一张图最平庸的维度。",
-            "给每张留用图写出实际改变或延伸出的设计决定；不合拍的直接淘汰，用 --exclude 跳过已看图。",
-            "库图只用于视觉分析；生成附件按用户授权使用。",
+            "看图抓精髓四刀：①剪裁几何与穿法失衡感（哪颗扣没扣/下摆弧度/露肤缝隙） ②3点微配饰成套呼应 ③进行时微失控神态 ④真实光比与压暗留白，禁止只抄品类大类名。",
+            "写 Prompt 前先落盘 设计卡.json（含 candidates_opened>=6、hero_ref、support_refs>=2、四层色盘、唯一光影配方与每张不重复 hook），再用 lint_prompt.py --strict --plan 校验。",
+            "库图只用于视觉分析；生成附件按用户授权只传角色身份/体态参考。",
         ],
         "missing_roles": missing_roles,
         "references": picks,
     }
     if avoided_recent:
         output["avoided_recent_refs"] = avoided_recent
+    if recent_vibes:
+        output["recent_vibes_to_rotate"] = recent_vibes
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
 

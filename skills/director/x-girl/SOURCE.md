@@ -4,11 +4,11 @@
 - kind: `local`
 - status: `confirmed`
 - source: 本地开发／维护目录 `skills/director/x-girl`；当前维护仓库 https://github.com/oTATo-Boss/my-skills
-- version: 7.0.0
+- version: 8.0.0
 - author: oTATo-Boss（用户本人）；2026-10-30 在当前对话明确确认本人制作，Agent 辅助编写／整理。
 - license: MIT
 - collected_at: unknown；没有可靠安装／导入日期。
-- recorded_at: `2026-12-06`
+- recorded_at: `2026-12-09`
 - evidence: [SOURCE_NOTES.md](</Users/griffith/Desktop/AI/我的项目/my skills/SOURCE_NOTES.md>)、[INSTALL_MAP.json](</Users/griffith/Desktop/AI/我的项目/my skills/INSTALL_MAP.json>)、包内声明 [package.json](<package.json>)。历史 v4.1.0 入口快照 SHA-256 为 `ea04e4beaedcc41269ee7cae7106b3e1e79762dd554362bff08a63dfe50241f4`。
 
 ## 本地调整与边界
@@ -16,6 +16,11 @@
 - 开发目录与本机安装目录保留独立实体副本，来源资料按项目约定同步。
 
 ## 版本记录
+
+- 2026-12-09，v7.1.0 **防塌缩防剧透组抽、发/卖/要三档防收敛轮换、一页核心执行卡与 `设计卡.json` 硬闸门升级**：
+  - 解决 8 份必读长文档超载跳读与连续 4 次收敛到「发＋日常表里反差」的问题：新增 `references/execution-core.md` 一页核心收口卡，移除 `vibe-and-hooks.md` 中「发 · 默认」锚定，`draw_refs.py` 支持 `--group`、`--brief`、`--query` 软优先并结合 `history_memory` 自动计算 `suggested_tiers` 与轮换 `vibe`；
+  - 确立「1 张主母版灵魂锚点(65%) + 2–3 张相容副参考(35%)」反缝合怪整合法与看图抓精髓四刀；
+  - 升级 `scripts/lint_prompt.py` 支持多文件、`--strict` 与 `--plan 设计卡.json` 硬闸门（校验 `candidates_opened>=6`、`hero_ref`、`support_refs>=2`、`tier`、组内 `hook` 不重复、原文摘句兑现与组内提示词去雷同）。
 
 - 2026-12-06，v7.0.0 **中推系统性大升级（4 大中推灵魂内核 ＋ 6 项工程升级）**：
   - 融入 **4 大中推灵魂内核**（实时状态×表里反差剧本、四宫格 2×2 反差剥离与距离压迫心理递进、发/卖/要三档直连选图机位与光影、原生手机实拍指纹去商业柔光腔），并统一 `SKILL.md` 与 `finish-formulas.md` 中关于轻美颜和旧抖音残留表述的细微冲突；
@@ -102,3 +107,7 @@
 ## 2026-10-30 · 当前作者归属最终确认
 
 用户明确确认本技能为本人制作；以本次直接确认取代此前“仅记录为本人／二创版本”的归属表述。Agent 辅助实现不改变本项目作者登记。工具、第三方依赖、参考资料、继承模板及素材的原作者与许可仍分别保留，不将技能归属扩展为这些外部资源的原创声明。
+
+## 8.0.0 · 2026-12-12
+
+合并本机 7.1.0 的独立改动，按用户确认的升级方案维护本包。465 张原图来源不变，11 张 S 经原图复核，其余 B 仅供局部取材。craft_source 区分复核记录与既有 visual.facets 整理，九区灰度来自原图。四张 S 候选与四张互补图，选一主两副。脚本为本地独立副本，使用 Python 标准库。检查记录见 scripts/test_session.py，覆盖程序约束，不代表成片质量评分。
