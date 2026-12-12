@@ -13,6 +13,19 @@ DY = ROOT.name == "dy-girl"
 COUNT = 6 if DY else 8
 
 
+# Synthetic examples follow the same facet order as the corresponding draw.
+OBSERVATIONS = [
+    "木窗边靠着一把椅子，光斑落在扶手",
+    "针织开衫只扣中间两颗，袖口上翻" if DY else "窗帘的投影落在画面左边的墙上",
+    "银色耳环与金属发夹形成两处亮点",
+    "视线向上直视镜头，下巴略向肩膀收",
+    "斜坐木椅用左手撑住扶手，机位稍高",
+    "暗部颗粒细密，亮面保留针织纹路" if DY else "手机在视线稍上方，近景轻微俯拍",
+]
+if not DY:
+    OBSERVATIONS.extend(["侧窗光扫过右边脸颊，另一侧沉暗", "暗部颗粒细密，亮面保留针织纹路"])
+
+
 class SessionTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -36,9 +49,9 @@ class SessionTest(unittest.TestCase):
                 for r in self.manifest.values()
             )
         )
-        heroes = [r for r in self.manifest.values() if r["quality_tier"] == "S"]
-        self.assertGreaterEqual(len(heroes), 4)
-        self.assertTrue(all(r["craft_source"] == "original-review" for r in heroes))
+        reviewed = [r for r in self.manifest.values() if r["quality_tier"] == "S"]
+        self.assertGreaterEqual(len(reviewed), 4)
+        self.assertTrue(all(r["craft_source"] == "original-review" for r in reviewed))
 
     def draw(self):
         raw = self.run_cli("draw", "--blind", "--seed", "87", "--avoid-recent", "0")
@@ -65,35 +78,17 @@ class SessionTest(unittest.TestCase):
         data["observations"] = dict.fromkeys(ids, "每张都写一样的袖口褶皱与脸颊亮光")
         p.write_text(json.dumps(data))
         self.run_cli("unlock", ok=False)
-        data["observations"] = dict(
-            zip(
-                ids,
-                [
-                    "木窗边靠着一把椅子，光斑落在扶手",
-                    "外套袖口向上翻卷，在手肘处形成褶皱",
-                    "银色耳环与发夹形成两处亮点",
-                    "视线落在左侧窗外，下巴微微上扬",
-                    "斜坐木椅用手撑住扶手，机位稍高",
-                    "暗部颗粒细密，亮面保留针织纹路",
-                    "侧窗光扫过右边脸颊，另一侧沉暗",
-                    "黑衣与浅色门框形成清晰分界线",
-                ],
-            )
-        )
-        if not DY:
-            heroes = [k for k in ids if self.manifest[k]["quality_tier"] == "S"]
-            self.assertEqual(len(heroes), 4)
-            supports = [k for k in ids if k not in heroes]
-            data.update(hero_ref=supports[0], support_refs=supports[1:3])
-            p.write_text(json.dumps(data))
-            self.run_cli("unlock", ok=False)
-            data.update(hero_ref=heroes[0], support_refs=supports[:2])
+        data["observations"] = dict(zip(ids, OBSERVATIONS, strict=True))
+        self.assertEqual(set(data), {"observations"})
         p.write_text(json.dumps(data))
         revealed = json.loads(self.run_cli("unlock"))
-        self.assertEqual(len(revealed["craft_dna"]), 6 if DY else 3)
+        self.assertEqual(list(revealed["craft_dna"]), ids)
+        self.assertIn("light_physics", revealed["craft_dna"][ids[0 if DY else 6]]["details"])
         self.run_cli("unlock", ok=False)
         plan = self.folder / "设计卡.json"
         card = json.loads(plan.read_text())
+        self.assertEqual([r["id"] for r in card["contributions"]], ids)
+        self.assertNotIn("hero_ref", card)
         original = plan.read_text()
         card["unlock_token"] = "forged"
         plan.write_text(json.dumps(card))
@@ -110,6 +105,27 @@ class SessionTest(unittest.TestCase):
         data["references"].reverse()
         p.write_text(json.dumps(data))
         self.assertIn("回执已改变", self.run_cli("unlock", ok=False))
+
+    def test_every_output_needs_all_facets(self):
+        from compile_prompt import ROLES, validate_contributions
+
+        ids = [f"id{i}" for i in range(len(ROLES))]
+        quotes = [
+            "窗外海面入画",
+            "浅色墙角留白",
+            "金色耳坠摇晃",
+            "侧眼望向窗边",
+            "单手轻扶椅背",
+            "取景收到膝盖",
+            "逆光穿透发丝",
+            "细颗粒软反差",
+        ][: len(ids)]
+        rows = [dict(id=k, role=r, observed=q, quote_in_prompt=q) for k, r, q in zip(ids, ROLES, quotes)]
+        texts = {"P01": "，".join(quotes), "P02": "，".join(quotes[1:] + ["木门向外半开"])}
+        with self.assertRaisesRegex(ValueError, "P02"):
+            validate_contributions(ids, rows, texts)
+        rows[0]["quote_in_prompt"] = {"P01": quotes[0], "P02": "木门向外半开"}
+        validate_contributions(ids, rows, texts)
 
     def test_strict_requires_session(self):
         result = subprocess.run(
@@ -134,23 +150,7 @@ class SessionTest(unittest.TestCase):
                 card = self.folder / "设计卡.json"
                 data = json.loads(notes.read_text())
                 # Fixtures exercise field consistency only, never treated as a visual review.
-                data["observations"] = dict(
-                    zip(
-                        ids,
-                        [
-                            "木窗边靠着一把椅子，光斑落在扶手",
-                            "外套袖口向上翻卷，在手肘处形成褶皱",
-                            "银色耳环与发夹形成两处亮点",
-                            "视线落在左侧窗外，下巴微微上扬",
-                            "斜坐木椅用手撑住扶手，机位稍高",
-                            "暗部颗粒细密，亮面保留针织纹路",
-                            "侧窗光扫过右边脸颊，另一侧沉暗",
-                            "黑衣与浅色门框形成清晰分界线",
-                        ],
-                    )
-                )
-                if not DY:
-                    data.update(hero_ref=ids[0], support_refs=[ids[2], ids[4]])
+                data["observations"] = dict(zip(ids, OBSERVATIONS, strict=True))
                 notes.write_text(json.dumps(data))
                 self.run_cli("unlock")
                 plan = json.loads(card.read_text())
@@ -161,8 +161,6 @@ class SessionTest(unittest.TestCase):
                     lighting_recipe="右侧窗光",
                     tier="发",
                     alluring_intent="转头瞬间头发在嘴角停住的生活感",
-                    hero_soul="从略高于视线的近景看人物转身，窗光扫过领缘和脸颊形成明暗分界",
-                    hero_quote="右侧窗光照亮脸颊",
                 )
                 pose = "她侧坐木椅，左手撑住扶手，肩膀向右转，右手刚把头发拨到耳后，身体重心仍在左腿。"
                 wear = "浅灰针织开衫只扣中间两颗纽扣，袖口挽起至手肘，袖管在臂弯堆出清楚的斜褶，内搭白色棉质衬衫。"
@@ -197,25 +195,31 @@ class SessionTest(unittest.TestCase):
                         background="背景只留木窗和深色椅背，柔和的窗帘投影落在画面左边。",
                     ),
                 )
+                quotes = (
+                    [
+                        "背景只留木窗和深色椅背",
+                        "开衫只扣中间两颗纽扣",
+                        "银色耳环与金属发夹",
+                        "抬眼直视镜头",
+                        "左手撑住扶手",
+                        "保留细微颗粒",
+                    ]
+                    if DY
+                    else [
+                        "木窗和深色椅背",
+                        "窗帘投影落在画面左边",
+                        "银色耳环与金属发夹",
+                        "抬眼直视镜头",
+                        "左手撑住扶手",
+                        "手机他拍近景略俯拍",
+                        "右侧窗光照亮脸颊",
+                        "保留细微颗粒",
+                    ]
+                )
+                for row, q in zip(plan["contributions"], quotes, strict=True):
+                    row["quote_in_prompt"] = q
                 if DY:
-                    for row, q in zip(
-                        plan["contributions"],
-                        [
-                            "背景只留木窗和深色椅背",
-                            "开衫只扣中间两颗纽扣",
-                            "银色耳环与金属发夹",
-                            "抬眼直视镜头",
-                            "左手撑住扶手",
-                            "保留细微颗粒",
-                        ],
-                    ):
-                        row["quote_in_prompt"] = q
                     shot["pose_camera"].update(camera_quote="手机他拍近景略俯拍", pose_quote="侧坐木椅")
-                else:
-                    for row, q in zip(plan["support_refs"], ["开衫只扣中间两颗纽扣", "左手撑住扶手"]):
-                        row.update(
-                            quote_in_prompt=q, borrowed_micro_detail="用照片中观察到的细节安排" + q
-                        )
                 if video:
                     shot["video_prompt"] = "".join(shot["slots"].values())
                 attachments = []
@@ -228,6 +232,26 @@ class SessionTest(unittest.TestCase):
                 def save():
                     card.write_text(json.dumps(plan, ensure_ascii=False))
 
+                rows = plan["contributions"]
+                for cut in [1, 3, COUNT - 1]:
+                    plan["contributions"] = rows[:cut]
+                    save()
+                    self.assertIn("逐图贡献", self.run_cli("compile_and_lint", *attachments, ok=False))
+                plan["contributions"] = rows
+                for field, value in (
+                    ("id", ids[-1]),
+                    ("role", rows[-1]["role"]),
+                    ("observed", "另一个观察"),
+                    ("quote_in_prompt", quotes[-1]),
+                    ("quote_in_prompt", quotes[-1] + "。"),
+                    ("quote_in_prompt", "并未写入正文的细节"),
+                ):
+                    old = rows[0][field]
+                    rows[0][field] = value
+                    save()
+                    self.assertIn("逐图贡献", self.run_cli("compile_and_lint", *attachments, ok=False))
+                    rows[0][field] = old
+                rows[0]["quote_in_prompt"] = {shot["id"]: quotes[0]}
                 for key, bad in [
                     ("wear", "白色短袖和牛仔裤"),
                     ("styling", "只戴一副银色耳环"),

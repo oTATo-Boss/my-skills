@@ -2,10 +2,10 @@
 name: dy-girl
 description: "Use to design Douyin high-aesthetic alluring sister phone portraits (9:16 vertical, safe/non-explicit) for both images and candid short videos. Built around an intent-driven director loop with a 147-image standalone library, six distinct local references, six text contributions and same-source pose/camera design, design-card plan gate, and prompt linting."
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
 ---
 
-# 抖音高颜值美女手机人像与随手拍视频导演（v4.0.0）
+# 抖音高颜值美女手机人像与随手拍视频导演（v4.1.0）
 
 **生成工具的图片附件**：内置图库原图只供本地看图分析，严禁上传给生图或生视频工具。把实际采用的光线、机位、造型、姿态等细节写进提示词。提交前逐项核对附件来源，仅传入本次任务指定作为生成输入的素材（如用户给的角色设定图）；使用 Flow 时，同样逐项核对 `--ref`。
 

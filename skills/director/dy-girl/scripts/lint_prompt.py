@@ -343,32 +343,32 @@ def validate_plan(plan_path, named_texts, *, allow_fewer_refs=False, draw_path=N
                 fails.append("抽图回执未覆盖六个不同维度")
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             fails.append(f"无法读取抽图回执：{exc}")
-    used = set()
-    quotes = set()
-    expected = {} if allow_fewer_refs else dict(zip(opened, GROUP_FACETS))
-    for row in contributions:
-        if not isinstance(row, dict):
-            fails.append("每条贡献必须包含图号、抽取维度、观察和提示词原句")
-            continue
-        rid = row.get("id")
-        if not isinstance(rid, str) or rid not in opened_set or rid in used:
-            fails.append("每个已看图号应有一条独立贡献记录")
-            continue
-        used.add(rid)
-        if rid in expected and row.get("role") != expected[rid]:
-            fails.append(f"{rid} 的 role 应记录抽取维度 {expected[rid]}，实际借用可以跨维")
-        observed = row.get("observed")
-        quote = row.get("quote_in_prompt")
-        if not isinstance(observed, str) or not observed.strip():
-            fails.append(f"{rid} 缺少具体画面观察")
-        if not isinstance(quote, str) or not quote.strip() or not any(quote in t for _, t in named_texts):
-            fails.append(f"{rid} 的贡献未落入提交提示词")
-        elif quote in quotes:
-            fails.append(f"{rid} 请分别摘出各图实际贡献的细节")
-        else:
-            quotes.add(quote)
-    if used != opened_set:
-        fails.append("contributions 未覆盖全部已看图号：" + "、".join(sorted(opened_set - used)))
+    if allow_fewer_refs:
+        # Legacy field checks for an explicitly requested faithful remake only.
+        used = set()
+        quotes = set()
+        for row in contributions:
+            if not isinstance(row, dict) or not isinstance(row.get("id"), str) or row["id"] not in opened_set:
+                fails.append("每个已看图号应有一条独立贡献记录")
+                continue
+            used.add(row["id"])
+            observed, quote = row.get("observed"), row.get("quote_in_prompt")
+            if not isinstance(observed, str) or not observed.strip():
+                fails.append("缺少具体画面观察")
+            if not isinstance(quote, str) or not quote.strip() or not any(quote in t for _, t in named_texts):
+                fails.append("贡献未落入提交提示词")
+            elif quote in quotes:
+                fails.append("请分别摘出各图实际贡献的细节")
+            else:
+                quotes.add(quote)
+        if used != opened_set or len(used) != len(contributions):
+            fails.append("contributions 应逐一覆盖全部已看图号")
+    else:
+        from compile_prompt import validate_contributions
+        try:
+            validate_contributions(opened, contributions, {Path(n).stem: t for n, t in named_texts})
+        except ValueError as exc:
+            fails.append(str(exc))
 
     for field, label, min_len in (
         ("alluring_intent", "本组核心擦边目的 alluring_intent", 10),
@@ -458,7 +458,7 @@ def main():
     parser.add_argument("--plan", default=None, metavar="PLAN_JSON",
                         help="Validate 设计卡.json (six reference contributions, paired pose and camera, alluring_intent, distinct hooks, verbatim quotes)")
     parser.add_argument("--allow-fewer-refs", action="store_true",
-                        help="Allow <6 candidates_opened when user explicitly locked a single reference for faithful remake")
+                        help="Legacy option. New designs always require every sampled facet.")
     parser.add_argument("--draw", metavar="DRAW_JSON", help="Compare the plan to the actual image or video draw receipt")
     parser.add_argument("--attachment", action="append", default=[], metavar="PATH",
                         help="Check each actual generation attachment against the local reference library")

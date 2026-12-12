@@ -120,11 +120,11 @@ def describe(record, role, *, brief=False):
     facets = record["visual"]["facets"]
     item = {
         "role": role,
-        "role_note": "仅作首轮抽样栏位，不做最终参考分工；必须亲眼打开 file 原图，按最抓人的视觉强项重分工（1主母版+2~3副参考）。",
+        "role_note": "各维各抽一张不同原图，按图号记录独立观察与贡献。",
         "id": record["id"],
         "title": record["title"],
         "file": str((ROOT / record["file"]).resolve()),
-        "borrow": "先开原图看像素：选1张做主母版继承其光比×距离×情绪化学反应，再从2~3张副参考提炼剪裁穿法、微配饰呼应与进行时神态，禁止8张平均拼贴",
+        "borrow": "打开原图，提炼一个相容的可见细节，逐图融入同一画面。",
     }
     if not brief:
         item["observations"] = {
@@ -272,15 +272,15 @@ def main():
     expected_count = limit if targeted else len(GROUP_FACETS)
     status = "ready" if len(picks) == expected_count else "partial" if picks else "empty"
     first_step = ("逐张打开 file 原图，判断这张图最出彩的视觉微结构能否补足本次缺口。" if targeted else
-                  "必须用看图工具逐张打开整组候选原图（至少开满 6–8 张），看完再定方案：选定 1 张『主母版灵魂锚点』完整继承其光比×构图距离×情绪张力的化学反应，再选 2–3 张高度相容的『副参考』补剪裁穿法、微配饰呼应与进行时动作，严禁把 8 张图平均揉成平庸缝合怪。")
+                  "逐张打开所有原图，每图至少提炼一个能落在同一画面的独立细节。")
     output = {
         "seed": seed,
         "reference_status": status,
-        "selection_strategy": "1张主母版灵魂锚点(占65%光影×距离×核心张力) + 2~3张兼容副参考(占35%剪裁穿法/配饰呼应/微动作) -> 落盘 设计卡.json 并过 lint_prompt.py --strict --plan",
+        "selection_strategy": "新设计每维一图，每图一项独立贡献；本命令只作检索，正式抽图用 compile_prompt.py draw --blind。",
         "next_steps": [
             first_step,
             "看图抓精髓四刀：①剪裁几何与穿法失衡感（哪颗扣没扣/下摆弧度/露肤缝隙） ②3点微配饰成套呼应 ③进行时微失控神态 ④真实光比与压暗留白，禁止只抄品类大类名。",
-            "写 Prompt 前先落盘 设计卡.json（含 candidates_opened>=6、hero_ref、support_refs>=2、四层色盘、唯一光影配方与每张不重复 hook），再用 lint_prompt.py --strict --plan 校验。",
+            "用 unlock 生成设计卡，补齐所有 contributions 及各张原句后运行 compile_and_lint。",
             "库图只用于视觉分析；生成附件按用户授权只传角色身份/体态参考。",
         ],
         "missing_roles": missing_roles,

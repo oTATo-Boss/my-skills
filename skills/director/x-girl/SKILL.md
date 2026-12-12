@@ -1,15 +1,15 @@
 ---
 name: x-girl
-description: "Use to design or review adult beauty photos and videos with a high-fashion blogger aesthetic. Develops one detailed design grounded in hero+support visual references, non-collapsing 8-facet draws, rotating energy tiers, design-card plan gate, and self-contained prompts."
+description: "Use to design or review adult beauty photos and videos with a high-fashion blogger aesthetic. Develops one detailed design combining distinct details from all eight visual references in every prompt, rotating energy tiers, design-card plan gate, and self-contained prompts."
 metadata:
-  version: "8.0.0"
+  version: "8.1.0"
 ---
 
 # 成人美女创作指导
 
 帮用户把"想拍成什么样"说明白，判断它成不成立，指出哪里假、哪里不够、该怎么调。图片和视频都在范围内；前置自拍、镜面、他拍、架机固定、第一人称被拍都按实际拍摄关系判断，不把自拍的限制套给别的拍法。中文为默认语言。
 
-> 开工先读[核心执行卡](references/execution-core.md)。新设计盲抽八张，逐张看原图，选一张 S 主参考和两张相容副参考。解锁后填卡并编译检查。
+> 开工先读[核心执行卡](references/execution-core.md)。新设计按维度各抽一张不同原图，逐张打开。当前八维八图，每张提炼一个能看见的细节，全部融入同一画面。解锁后填卡并编译检查。
 
 先确定眼神、支点、衣物轮廓与主光之间的关系。用户指定的身份、构图与动作优先，避免同时堆满互相矛盾的细节。
 
@@ -66,7 +66,7 @@ metadata:
 
 **出设计：**
 1. 先定**实时状态与表里反差剧本**（刚洗完澡／深夜睡不着／刚下班未换完等真实情境）、**三档能量（发／卖／要）直连的主导垂类风格与钩子**（见[中推垂类风格与钩子库](references/vibe-and-hooks.md)）、**四层色彩秩序**（见[跨维度色盘](references/color-order.md)）与**唯一一套物理光影配方**（见[物理光影与原生手机成像配方](references/lighting-finish-recipes.md)），再核对身份、妆发、服装、地点、拍法与尺度的有效锁定项。
-2. **八个维度都要有实际查看且用上的参考**：妆造、场景、背景、表情、动作、构图、光影、质感。同一张图可以支撑多个维度，一个维度也可以结合多张。逐图写明可见关系及落到本方案的决定。暂缺证据时先按缺口补查，仍无合适依据就标明缺口和原创补足。人物身份图单列。
+2. **八个维度都要有实际查看且用上的参考**：妆造、场景、背景、表情、动作、构图、光影、质感。一维一图，八张互不重复。逐图写清可见关系和设计决定，允许跨维补充，不能替代其他图的贡献。人物身份图单列。
 3. 在同一方案中整合所借特征，细化妆造、表情、支撑与持机、空间锚点、光源及成像；四条质感地板（主色、材质对比、光比、光落点）与裁切规则见[网黄质感公式](references/finish-formulas.md)第八、九节。参考[造型库](references/lookbook.md)、[创作方向](references/direction-core.md)与[图片创作](references/stills.md)作设计辅助。
 4. 同一组默认同地点、同时间、同主光、同妆造与后期；中推四宫格或组图按[中推单图与四宫格编排](references/x-feed-rhythm.md)安排**2×2 心理递进（反差剥离型或距离压迫型）**、X 自动裁切安全区与**每张不同主钩子接力**（相邻两张至少变化 2 项）。复用现场两三处环境锚点，没有镜子、桌面等资源时调整拍法，不为迁就类型擅自换地点。
 5. **落实极近视角侵略性、原生手机指纹与材质边界密度（拒绝平淡居家照与影楼柔光腔）**：① 把观看距离压到半米内，优先极近贴脸俯拍、切下巴／唇下纯身材局部、脚端双腿夹框或第一人称侵入视角，融入 1–2 处原生手机实拍指纹（微倾构图、近距广角压迫、碎发、自然高光轻溢或暗光微噪）；② 戒掉“白床单＋纯白平铺衣服”的顺色发平，写实冷白肌肤与细带／蝴蝶结／蕾丝边／油亮或透肉丝袜／金属细链的锐利边界与轻微勒肉感；③ 写清“正在提／拉／解／撑”的半开合动作动机（单张落完成态，一手承重或持机／一手核心动作）；④ **反测绘说明书写法**：禁写厘米／度数测绘词；⑤ 按[统一图片 Prompt](references/output-format.md#图片-prompt)写成自包含文字后，图片运行 `python3 scripts/lint_prompt.py prompt.txt` 通过机械检查。视频按实际镜数用对应模板。
@@ -101,7 +101,7 @@ metadata:
 
 | 问题 | 读哪份 |
 | --- | --- |
-| 每次开工必读：主母版+副参考选图法、三档轮换、看图四刀、色盘光影速查与 `设计卡.json` 硬闸门 | [一页核心执行卡](references/execution-core.md)（开工必读） |
+| 每次开工必读：八维八图融合方法、三档轮换、看图四刀、色盘光影速查与 `设计卡.json` 硬闸门 | [一页核心执行卡](references/execution-core.md)（开工必读） |
 | 婊子／骚货／福利姬内核、卖／要／发、主动露点、高级感落点 | [福利姬内核](references/slut-core.md) |
 | 高级名媛／擦边网红级造型语言、廓形／领口／露肤／配饰、露点递出 | [造型库](references/lookbook.md) |
 | 先好看再骚、氛围、骚四变量、人设、造型设计、场景、网黄质感、表演关系、美感、尺度 | [创作方向](references/direction-core.md) |
@@ -123,7 +123,7 @@ metadata:
 
 每次创作先读 [一页核心执行卡](references/execution-core.md)，视频任务加读 [视频创作](references/video-motion.md)，专项造型或审片翻车再按表点取对应文档；不要为了完整而一次全读 16 份文件。
 
-自有参考资料共 465 张。运行入口仅从当前档案标记的 199 张活动参考中抽样和检索。按[参考导航](references/reference-library.md)查找并打开原图核对。
+自有参考资料共 465 张。新设计按核心执行卡从 S、B 池分维抽取，普通检索沿用活动参考范围。按[参考导航](references/reference-library.md)查找并打开原图核对。
 
 ## 与其他 Skill 的分工
 

@@ -7,7 +7,7 @@ Run from the skill root:
     python3 scripts/lint_prompt.py - < prompt.txt
 
 Default single-file mode checks mechanical constraints; --strict and --plan enforce
->=6 inspected active references, 1 hero + >=2 support references, energy tier (发/卖/要),
+one distinct contribution from every drawn reference,
 distinct hooks across a set, verbatim quotes, and rich boundary/action density.
 """
 import argparse
@@ -175,7 +175,7 @@ def lint(text, *, strict=False):
         density_gaps.append("色彩对比<2")
 
     if strict and len(density_gaps) >= 2:
-        fails.append("严格模式拦截（画面细节马虎）：同时存在多项密度缺口 [" + "、".join(density_gaps) + "]，请对照主母版原图补齐细带丝袜勒肉边界、半开合动作与极近机位")
+        fails.append("严格模式拦截（画面细节马虎）：同时存在多项密度缺口 [" + "、".join(density_gaps) + "]，请对照各维原图补齐细带丝袜勒肉边界、半开合动作与极近机位")
 
     survey_hits = sorted(set(m.group(0) for m in SURVEY_METRIC_RE.finditer(text)))
     if survey_hits:
@@ -229,57 +229,18 @@ def validate_plan(plan_path, named_texts, *, allow_fewer_refs=False):
     if not isinstance(plan, dict):
         return ["设计卡顶层必须是 JSON 对象"]
 
-    valid_ids = _load_valid_ref_ids()
+    from compile_prompt import validate_contributions
+
     opened = plan.get("candidates_opened")
-    if not isinstance(opened, list) or not all(isinstance(x, str) and x.strip() for x in opened):
-        fails.append("设计卡缺少 candidates_opened 列表（必须记录实际打开看过的活动参考图编号）")
-        opened_set = set()
+    try:
+        validate_contributions(opened, plan.get("contributions"),
+                               {Path(name).stem: text for name, text in named_texts})
+    except ValueError as exc:
+        fails.append(str(exc))
     else:
-        opened_clean = list(dict.fromkeys(x.strip() for x in opened))
-        opened_set = set(opened_clean)
-        min_opened = 1 if allow_fewer_refs else 6
-        if len(opened_clean) < min_opened:
-            fails.append(f"抽图与看图数量不够：candidates_opened 仅有 {len(opened_clean)} 张，新设计必须先用 draw_refs.py --group 抽满并亲眼打开至少 6 张活动原图")
-        if valid_ids:
-            unknown = sorted(opened_set - valid_ids)
-            if unknown:
-                fails.append("candidates_opened 含不存在或非活动池的图号：" + "、".join(unknown))
-
-    hero = str(plan.get("hero_ref", "")).strip()
-    hero_soul = str(plan.get("hero_soul", "")).strip()
-    if not hero:
-        fails.append("设计卡缺少 hero_ref（必须选定 1 张主母版灵魂锚点，禁止 8 张平均拼贴）")
-    elif valid_ids and hero not in valid_ids:
-        fails.append(f"hero_ref {hero} 不在 x-girl 活动图库中")
-    elif opened_set and hero not in opened_set:
-        fails.append(f"hero_ref {hero} 未列入 candidates_opened")
-    if len(hero_soul) < 20:
-        fails.append("设计卡 hero_soul 过于敷衍（需至少 20 字拆清主母版的极近侵入距离×物理光比×主动能量化学反应）")
-
-    supports = plan.get("support_refs")
-    min_supports = 0 if allow_fewer_refs else 2
-    if not isinstance(supports, list) or len(supports) < min_supports:
-        fails.append(f"设计卡 support_refs 数量不足（需至少 {min_supports} 张副参考补细带丝袜勒肉边界、半开合动作或原生手机指纹）")
-    else:
-        seen_sup = set()
-        for idx, item in enumerate(supports, 1):
-            if not isinstance(item, dict):
-                fails.append(f"support_refs[{idx}] 必须是包含 id 与 borrowed_micro_detail 的对象")
-                continue
-            sid = str(item.get("id", "")).strip()
-            detail = str(item.get("borrowed_micro_detail", "")).strip()
-            if not sid:
-                fails.append(f"support_refs[{idx}] 缺少 id")
-                continue
-            if sid == hero or sid in seen_sup:
-                fails.append(f"support_refs 存在与 hero_ref 重复或内部重复的图号：{sid}")
-            seen_sup.add(sid)
-            if valid_ids and sid not in valid_ids:
-                fails.append(f"support_refs 图号不存在或非活动池：{sid}")
-            if opened_set and sid not in opened_set:
-                fails.append(f"support_refs 图号 {sid} 未列入 candidates_opened")
-            if len(detail) < 12:
-                fails.append(f"support_refs[{sid}] 的 borrowed_micro_detail 过短（需写清具体材质勒肉边界、穿法半开合动作或视角细节）")
+        unknown = set(opened) - _load_valid_ref_ids()
+        if unknown:
+            fails.append("candidates_opened 含不可用的图号：" + "、".join(sorted(unknown)))
 
     tier = str(plan.get("tier", "")).strip()
     if tier not in VALID_TIERS:
@@ -354,9 +315,9 @@ def main():
     parser.add_argument("--strict", action="store_true",
                         help="Upgrade clichés, survey metrics, and multi-item density gaps to hard FAIL")
     parser.add_argument("--plan", default=None, metavar="PLAN_JSON",
-                        help="Validate 设计卡.json (reference count, hero+support, tier, distinct hooks, verbatim quotes)")
+                        help="Validate 设计卡.json (reference count, all contributions, tier, distinct hooks, verbatim quotes)")
     parser.add_argument("--allow-fewer-refs", action="store_true",
-                        help="Allow <6 candidates_opened when user explicitly locked a single reference for faithful remake")
+                        help="Legacy option. New designs always require every sampled facet.")
     parser.add_argument("paths", nargs="+", help="One or more prompt files, or - for stdin")
     parser.add_argument("--mode", choices=("image", "video"), default="image")
     parser.add_argument("--attachment", action="append", default=[])

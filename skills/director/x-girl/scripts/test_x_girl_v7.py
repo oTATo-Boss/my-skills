@@ -203,8 +203,7 @@ class XGirlV71HardGateTests(unittest.TestCase):
                 [sys.executable, str(SCRIPTS / "lint_prompt.py"), "--strict", "--plan", str(good_plan), str(f1), str(f2)],
                 capture_output=True, text=True,
             )
-            # Legacy cards still satisfy the field checks but cannot authorize submission.
+            # An old one-plus-two card is not full coverage, even with well-formed shots.
             self.assertEqual(ok_res.returncode, 1)
-            failures = [line for line in ok_res.stdout.splitlines() if line.startswith("FAIL")]
-            self.assertEqual(len(failures), 1, ok_res.stdout)
-            self.assertIn("会话", failures[0])
+            self.assertIn("会话", ok_res.stdout)
+            self.assertIn("逐图贡献", ok_res.stdout)

@@ -135,8 +135,6 @@ def draw(folder, args):
         ),
     )
     notes = {"observations": dict.fromkeys(selected, "")}
-    if not DY:
-        notes.update(hero_ref="", support_refs=[])
     create(folder / "观察.json", notes)
     return receipt
 
@@ -173,6 +171,7 @@ def verify_draw(folder):
 def unlock(folder):
     receipt, ids, rows = verify_draw(folder)
     notes = read(folder / "观察.json")
+    check(set(notes) == {"observations"}, "观察文件只填 observations，全部维度都要贡献")
     obs = notes["observations"]
     check(set(obs) == set(ids), "观察记录必须与本次抽图完全一致")
     seen = set()
@@ -207,40 +206,26 @@ def unlock(folder):
         lighting_recipe="",
         shots=[shot],
     )
+    plan["contributions"] = [
+        dict(id=i, role=role, observed=obs[i], quote_in_prompt="") for role, i in zip(ROLES, ids)
+    ]
     if DY:
-        chosen = ids
         if not video:
             plan["shooting_mode"] = ""
         plan["alluring_intent"] = ""
-        plan["contributions"] = [
-            dict(id=i, role=role, observed=obs[i], quote_in_prompt="") for role, i in zip(ROLES, ids)
-        ]
-        shot["pose_camera"] = dict(ref=ids[4], pose_quote="", camera_quote="")
-    else:
-        hero, supports = notes["hero_ref"], notes["support_refs"]
-        check(hero in ids and rows[hero]["quality_tier"] == "S", "主参考须为本轮 S 级，保留观察并另选")
-        check(
-            isinstance(supports, list)
-            and len(set(supports)) == len(supports) == 2
-            and all(k in ids and k != hero for k in supports),
-            "选两张不同的本轮副参考",
+        pose_ref = next(
+            ref["id"] for ref in receipt["references"] if ref["role"] == "动作姿态与机位构图"
         )
-        chosen = [hero, *supports]
-        plan.update(
-            hero_ref=hero,
-            hero_soul="",
-            hero_quote="",
-            support_refs=[dict(id=k, borrowed_micro_detail="", quote_in_prompt="") for k in supports],
-        )
-        if X:
-            plan["tier"] = ""
+        shot["pose_camera"] = dict(ref=pose_ref, pose_quote="", camera_quote="")
+    if X:
+        plan["tier"] = ""
     result = {"craft_dna": {}}
-    for k in chosen:
+    for role, k in zip(ROLES, ids):
         row = rows[k]
         dna = row["craft_dna"].copy()
-        if not DY and k != chosen[0]:
-            dna.pop("light_physics")
-        result["craft_dna"][k] = {"source": row["craft_source"], "details": dna}
+        if not DY and row["quality_tier"] == "B":
+            dna.pop("light_physics", None)
+        result["craft_dna"][k] = {"role": role, "source": row["craft_source"], "details": dna}
     if DY and video:
         output = subprocess.check_output(
             [sys.executable, str(ROOT / "scripts/pick_video_plan.py"), "--refs", "0"]
@@ -255,7 +240,7 @@ def unlock(folder):
         dict(
             token=plan["unlock_token"],
             session=plan["session_token"],
-            chosen=chosen,
+            chosen=ids,
             observations=digest((folder / "观察.json").read_bytes()),
         ),
     )
@@ -351,6 +336,49 @@ def rendered(shot, mode, engine):
     return text
 
 
+def validate_contributions(ids, contributions, texts, observations=None):
+    """Require one source per role and an independent detail in every submitted prompt."""
+    check(
+        isinstance(ids, list)
+        and len(ids) == len(ROLES)
+        and all(isinstance(i, str) for i in ids)
+        and len(set(ids)) == len(ids),
+        f"逐图贡献：candidates_opened 须有 {len(ROLES)} 张不同原图",
+    )
+    check(
+        isinstance(contributions, list) and len(contributions) == len(ids) and texts,
+        f"逐图贡献：需按抽图顺序完整填写 {len(ids)} 条 contributions 和对应成片",
+    )
+    used = {key: [] for key in texts}
+    for rid, role, row in zip(ids, ROLES, contributions):
+        label = f"逐图贡献 {rid}（{role}）"
+        check(
+            isinstance(row, dict) and row.get("id") == rid and row.get("role") == role,
+            f"{label} 与抽图编号或维度不匹配",
+        )
+        observed = row.get("observed")
+        check(
+            isinstance(observed, str)
+            and observed.strip()
+            and (observations is None or observed == observations[rid]),
+            f"{label} 的原图观察缺失或被替换",
+        )
+        quotes = row.get("quote_in_prompt")
+        if isinstance(quotes, str):
+            quotes = dict.fromkeys(texts, quotes)
+        check(isinstance(quotes, dict) and set(quotes) == set(texts), f"{label} 须覆盖每个成片编号")
+        for key, text in texts.items():
+            quote = quotes[key]
+            check(isinstance(quote, str) and quote.strip() and quote in text, f"{label} 未在 {key} 兑现")
+            detail = "".join(c for c in quote.casefold() if c.isalnum())
+            check(len(detail) >= 6, f"{label} 在 {key} 的摘句至少六个有效字")
+            check(
+                not any(detail in prior or prior in detail for prior in used[key]),
+                f"{label} 在 {key} 重复使用了其他图的摘句，请分别提炼不同细节",
+            )
+            used[key].append(detail)
+
+
 def build(folder, plan):
     receipt, ids, rows = verify_draw(folder)
     lock = read(folder / ".reference-session/unlock.json")
@@ -366,21 +394,8 @@ def build(folder, plan):
         "抽图顺序、引擎或媒介被更改",
     )
     check(lock["observations"] == digest((folder / "观察.json").read_bytes()), "解锁后观察被改动")
-    if DY:
-        contributions = plan["contributions"]
-        obs = read(folder / "观察.json")["observations"]
-        check(
-            [row["id"] for row in contributions] == ids
-            and all(row["observed"] == obs[row["id"]] for row in contributions),
-            "六图观察被替换",
-        )
-        quotes = [row["quote_in_prompt"] for row in contributions]
-    else:
-        check(
-            [plan["hero_ref"]] + [r["id"] for r in plan["support_refs"]] == lock["chosen"],
-            "主副参考与解锁记录不一致",
-        )
-        quotes = [plan["hero_quote"]] + [r["quote_in_prompt"] for r in plan["support_refs"]]
+    check(lock["chosen"] == ids, "旧会话没有解锁全部维度，不能用于新设计")
+    obs = read(folder / "观察.json")["observations"]
     result = {}
     for n, shot in enumerate(plan["shots"], 1):
         key = ("P" if plan["mode"] == "image" else "V") + f"{n:02}"
@@ -393,14 +408,8 @@ def build(folder, plan):
                 "组内每张首段都须兑现同一个 shooting_mode",
             )
         result[key + ".txt"] = rendered(shot, plan["mode"], plan["engine"])
-    check(
-        result
-        and len(set(quotes)) == len(quotes)
-        and all(
-            isinstance(q, str) and len(q.strip()) >= 6 and any(q in text for text in result.values())
-            for q in quotes
-        ),
-        "每张入选图须有独立的至少六字原句，且实际写入提示词",
+    validate_contributions(
+        ids, plan.get("contributions"), {Path(k).stem: v for k, v in result.items()}, obs
     )
     return result
 

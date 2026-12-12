@@ -9,17 +9,23 @@ python3 scripts/history_memory.py recent --limit 5
 python3 scripts/compile_prompt.py draw --blind --mode image --session "$TASK" --avoid-recent 3
 ```
 
-按 `抽图.json` 的 file 顺序用看图工具逐张打开原图。路径是本地原图链接，不带描述性文件名。每个图号在 `观察.json` 的 observations 写一条独立观察，至少十二个汉字，写明位置、相对关系和决定采用或舍弃的原因。看不清写出限制，禁止预读 manifest 或从图号猜测。场景、表情、构图、光影四个维度来自 S 池，其余四维来自 B 池。在 hero_ref 写一张 S 的图号，在 support_refs 填两个不同的副参考图号字符串。主图决定观看距离、构图、场景与光比，副图只能借局部。
+按 `抽图.json` 的 file 顺序用看图工具逐张打开原图。路径是本地原图链接，不带描述性文件名。每个图号在 `观察.json` 的 observations 写一条独立观察，至少十二个汉字，写明位置、相对关系和如何将细节用到同一画面。看不清写出限制，禁止预读 manifest 或从图号猜测。场景、表情、构图、光影四个维度来自 S 池，其余四维来自 B 池。分池只决定各维的取材范围，八张都要贡献具体细节。
 
 ```sh
 python3 scripts/compile_prompt.py unlock --session "$TASK"
 ```
 
-解锁后任务目录生成 `设计卡.json` 骨架，入选图的 craft_dna 可从 `.reference-session/details.json` 复查。original-review 为本轮复核，prior-facets-unverified 是历史视觉记录整理，可能与图不符。原图优先，不能认定所有配饰、光向或支点都已核实。不要改令牌、抽图回执、观察记录或入选图号。保留 .reference-session 直到本次交付完成。令牌核对文件一致性，不能证明已读图或代替审美判断。
+解锁后任务目录生成 `设计卡.json` 骨架，全部参考图的 craft_dna 可从 `.reference-session/details.json` 复查。original-review 为本轮复核，prior-facets-unverified 是历史视觉记录整理，可能与图不符。原图优先，不能认定所有配饰、光向或支点都已核实。不要改令牌、抽图回执、观察记录或抽图图号。保留 .reference-session 直到本次交付完成。令牌核对文件一致性，不能证明已读图或代替审美判断。
 
 ## 填写设计卡
 
-填主导风格 vibe、四层色盘 palette_4layer（环境、衣服、点缀、光色）和现场光 lighting_recipe。hero_soul 至少二十字，hero_quote 摘录主图贡献。两个 support_refs 各写至少十二字 borrowed_micro_detail 及 quote_in_prompt。三图摘句各至少六字。 每张或每个视频复制一个 shots 项，按 P01 或 V01 连续编号，分别写不同的 hook、framing_angle 和至少八字的 quote_in_prompt。全部摘句均从最终文本原样复制。
+**有几个维度就用几张不同的图，每条成片提示词都要用齐。** 逐图回答「看到了什么，转化成了什么，删掉它画面会少什么」。冲突时换用该图内相容的细节。统一空间、人物重心、视线和光向，禁止照搬一张再给其余图凑标签。身份图单列。七槽只管文字编排，取材数量由抽取维度决定。
+
+例如，把街角咖啡店的窗边座位、背景竖向木格、袖口翻折、眼神偏向窗外、手肘支在桌边、略高的半身取景、左侧窗光和暗部细颗粒合成一个瞬间。八项分别来自八张原图，示例只演示如何组合。
+
+解锁后保留 `contributions` 每一行的 `id`、`role`、`observed`。在 `quote_in_prompt` 逐字摘录对应细节，每条至少六个有效字，不能重复或用另一条的子串。组内共用的摘句必须出现在每份最终文本中。各张写法不同时按成片编号逐一填写，例如 `{"P01":"左手轻搭窗台边缘","P02":"指尖沿着窗台滑过"}`，视频用 V01、V02 等。核对每条原句是否真正体现了所见，不能把同一细节拆开充数。
+
+填主导风格 vibe、四层色盘 palette_4layer（环境、衣服、点缀、光色）和现场光 lighting_recipe。每张或每个视频复制一个 shots 项，按 P01 或 V01 连续编号，分别写不同的 hook、framing_angle 和至少八字的 quote_in_prompt。全部摘句均从最终文本原样复制。
 
 图片按下列七槽顺序拼接，句末标点自己写。小红书中文 240–750 字。 前 120 字是项目排版约束，并无模型权重保证。
 
@@ -43,7 +49,7 @@ python3 scripts/compile_prompt.py compile_and_lint --session "$TASK" --attachmen
 
 ## 二、看原图抓精髓的「4 把解剖刀」（严禁抄品类大词）
 
-打开 `hero_ref` 与 `support_refs` 原图时，必须盯住像素提取以下 4 层微结构，写进 `设计卡.json` 与 Prompt：
+逐张打开八维原图时，必须盯住像素提取以下 4 层微结构，写进 `设计卡.json` 与 Prompt：
 
 1. **剪裁几何与穿法破坏感（How it's worn > What it is）**：
    不写“灰色翻领上衣+牛仔短裤”，要写清**哪几颗扣子没扣拉出深 V 锁骨线、弧形高叉下摆卡在低腰裤上方漏出一弯腰胯、开衫只扣中间一颗上下微敞、袖口堆在手背半遮手掌，以及贴身织物在胸腰转折处的自然受力微褶**。
@@ -52,7 +58,7 @@ python3 scripts/compile_prompt.py compile_and_lint --session "$TASK" --attachmen
 3. **进行时活人微失控瞬间（In-Between Moment）**：
    拒绝呆板端正微笑站桩！捕捉原图里**说话抓拍的微张口型、被闪光晃到半眯的松弛抬眸、衣袖拉到鼻梁只露琥珀色猫眼、或几缕碎发黏在唇角/锁骨**的鲜活瞬间。
 4. **物理光比与压暗／留白减法（Override Flat ID Reference）**：
-   生图时传入的角色身份图通常是平光正面站姿，会产生强烈的“证件照引力”。必须在 Prompt 前段用主母版的**明确光比**（如“正面机顶直闪打亮面部与锁骨高光、身后夜色明显欠曝压暗落出清晰硬影”，或“右侧斜射窗光切亮半脸与毛呢肌理、深木背景沉在柔和暗部”）强势覆盖平光！
+   生图时传入的角色身份图通常是平光正面站姿，会产生强烈的“证件照引力”。必须在 Prompt 前段用光影参考的**明确光比**（如“正面机顶直闪打亮面部与锁骨高光、身后夜色明显欠曝压暗落出清晰硬影”，或“右侧斜射窗光切亮半脸与毛呢肌理、深木背景沉在柔和暗部”）强势覆盖平光！
 
 ---
 

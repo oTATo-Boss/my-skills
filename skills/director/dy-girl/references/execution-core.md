@@ -25,17 +25,21 @@ python3 scripts/history_memory.py recent --limit 5
 python3 scripts/compile_prompt.py draw --blind --mode image --session "$TASK" --avoid-recent 3
 ```
 
-按 `抽图.json` 的 file 顺序用看图工具逐张打开原图。路径是本地原图链接，不带描述性文件名。每个图号在 `观察.json` 的 observations 写一条独立观察，至少十二个汉字，写明位置、相对关系和决定采用或舍弃的原因。看不清写出限制，禁止预读 manifest 或从图号猜测。六维六张全部保留。场景图从 S 池抽取。
+按 `抽图.json` 的 file 顺序用看图工具逐张打开原图。路径是本地原图链接，不带描述性文件名。每个图号在 `观察.json` 的 observations 写一条独立观察，至少十二个汉字，写明位置、相对关系和如何将细节用到同一画面。看不清写出限制，禁止预读 manifest 或从图号猜测。六维六张全部保留。场景图从 S 池抽取。
 
 ```sh
 python3 scripts/compile_prompt.py unlock --session "$TASK"
 ```
 
-解锁后任务目录生成 `设计卡.json` 骨架，入选图的 craft_dna 可从 `.reference-session/details.json` 复查。original-review 为本轮复核，prior-facets-unverified 是历史视觉记录整理，可能与图不符。原图优先，不能认定所有配饰、光向或支点都已核实。不要改令牌、抽图回执、观察记录或入选图号。保留 .reference-session 直到本次交付完成。令牌核对文件一致性，不能证明已读图或代替审美判断。
+解锁后任务目录生成 `设计卡.json` 骨架，全部参考图的 craft_dna 可从 `.reference-session/details.json` 复查。original-review 为本轮复核，prior-facets-unverified 是历史视觉记录整理，可能与图不符。原图优先，不能认定所有配饰、光向或支点都已核实。不要改令牌、抽图回执、观察记录或抽图图号。保留 .reference-session 直到本次交付完成。令牌核对文件一致性，不能证明已读图或代替审美判断。
 
 ## 填写设计卡
 
-填主导风格 vibe、四层色盘 palette_4layer（环境、衣服、点缀、光色）和现场光 lighting_recipe。填 alluring_intent。六条 contributions 各补至少六字独立原句 quote_in_prompt，pose_camera 同时记录同一图号的动作和机位原句。图片 shooting_mode 选前置自拍、对镜自拍、他拍、固定支架或后置自拍，组内每张 opening 写明同一拍法。 每张或每个视频复制一个 shots 项，按 P01 或 V01 连续编号，分别写不同的 hook、framing_angle 和至少八字的 quote_in_prompt。全部摘句均从最终文本原样复制。
+**有几个维度就用几张不同的图，每条成片提示词都要用齐。** 逐图回答「看到了什么，转化成了什么，删掉它画面会少什么」。冲突时换用该图内相容的细节。统一空间、人物重心、视线和光向，禁止照搬一张再给其余图凑标签。身份图单列。七槽只管文字编排，取材数量由抽取维度决定。
+
+解锁后保留 `contributions` 每一行的 `id`、`role`、`observed`。在 `quote_in_prompt` 逐字摘录对应细节，每条至少六个有效字，不能重复或用另一条的子串。组内共用的摘句必须出现在每份最终文本中。各张写法不同时按成片编号逐一填写，例如 `{"P01":"左手轻搭窗台边缘","P02":"指尖沿着窗台滑过"}`，视频用 V01、V02 等。核对每条原句是否真正体现了所见，不能把同一细节拆开充数。
+
+填主导风格 vibe、四层色盘 palette_4layer（环境、衣服、点缀、光色）和现场光 lighting_recipe。填 alluring_intent。pose_camera 同时记录同一图号的动作和机位原句。图片 shooting_mode 选前置自拍、对镜自拍、他拍、固定支架或后置自拍，组内每张 opening 写明同一拍法。每张或每个视频复制一个 shots 项，按 P01 或 V01 连续编号，分别写不同的 hook、framing_angle 和至少八字的 quote_in_prompt。全部摘句均从最终文本原样复制。
 
 ## 提交核对
 

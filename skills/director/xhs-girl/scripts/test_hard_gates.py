@@ -66,7 +66,7 @@ class HardGateTests(unittest.TestCase):
             self.assertIn("同组多钩子接力失败", res_bad.stdout)
             self.assertIn("未在提示词原文中兑现", res_bad.stdout)
 
-            # 2) Valid plan passes cleanly
+            # 2) Legacy plan must fail coverage
             good_plan = tmp_dir / "good_plan.json"
             good_plan.write_text(json.dumps({
                 "candidates_opened": ["R01", "R04", "R12", "R109", "R217", "R406"],
@@ -88,11 +88,10 @@ class HardGateTests(unittest.TestCase):
                 [sys.executable, str(SCRIPTS / "lint_prompt.py"), "--strict", "--plan", str(good_plan), str(f1), str(f2)],
                 capture_output=True, text=True,
             )
-            # Legacy cards still satisfy the field checks but cannot authorize submission.
+            # An old one-plus-two card is not full coverage, even with well-formed shots.
             self.assertEqual(res_ok.returncode, 1)
-            failures = [line for line in res_ok.stdout.splitlines() if line.startswith("FAIL")]
-            self.assertEqual(len(failures), 1, res_ok.stdout)
-            self.assertIn("会话", failures[0])
+            self.assertIn("会话", res_ok.stdout)
+            self.assertIn("逐图贡献", res_ok.stdout)
 
             # 3) Near-duplicate P01/P02 prompts fail set diversity check
             f2_dup = tmp_dir / "P02_dup.txt"

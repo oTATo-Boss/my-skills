@@ -4,7 +4,7 @@
 - kind: `local`
 - status: `confirmed`
 - source: 本地开发／维护目录 `skills/director/x-girl`；当前维护仓库 https://github.com/oTATo-Boss/my-skills
-- version: 8.0.0
+- version: 8.1.0
 - author: oTATo-Boss（用户本人）；2026-10-30 在当前对话明确确认本人制作，Agent 辅助编写／整理。
 - license: MIT
 - collected_at: unknown；没有可靠安装／导入日期。
@@ -111,3 +111,7 @@
 ## 8.0.0 · 2026-12-12
 
 合并本机 7.1.0 的独立改动，按用户确认的升级方案维护本包。465 张原图来源不变，11 张 S 经原图复核，其余 B 仅供局部取材。craft_source 区分复核记录与既有 visual.facets 整理，九区灰度来自原图。四张 S 候选与四张互补图，选一主两副。脚本为本地独立副本，使用 Python 标准库。检查记录见 scripts/test_session.py，覆盖程序约束，不代表成片质量评分。
+
+## 8.1.0 · 2026-12-12
+
+按用户反馈，维度数决定不同原图数。全部图号、维度和观察随会话保留，每条图片或视频提示词逐图核对独立原句。新增漏图、重复摘句和组内分摊的回归检查。图库内容由独立复核任务维护。

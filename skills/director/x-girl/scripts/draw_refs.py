@@ -131,12 +131,12 @@ def describe(record, role, *, brief=False):
     facets = record["visual"]["facets"]
     item = {
         "role": role,
-        "role_note": "仅作首轮抽样栏位，不做最终参考分工；必须用看图工具打开 file 原图，按 1张主母版灵魂锚点(65%) + 2~3张相容副参考(35%) 自主重分工。",
+        "role_note": "各维各抽一张不同原图，按图号记录独立观察与贡献。",
         "id": record["id"],
         "mode": record.get("mode", ""),
         "title": record["title"],
         "file": str((ROOT / record["file"]).resolve()),
-        "borrow": "先开原图看像素：选1张做主母版继承其极近距离×光比×主动能量化学反应，再从2~3张副参考提炼细带蕾丝/丝袜勒肉边界、穿法半开合动作与原生手机微痕，严禁8张图平均拼贴",
+        "borrow": "打开原图，提炼一个相容的可见细节，逐图融入同一画面。",
     }
     if not brief:
         item["observations"] = {
@@ -290,18 +290,18 @@ def main():
     expected_count = limit if targeted else len(GROUP_FACETS)
     status = "ready" if len(picks) == expected_count else "partial" if picks else "empty"
     first_step = ("逐张打开返回的 file 原图，判断这张图最出彩的微结构能否补足本次缺口。" if targeted else
-                  "必须用看图工具逐张打开整组候选原图（至少开满 6–8 张），看完再定方案：选定 1 张『主母版灵魂锚点』成套继承其半米内极近距离×物理光比×主动能量化学反应，再选 2–3 张相容『副参考』补细带蕾丝/丝袜勒肉边界、半开合进行时动作与原生手机指纹，严禁 8 图平均缝合。")
+                  "逐张打开所有原图，每图至少提炼一个能落在同一画面的独立细节。")
     payload = {
         "seed": seed,
         "mode": args.mode,
         "reference_status": status,
         "no_cute": args.no_cute,
-        "selection_strategy": "1张主母版灵魂锚点(占65%距离压迫×光比×主动能量) + 2~3张相容副参考(占35%细带丝袜勒肉边界/半开合动作/手机指纹) -> 落盘 设计卡.json 并过 lint_prompt.py --strict --plan",
+        "selection_strategy": "新设计每维一图，每图一项独立贡献；本命令只作检索，正式抽图用 compile_prompt.py draw --blind。",
         "missing_roles": [r for r in expected_roles if r not in picked_roles],
         "next_steps": [
             first_step,
             f"防单调收敛提醒：发/卖/要三档平权轮换（本次优先考虑档位：{' / '.join(suggested_tiers)}），禁止每次都默认选『发 + 日常表里反差』。",
-            "写 Prompt 前先落盘 设计卡.json（含 candidates_opened>=6、hero_ref、support_refs>=2、tier、vibe、四层色盘、唯一光影配方与每张不重复 hook），再用 lint_prompt.py --strict --plan 校验。",
+            "用 unlock 生成设计卡，补齐所有 contributions 及各张原句后运行 compile_and_lint。",
             "库图只用于视觉分析；生成附件按用户授权使用。",
         ],
         "references": picks,

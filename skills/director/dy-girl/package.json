@@ -1,6 +1,6 @@
 {
   "name": "dy-girl",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "category": "director",
   "description": "Douyin phone portrait and candid video direction using six local visual references, per-image text contributions, paired pose/camera, and submission checks.",
   "entry": "SKILL.md"

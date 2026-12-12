@@ -202,12 +202,14 @@ class DyGirlReferenceWorkflowTests(unittest.TestCase):
             draw.write_text(json.dumps(receipt))
             quotes = ["单侧门缝透入冷白微光", "酒红色细蕾丝拼接修身微V领针织短裙", "颈间戴细银链choker",
                       "她微抬下巴垂眸直视镜头", "一手轻撑胡桃木门框", "手机原相机高感微噪清晰自然"]
+            second_quotes = ["同一暗调玄关落地镜前", "酒红细蕾丝修身微V领针织短裙", "左手带酒红美甲",
+                             "她偏头斜睨镜中镜头", "她微侧身半蹲", "真实肤质纹理与直出微颗粒"]
             good_plan = tdir / "good.json"
             good_plan.write_text(json.dumps({
                 "candidates_opened": opened,
                 "contributions": [
-                    {"id": rid, "role": role, "observed": quote, "quote_in_prompt": quote}
-                    for rid, role, quote in zip(opened, ROLES, quotes)
+                    {"id": rid, "role": role, "observed": quote, "quote_in_prompt": {"P01": quote, "P02": second}}
+                    for rid, role, quote, second in zip(opened, ROLES, quotes, second_quotes)
                 ],
                 "alluring_intent": "暗调私密玄关用酒红紧身针织留沟层次与黑丝袜口微压对比冷白肌肤，双视角制造破墙拿捏张力",
                 "vibe": "暗调夜拍御姐",
