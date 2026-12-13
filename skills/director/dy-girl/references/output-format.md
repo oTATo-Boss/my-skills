@@ -2,7 +2,7 @@
 
 ## 按请求交付
 
-图片默认只交付第四部分的完整 Markdown 提示词，前三部分作为内部工作记录。视频或用户要求完整企划时按以下四部分组织。只看方案时给前三部分。只要 Prompt、成品或局部调整时，按用户指定范围提取。单张可用短卡，组图或多镜头把共用条件集中写一次。用户指定其他交付格式时按该格式展开。
+图片默认只交付第四部分的完整 Markdown 提示词，前三部分作为内部工作记录。视频或用户要求完整企划时按以下四部分组织。只看方案时给前三部分。只要 Prompt、成品或局部调整时，按用户指定范围提取。内部企划单张可用短卡，组图或多镜头把共用条件集中写一次。用户指定其他交付格式时按该格式展开。
 
 | 部分 | 内容 |
 |---|---|
@@ -47,7 +47,7 @@
 
 ### 图片 Prompt
 
-内部另按[审美验收](aesthetic-review.md)复核，brief、direction、review 和图号不得进入交付正文。每张交付一个 P 编号的 Markdown 文件，内含[固定正文](../templates/prompt_template.md)与[完整 JSON 动作卡](../templates/mode_template.json)。按[图片导演流程](image-direction.md)逐项填写，按[执行卡](execution-core.md#提交核对)先拼装再检查。全文一次交付，保留原始缩进，不附重复动作卡、分析过程或内部图号。用户需要直接复制时贴出完整文件原文。
+内部另按[审美验收](aesthetic-review.md)复核，按[九条短句](execution-core.md#图片)把可见决定逐项写入原始字段。brief、direction、review 等表单、理由和内部图号留在工作目录。每张交付一个 P 编号的 Markdown 文件，内含[固定正文](../templates/prompt_template.md)与[完整 JSON 动作卡](../templates/mode_template.json)。按[图片导演流程](image-direction.md)逐项填写，按[执行卡](execution-core.md#提交核对)先拼装再检查。全文一次交付，保留原始缩进，不附重复动作卡、分析过程或内部图号。用户需要直接复制时贴出完整文件原文。
 
 这里是图片流程终点。无需生图、上传、出片验收或等待后续任务。另行要求时才处理。
 

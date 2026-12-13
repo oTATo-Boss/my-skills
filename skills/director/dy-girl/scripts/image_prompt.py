@@ -108,7 +108,7 @@ def contains(node, quote):
     return quote_path(node, quote) is not None
 
 
-BRIEF = {"方向": "", "角色取舍": "", "候选": [], "选择理由": ""}
+BRIEF = {"方向": "探索", "用户限定": "", "角色取舍": "", "候选": [], "选择理由": ""}
 LANDMARKS = ("造型落点", "姿态落点", "表现落点", "机位落点")
 DIRECTION = ("造型图", "表现图", "主导图", "预期", "反差", "表达", "保留关系", *LANDMARKS)
 REVIEW = ("造型原句", "轮廓原句", "表现原句", "构图原句", "去掉后损失", "判定")
@@ -120,7 +120,7 @@ def normalized(text):
 
 def check_notes(row, keys, label):
     if not isinstance(row, dict):
-        raise ValueError(f"{label} 缺少记录，请使用 v7 设计卡")
+        raise ValueError(f"{label} 缺少记录，请使用 v8 设计卡")
     seen = set()
     for key in keys:
         value = normalized(require_text(row.get(key), f"{label}.{key}"))
@@ -130,11 +130,35 @@ def check_notes(row, keys, label):
 
 
 AXES = ("造型", "姿态", "交流")
-VETOES = ("常规通勤", "装饰替代", "姿态机位丢失", "反差靠解释", "偏离图库")
+VETOES = ("常规通勤", "装饰替代", "姿态机位丢失", "反差靠解释", "偏离图库",
+          "身形不清", "表演被动", "氛围脱节", "仅有反差")
+
+# Paths are relative to the original 98-field action card. Never add planning fields to it.
+MOOD = "整体氛围与情绪传达"
+ACT = "动态动作库"
+OUTFIT = ("角色与服装", "服装")
+POSE = (ACT, "动作选项", "人物动作骨架")
+FACE = (ACT, "动作选项", "人物表情神态")
+INTENT_PATHS = {
+    "vibe": ("角色与服装", "角色", "气质与表情基调"),
+    "alluring_intent": (MOOD, "直观视觉情绪"),
+    "反差": (MOOD, "故事悬念与张力"),
+    "hook": (ACT, "关键词"),
+}
+VISIBLE_PATHS = {
+    "剪裁": [OUTFIT + (k,) for k in ("上装", "下装", "穿着状态")],
+    "身形": [OUTFIT + ("版型与材质",), OUTFIT + ("穿着状态",), POSE + ("人体物理力学反馈",)],
+    "动作": [POSE + (k,) for k in ("整体体位", "左手", "右手", "下肢", "上半身扭转", "下半身与臀部", "动态瞬间")],
+    "神态": [FACE + (k,) for k in ("眼神控制", "嘴部细节", "神态气质")] + [POSE + ("头部",)],
+    "氛围": [("光影与色彩表现", k) for k in ("主要光源环境", "阴影特征")] + [(ACT, "光影目的")],
+}
 
 
 def new_brief():
-    return dict(BRIEF, 候选=[dict(侧重=axis, 方案="", 同框依据="", 否决项=None) for axis in AXES])
+    return dict(BRIEF, 候选=[
+        dict(侧重=axis, 方案="", 同框依据="", **dict.fromkeys(VISIBLE_PATHS, ""), 否决项=None)
+        for axis in AXES
+    ])
 
 
 def check_veto(row, label, selected=True):
@@ -150,15 +174,64 @@ def check_options(brief):
     options = brief.get("候选")
     if not axes or not isinstance(options, list) or len(options) != len(axes):
         raise ValueError("brief.候选：探索需造型、姿态、交流各一个方案，定向只写一个")
+    limit = brief.get("用户限定", "")
+    if limit:
+        require_text(limit, "用户限定")
+        if brief["方向"] != "定向" or len(normalized(limit)) < 6:
+            raise ValueError("用户限定仅记录明确的服装、露肤或构图要求，按定向处理")
     for index, option in enumerate(options):
         label = f"候选 {index + 1}"
-        check_notes(option, ("侧重", "方案", "同框依据"), label)
+        check_notes(option, ("侧重", "方案", "同框依据", *VISIBLE_PATHS), label)
+        check_visible(option, label)
+        if not limit and not re.search(r"(?<![不未没遮])露(?:出)?[^，。；！、]{0,12}(?:肩|背|腰|腹|腿|锁骨|臂|颈|脐)", option["剪裁"]):
+            raise ValueError(f"{label}.剪裁 须写明露肤边界，受用户服装或画框限制时记录用户限定")
         check_veto(option, label, selected=index == 0)
     if sorted(o["侧重"] for o in options) != sorted(axes):
         raise ValueError("候选侧重须覆盖对应方向")
     for key in ("方案", "同框依据"):
         if len({normalized(o[key]) for o in options}) != len(options):
             raise ValueError(f"候选{key}不能重复")
+
+    if len(options) > 1:
+        for key in VISIBLE_PATHS:
+            if len({normalized(o[key]) for o in options}) == 1:
+                raise ValueError(f"候选{key}完全相同，请比较不同的完整造型和表达")
+
+
+def check_visible(look, label):
+    for key in VISIBLE_PATHS:
+        if len(normalized(require_text(look.get(key), f"{label}.{key}"))) < 6:
+            raise ValueError(f"{label}.{key} 至少写六个有效字，说明画面中能看到什么")
+
+
+def intended_phrases(plan, shot):
+    """Preflight and final verification share the same shot-level routing."""
+    winner = plan["brief"]["候选"][0]
+    changes = shot.get("画面变化", {})
+    if (not isinstance(changes, dict) or (shot["id"] == "P01" and changes)
+            or set(changes) - {"动作", "身形", "神态", "氛围"}):
+        raise ValueError(f'{shot["id"]}.画面变化 仅后续组图可调整身形、动作、神态与氛围')
+    visible = {k: changes.get(k, winner[k]) for k in VISIBLE_PATHS}
+    check_visible(visible, shot["id"])
+    phrases = dict(vibe=plan["vibe"], alluring_intent=plan["alluring_intent"],
+                   反差=shot["direction"]["反差"], hook=shot["hook"], **visible)
+    check_notes(phrases, phrases.keys(), f'{shot["id"]} 成稿短句')
+    return phrases
+
+
+def verify_translation(plan, shot, body):
+    paths = dict(VISIBLE_PATHS, **{k: [v] for k, v in INTENT_PATHS.items()})
+    authored = dict(field_values(body))
+    result = {}
+    for key, phrase in intended_phrases(plan, shot).items():
+        for path in paths[key]:
+            if phrase in authored[path]:
+                result[key] = list(path)
+                break
+        else:
+            fields = "、".join(path[-1] for path in paths[key])
+            raise ValueError(f'{shot["id"]}.{key} 未落实到 {fields}，请核对成稿或重新预检')
+    return result
 
 
 def check_roles(plan, shot):
@@ -188,12 +261,16 @@ def preflight(plan):
         raise ValueError("预检前须填写 shooting_mode")
     if len(normalized(require_text(plan.get("alluring_intent"), "创作目的"))) < 10:
         raise ValueError("创作目的须说明人物态度与吸引力来源")
+    if len(normalized(require_text(plan.get("vibe"), "vibe"))) < 4:
+        raise ValueError("vibe 需写出人物的具体气质")
     if not plan.get("shots"):
         raise ValueError("缺少逐张创作设计")
     for shot in plan["shots"]:
         key = shot["id"]
         check_roles(plan, shot)
-        require_text(shot.get("hook"), f"{key}.hook")
+        if len(normalized(require_text(shot.get("hook"), f"{key}.hook"))) < 6:
+            raise ValueError(f"{key}.hook 需写出第一眼看见的关系")
+        intended_phrases(plan, shot)
 
 
 def verify_review(plan, shot, body):
@@ -276,6 +353,7 @@ def render(plan, shot):
     if not contains(body, shot["quote_in_prompt"]):
         raise ValueError("主视觉原句须出自动作卡")
     verify_review(plan, shot, body)
+    verify_translation(plan, shot, body)
     rules = plan["reference_rules"]
     profile = plan["profile_prompt"]
     if not isinstance(rules, list) or not isinstance(profile, str):

@@ -37,7 +37,14 @@ OBS = [
 
 
 def option(axis, text, contrast):
-    return dict(侧重=axis, 方案=text, 同框依据=contrast, 否决项=[])
+    looks = {
+        "姿态": ("斜领针织露出一侧肩线", "侧腰收进立体褶裥", "重心换到前腿同时转肩", "眼尾带笑却抿住唇", "门外硬光切过近肩"),
+        "交流": ("削肩短背心露出整段手臂", "背部线条与直发分开", "手臂架到镜框上沿", "侧眼越过镜面看过来", "侧窗光擦过下颌"),
+    }
+    keys = ("剪裁", "身形", "动作", "神态", "氛围")
+    chosen = ("浅灰针织开衫内叠白棉衬衫", "细罗纹针织贴住上臂", "左手撑住木椅扶手",
+              "双唇轻合，一侧嘴角刚向上提", "右侧偏上透入柔和窗光")
+    return dict(侧重=axis, 方案=text, 同框依据=contrast, 否决项=[], **dict(zip(keys, looks.get(axis, chosen), strict=True)))
 
 
 def image_plan(folder):
@@ -64,7 +71,7 @@ def image_plan(folder):
     cli.unlock(folder)
     plan = cli.read(folder / "设计卡.json")
     plan.update(
-        vibe="日常",
+        vibe="安静的侧脸带一点挑衅",
         palette_4layer="木棕、浅灰、银色与暖白窗光",
         lighting_recipe="右侧窗光",
         alluring_intent="回头时让视线先越过肩线落在镜头旁",
@@ -72,7 +79,7 @@ def image_plan(folder):
     )
     shot = plan["shots"][0]
     assert "slots" not in shot
-    shot.update(hook="半回头", framing_angle="右前方俯拍半身", quote_in_prompt=OBS[0][-1])
+    shot.update(hook="肩线未转眼神先到", framing_angle="右前方俯拍半身", quote_in_prompt=OBS[0][-1])
     shot["pose_camera"].update(pose_quote=OBS[4][-1], camera_quote="右前方轻微俯拍")
     for row, obs in zip(plan["contributions"], OBS, strict=True):
         row["quote_in_prompt"] = obs[-1]
@@ -86,6 +93,12 @@ def image_plan(folder):
     shot["retention"] = {row["id"]: "保留了原图中的" + row["observed"]["视觉作用"]
                          for row in plan["contributions"]}
     shot["review"].update(造型原句="浅灰针织开衫内叠白棉衬衫", 轮廓原句="硬挺棉领从柔软前襟里翻出来", 否决项=[])
+    plan["brief"]["用户限定"] = "用户指定长袖叠穿白衬衫"
+    shot["画面变化"] = {}
+    body = example[ROOT]
+    body["角色与服装"]["角色"]["气质与表情基调"] = plan["vibe"]
+    body["整体氛围与情绪传达"].update(直观视觉情绪=plan["alluring_intent"], 故事悬念与张力=shot["direction"]["反差"])
+    body["动态动作库"]["关键词"] = shot["hook"]
     return receipt, plan
 
 
@@ -103,6 +116,92 @@ class ImageDelivery(unittest.TestCase):
         (self.path / "设计卡.json").write_text(json.dumps(self.plan, ensure_ascii=False))
         cli.record_preflight(self.path, self.plan)
         return cli.compile_and_lint(self.path, attachments)
+
+    def test_direction_reaches_only_the_right_fields(self):
+        mood = self.card["整体氛围与情绪传达"]
+        for section, field in [
+            (mood, "直观视觉情绪"), (mood, "故事悬念与张力"),
+            (self.card["角色与服装"]["角色"], "气质与表情基调"),
+            (self.card["动态动作库"], "关键词"),
+        ]:
+            with self.subTest(field=field):
+                original = section[field]
+                section[field] = "朋友看着她安静地坐着"
+                mood["感官通感暗示"] = original
+                with self.assertRaisesRegex(ValueError, field):
+                    self.compile()
+                section[field] = original
+
+    def test_selected_concept_must_survive_in_visible_fields(self):
+        option = self.plan["brief"]["候选"][0]
+        for k in ("剪裁", "身形", "动作", "神态", "氛围"):
+            old = option[k]
+            with self.subTest(k=k):
+                option[k] = "侧窗的暖光落在窄镜框上"
+                self.card["整体氛围与情绪传达"]["感官通感暗示"] = option[k]
+                with self.assertRaisesRegex(ValueError, k):
+                    self.compile()
+            option[k] = old
+
+    def test_no_empty_or_identical_proposals_even_when_titles_differ(self):
+        brief = self.plan["brief"]
+        brief["方向"] = "探索"
+        brief["用户限定"] = ""
+        brief["候选"][0]["剪裁"] = "大方领露出两侧锁骨"
+        brief["候选"][0]["侧重"] = "造型"
+        brief["候选"].extend([option("姿态", "保持侧面", "握住门框和回望"),
+                              option("交流", "对镜而立", "斜线镜框和嘴角")])
+        for key in ("剪裁", "身形", "动作", "神态", "氛围"):
+            previous = [o[key] for o in brief["候选"]]
+            for o in brief["候选"]:
+                o[key] = previous[0]
+            with self.subTest(k=key), self.assertRaisesRegex(ValueError, key):
+                cli.image_prompt.preflight(self.plan)
+            for o, old in zip(brief["候选"], previous, strict=True):
+                o[key] = old
+        brief["候选"][2]["氛围"] = ""
+        with self.assertRaisesRegex(ValueError, "氛围"):
+            cli.image_prompt.preflight(self.plan)
+
+    def test_user_boundaries_and_genuine_free_styling(self):
+        brief = self.plan["brief"]
+        self.compile()
+        brief["用户限定"] = ""
+        with self.assertRaisesRegex(ValueError, "露肤"):
+            cli.image_prompt.preflight(self.plan)
+        brief["候选"][0]["剪裁"] = "短上衣和裙腰之间露出一段侧腰"
+        cli.image_prompt.preflight(self.plan)
+        brief["候选"][0]["剪裁"] = "外套口袋露出银色金扣"
+        with self.assertRaisesRegex(ValueError, "露肤"):
+            cli.image_prompt.preflight(self.plan)
+        brief["候选"][0]["剪裁"] = "长袖上衣完全遮住肩腰腿部"
+        with self.assertRaisesRegex(ValueError, "露肤"):
+            cli.image_prompt.preflight(self.plan)
+
+    def test_new_vetoes_and_invalid_overrides(self):
+        for flag in ("身形不清", "表演被动", "氛围脱节", "仅有反差"):
+            self.shot["review"]["否决项"] = [flag]
+            with self.assertRaisesRegex(ValueError, "命中否决"):
+                self.compile()
+        self.shot["review"]["否决项"] = []
+        self.shot["画面变化"] = {"剪裁": "改为另一套衣服"}
+        with self.assertRaisesRegex(ValueError, "画面变化"):
+            self.compile()
+
+    def test_vibe_part_of_preflight(self):
+        before = cli.decision_digest(self.plan)
+        self.plan["vibe"] = "换成另一种气质"
+        self.assertNotEqual(before, cli.decision_digest(self.plan))
+
+    def test_later_shots_need_their_own_visible_performance(self):
+        second = deepcopy(self.shot)
+        second.update(id="P02", hook="第二张手势截住窗光", 画面变化={"神态": "左眼笑闭右眉微微一挑"})
+        second["action_json"][ROOT]["动态动作库"]["关键词"] = second["hook"]
+        self.plan["shots"].append(second)
+        with self.assertRaisesRegex(ValueError, "P02.*神态"):
+            cli.build(self.path, self.plan)
+        second["action_json"][ROOT]["动态动作库"]["动作选项"]["人物表情神态"]["神态气质"] = second["画面变化"]["神态"]
+        self.assertIn("P02.md", cli.build(self.path, self.plan))
 
     def test_preflight_required_and_changes_need_fresh_check(self):
         path = self.path / "设计卡.json"
@@ -130,6 +229,8 @@ class ImageDelivery(unittest.TestCase):
         self.shot["action_json"] = cli.image_prompt.schema()
         brief = self.plan["brief"]
         brief["方向"] = "探索"
+        brief["用户限定"] = ""
+        brief["候选"][0]["剪裁"] = "大方领露出两侧锁骨"
         brief["候选"][0]["侧重"] = "造型"
         brief["候选"].append(option("姿态", "站在逆光处收肩", "转肩与光的切面"))
         with self.assertRaisesRegex(ValueError, "候选"):
@@ -223,6 +324,9 @@ class ImageDelivery(unittest.TestCase):
         result = self.compile()
         self.assertEqual(result["files"], ["P01.md"])
         self.assertEqual(len(result["trace"]["P01"]), 6)
+        routes = result["创意核对"]["P01"]
+        self.assertEqual(len(routes), 9)
+        self.assertEqual(routes["hook"], ["动态动作库", "关键词"])
         for row in self.plan["contributions"]:
             path = result["trace"]["P01"][row["id"]]
             value = self.shot["action_json"]
@@ -322,12 +426,12 @@ class ImageDelivery(unittest.TestCase):
 
     def test_group_and_user_inputs(self):
         second = deepcopy(self.shot)
-        second.update(id="P02", hook="撑椅抬头", framing_angle="中近景裁至上臂")
+        second.update(id="P02", hook="撑椅抬头让发丝滑落", framing_angle="中近景裁至上臂")
         self.plan["shots"].append(second)
         with self.assertRaises(ValueError):
             self.compile()
         body = second["action_json"][ROOT]["动态动作库"]
-        body.update(动作名称="收肩抬眼", 整体视觉="窗前停住半秒，余光扫向窗台")
+        body.update(关键词=second["hook"], 动作名称="收肩抬眼", 整体视觉="窗前停住半秒，余光扫向窗台")
         body["动作选项"]["人物动作骨架"].update(
             整体体位="坐直后向前靠近镜头", 头部="下巴轻抬，发丝垂到脸侧", 右手="右手停在窗边整理发夹"
         )

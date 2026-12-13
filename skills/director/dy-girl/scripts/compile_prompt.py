@@ -218,6 +218,7 @@ def unlock(folder):
     if DY:
         if not video:
             plan["brief"] = image_prompt.new_brief()
+            shot["画面变化"] = {}
             shot["direction"] = dict.fromkeys(image_prompt.DIRECTION, "")
             shot["review"] = dict(dict.fromkeys(image_prompt.REVIEW, ""), 否决项=None)
             shot["retention"] = dict.fromkeys(ids, "")
@@ -355,9 +356,9 @@ def validate_contributions(ids, contributions, texts, observations=None):
 
 
 def decision_digest(plan):
-    decisions = {k: plan[k] for k in ("session_token", "brief", "alluring_intent", "shooting_mode")}
+    decisions = {k: plan[k] for k in ("session_token", "brief", "vibe", "alluring_intent", "shooting_mode")}
     decisions["shots"] = [
-        [s["id"], s["hook"], s["direction"], s["pose_camera"]["ref"]] for s in plan["shots"]
+        [s["id"], s["hook"], s["direction"], s.get("画面变化", {}), s["pose_camera"]["ref"]] for s in plan["shots"]
     ]
     return digest(json.dumps(decisions, sort_keys=True).encode())
 
@@ -461,6 +462,10 @@ def compile_and_lint(folder, attachments):
     report = {"files": list(result), "checks": run.stdout}
     if plan["mode"] == "image":
         report["trace"] = image_prompt.trace(plan)
+        report["创意核对"] = {
+            shot["id"]: image_prompt.verify_translation(plan, shot, shot["action_json"][image_prompt.ROOT_KEY])
+            for shot in plan["shots"]
+        }
     return report
 
 
@@ -498,7 +503,8 @@ def main():
             check(receipt["mode"] == plan["mode"] == "image" and plan["candidates_opened"] == ids,
                   "预检只用于本次图片设计")
             record_preflight(folder, plan)
-            result = {"设计记录": "完整，须另行判断创意是否成立", "选中方案": plan["brief"]["候选"][0]}
+            result = {"设计记录": "完整，须另行判断创意是否成立", "选中方案": plan["brief"]["候选"][0],
+                      "成稿短句": {s["id"]: image_prompt.intended_phrases(plan, s) for s in plan["shots"]}}
         else:
             result = compile_and_lint(folder, args.attachment)
         print(json.dumps(result, ensure_ascii=False, indent=2))

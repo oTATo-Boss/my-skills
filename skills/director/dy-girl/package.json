@@ -1,6 +1,6 @@
 {
   "name": "dy-girl",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "category": "director",
   "description": "Douyin adult fashion portraits and phone videos. Compare visual concepts, preserve silhouette, pose and expression from six local references and deliver Markdown with a complete 98-field JSON image prompt.",
   "entry": "SKILL.md"
