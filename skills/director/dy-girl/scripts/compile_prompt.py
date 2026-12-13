@@ -217,9 +217,10 @@ def unlock(folder):
     ]
     if DY:
         if not video:
-            plan["brief"] = dict(image_prompt.BRIEF, 候选=[])
+            plan["brief"] = image_prompt.new_brief()
             shot["direction"] = dict.fromkeys(image_prompt.DIRECTION, "")
-            shot["review"] = dict.fromkeys(image_prompt.REVIEW, "")
+            shot["review"] = dict(dict.fromkeys(image_prompt.REVIEW, ""), 否决项=None)
+            shot["retention"] = dict.fromkeys(ids, "")
             plan.update(shooting_mode="", profile_prompt="", reference_rules=[], identity_refs=None)
         plan["alluring_intent"] = ""
         pose_ref = next(
@@ -353,6 +354,21 @@ def validate_contributions(ids, contributions, texts, observations=None):
             used[key].append(detail)
 
 
+def decision_digest(plan):
+    decisions = {k: plan[k] for k in ("session_token", "brief", "alluring_intent", "shooting_mode")}
+    decisions["shots"] = [
+        [s["id"], s["hook"], s["direction"], s["pose_camera"]["ref"]] for s in plan["shots"]
+    ]
+    return digest(json.dumps(decisions, sort_keys=True).encode())
+
+
+def record_preflight(folder, plan):
+    image_prompt.preflight(plan)
+    checkpoint = folder / ".reference-session/preflight.sha256"
+    check(not checkpoint.is_symlink(), "preflight 文件不能是链接")
+    checkpoint.write_text(decision_digest(plan), encoding="ascii")
+
+
 def build(folder, plan):
     receipt, ids, rows = verify_draw(folder)
     lock = read(folder / ".reference-session/unlock.json")
@@ -410,6 +426,10 @@ def strict_check(plan_path, texts, mode, draw_path=None, attachments=()):
 def compile_and_lint(folder, attachments):
     plan = read(folder / "设计卡.json")
     result = build(folder, plan)
+    if plan["mode"] == "image":
+        checkpoint = folder / ".reference-session/preflight.sha256"
+        check(checkpoint.is_file() and checkpoint.read_text(encoding="ascii") == decision_digest(plan),
+              "未预检或已更换创意，请重新执行 preflight")
     cmd = [
         sys.executable,
         str(ROOT / "scripts/lint_prompt.py"),
@@ -477,7 +497,7 @@ def main():
             receipt, ids, _ = verify_draw(folder)
             check(receipt["mode"] == plan["mode"] == "image" and plan["candidates_opened"] == ids,
                   "预检只用于本次图片设计")
-            image_prompt.preflight(plan)
+            record_preflight(folder, plan)
             result = {"设计记录": "完整，须另行判断创意是否成立", "选中方案": plan["brief"]["候选"][0]}
         else:
             result = compile_and_lint(folder, args.attachment)

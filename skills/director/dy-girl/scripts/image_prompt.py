@@ -109,8 +109,9 @@ def contains(node, quote):
 
 
 BRIEF = {"方向": "", "角色取舍": "", "候选": [], "选择理由": ""}
-DIRECTION = ("主导图", "预期", "反差", "表达", "保留关系")
-REVIEW = ("造型原句", "表现原句", "构图原句", "去掉后损失", "判定")
+LANDMARKS = ("造型落点", "姿态落点", "表现落点", "机位落点")
+DIRECTION = ("造型图", "表现图", "主导图", "预期", "反差", "表达", "保留关系", *LANDMARKS)
+REVIEW = ("造型原句", "轮廓原句", "表现原句", "构图原句", "去掉后损失", "判定")
 
 
 def normalized(text):
@@ -119,7 +120,7 @@ def normalized(text):
 
 def check_notes(row, keys, label):
     if not isinstance(row, dict):
-        raise ValueError(f"{label} 缺少记录，请使用 v6 设计卡")
+        raise ValueError(f"{label} 缺少记录，请使用 v7 设计卡")
     seen = set()
     for key in keys:
         value = normalized(require_text(row.get(key), f"{label}.{key}"))
@@ -128,27 +129,70 @@ def check_notes(row, keys, label):
         seen.add(value)
 
 
+AXES = ("造型", "姿态", "交流")
+VETOES = ("常规通勤", "装饰替代", "姿态机位丢失", "反差靠解释", "偏离图库")
+
+
+def new_brief():
+    return dict(BRIEF, 候选=[dict(侧重=axis, 方案="", 同框依据="", 否决项=None) for axis in AXES])
+
+
+def check_veto(row, label, selected=True):
+    flags = row.get("否决项")
+    if not isinstance(flags, list) or any(item not in VETOES for item in flags):
+        raise ValueError(f"{label} 需逐项核实否决项，无命中时填写空数组")
+    if selected and flags:
+        raise ValueError(f"{label} 命中否决项 {flags}，请重新设计")
+
+
+def check_options(brief):
+    axes = {"探索": AXES, "定向": ("定向",)}.get(brief["方向"])
+    options = brief.get("候选")
+    if not axes or not isinstance(options, list) or len(options) != len(axes):
+        raise ValueError("brief.候选：探索需造型、姿态、交流各一个方案，定向只写一个")
+    for index, option in enumerate(options):
+        label = f"候选 {index + 1}"
+        check_notes(option, ("侧重", "方案", "同框依据"), label)
+        check_veto(option, label, selected=index == 0)
+    if sorted(o["侧重"] for o in options) != sorted(axes):
+        raise ValueError("候选侧重须覆盖对应方向")
+    for key in ("方案", "同框依据"):
+        if len({normalized(o[key]) for o in options}) != len(options):
+            raise ValueError(f"候选{key}不能重复")
+
+
+def check_roles(plan, shot):
+    direction = shot.get("direction")
+    label = f'{shot["id"]}.direction'
+    check_notes(direction, DIRECTION[3:], label)
+    for field in LANDMARKS:
+        if len(normalized(direction[field])) < 6:
+            raise ValueError(f"{label}.{field} 至少写六个有效字")
+    pair = shot.get("pose_camera")
+    if not isinstance(pair, dict):
+        raise ValueError("缺少 pose_camera 动作与机位分工")
+    leads = (direction.get("造型图"), pair.get("ref"), direction.get("表现图"))
+    if any(r not in plan["candidates_opened"] for r in leads) or len(set(leads)) != 3:
+        raise ValueError(f"{label} 分工须来自三张不同的本轮原图，姿态和机位同源")
+    if direction.get("主导图") not in leads:
+        raise ValueError(f"{label}.主导图须属于造型、姿态机位或表现图")
+    return leads
+
+
 def preflight(plan):
     """Check creative decisions without requiring a filled action card."""
     brief = plan.get("brief")
     check_notes(brief, ("方向", "角色取舍", "选择理由"), "brief")
-    count = {"定向": (1,), "探索": (2, 3)}.get(brief["方向"])
-    options = brief.get("候选")
-    if not count or not isinstance(options, list) or len(options) not in count:
-        raise ValueError("brief.候选：定向写一个方案，探索写两至三个方案，第一项为选中方案")
-    options = [normalized(require_text(item, "候选")) for item in options]
-    if not all(options) or len(set(options)) != len(options):
-        raise ValueError("候选需要不同的设计")
+    check_options(brief)
+    if plan.get("shooting_mode") not in MODES:
+        raise ValueError("预检前须填写 shooting_mode")
     if len(normalized(require_text(plan.get("alluring_intent"), "创作目的"))) < 10:
         raise ValueError("创作目的须说明人物态度与吸引力来源")
     if not plan.get("shots"):
         raise ValueError("缺少逐张创作设计")
     for shot in plan["shots"]:
         key = shot["id"]
-        direction = shot.get("direction")
-        check_notes(direction, DIRECTION, key)
-        if direction["主导图"] not in plan["candidates_opened"]:
-            raise ValueError(f"{key}.主导图须属于本次六图")
+        check_roles(plan, shot)
         require_text(shot.get("hook"), f"{key}.hook")
 
 
@@ -162,16 +206,49 @@ def verify_review(plan, shot, body):
     check_notes(review, REVIEW, f"{key}.review")
     if review["判定"] != "通过":
         raise ValueError(f"{key}.判定要求退回修改，未通过不可交付")
+    check_veto(review, key)
+    ids = plan["candidates_opened"]
+    retention = shot.get("retention")
+    if not isinstance(retention, dict) or set(retention) != set(ids):
+        raise ValueError(f"{key}.retention 需逐图复核本轮六项价值")
+    check_notes(retention, ids, f"{key}.retention")
     framing = body["角色位置与构图模块"]
+    clothing = body["角色与服装"]["服装"]
+    performance = action["动作选项"]["人物表情神态"]
+    pose = action["动作选项"]["人物动作骨架"]
     scopes = {
-        "造型原句": [body["角色与服装"]["服装"], body["角色与服装"]["角色"]],
-        "表现原句": [action["动作选项"]],
+        "造型原句": [clothing["上装"], clothing["下装"]],
+        "轮廓原句": [clothing["版型与材质"], clothing["穿着状态"]],
+        "表现原句": [performance, pose["头部"], pose["动态瞬间"]],
         "构图原句": [action["镜头语言"], framing["人物相对裁切"], framing["镜头相对人物与背景"], framing["景别与机位"]],
     }
     for field, nodes in scopes.items():
         quote = review[field]
         if len(normalized(quote)) < 6 or not any(contains(node, quote) for node in nodes):
             raise ValueError(f"{key}.{field} 须从对应动作卡字段逐字摘录至少六个有效字")
+
+    # Bind each lead to its actual contribution, including per-shot quotes.
+    style, movement, expression = check_roles(plan, shot)
+    targets = {
+        style: scopes["造型原句"] + scopes["轮廓原句"],
+        movement: [pose],
+        expression: scopes["表现原句"],
+    }
+    if shot["direction"]["机位落点"] not in shot["pose_camera"]["camera_quote"]:
+        raise ValueError(f"{key} 机位落点未在 camera_quote 兑现")
+    fields = dict(zip(targets, LANDMARKS[:3], strict=True))
+    for row in plan["contributions"]:
+        rid = row["id"]
+        if rid not in targets:
+            continue
+        quote = row.get("quote_in_prompt")
+        if isinstance(quote, dict):
+            quote = quote.get(key)
+        if not any(contains(node, quote) for node in targets[rid]):
+            raise ValueError(f"{key} 逐图贡献 {rid} 与造型、动作或表现分工不符")
+        field = fields[rid]
+        if shot["direction"][field] not in quote:
+            raise ValueError(f"{key} {rid} 的{field}未在该图贡献原句兑现")
 
 
 def render(plan, shot):

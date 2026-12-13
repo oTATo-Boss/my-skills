@@ -12,7 +12,7 @@ class Examples(unittest.TestCase):
     def test_documents(self):
         for code in "ABCDEFGH":
             with self.subTest(case=code):
-                folder = EXAMPLES / code
+                folder = EXAMPLES / "experimental" / code
                 self.assertEqual([p.name[:2] for p in sorted(folder.glob("*.md"))],
                                  ["01", "02", "03", "04", "05", "06"])
                 text = (folder / "05-完整生图提示词.md").read_text()

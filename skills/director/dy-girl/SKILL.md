@@ -2,14 +2,16 @@
 name: dy-girl
 description: "Use when directing Douyin adult fashion portraits or short phone videos. 抖音成年女性擦边、反差穿搭、镜头表现、随手拍、他拍、自拍、对镜与六图反推。图片按张交付完整 Markdown + 98 字段 JSON，不自动生图。"
 metadata:
-  version: "6.0.0"
+  version: "7.0.0"
 ---
 
-# dy-girl · 抖音成年女性手机人像与短视频导演 v6.0.0
+# dy-girl · 抖音成年女性手机人像与短视频导演 v7.0.0
 
 **目标**。图片默认走抖音成年女性擦边时尚路线。画面要有人物主动表达的魅力、大胆而有分寸的造型、能从同一画框读出的反差和真实手机质感。先确定观众会在哪里停住、她如何回应镜头、再看一眼会发现什么。脸漂亮、衣服精致、故事合理、结构检查通过，单独都不足以交付。
 
-**冲突顺序**。先遵守用户锁定的身份、服饰、拍法与内容边界。仅限成年角色，重要部位完整遮挡。依次保住垂类目标、人物表现与造型反差、图库学习与原创、摄影物理和完整交付。冲突时重做未锁定的设计，不能牺牲人体可行性或省略字段。手机感决定成像，人物可以精心打扮、主动选择镜头。
+**冲突顺序**。P0 用户要求、成年角色身份和内容边界。P1 目标图库的审美与第一眼吸引力。P2 大胆的成人时尚造型、人物表现和同框反差。P3 原图关键关系与原创融合。P4 拍摄关系和手机质感。P5 环境、光色与细节。下一级无法补偿上一级的缺失。仅限成年角色，重要部位完整遮挡。身份、用户指定服饰与拍法、人体物理和完整交付始终成立。
+
+**先看剪影，再看细节**。默认方向下，只剩通勤照、穿搭目录、一般漂亮自拍就退回。先读[案例状态与两份反例](references/examples/README.md)及[五项否决](references/aesthetic-review.md)。同一画框要能看到版型、人物的选择、动作与视角形成的关系。三张不同原图分别负责服装大形、动作与机位、人物表现，另三张各自解决一个可见问题。
 
 **交付**。单张、独立多张、连续组图、已有角色的新创作都执行以下必读流程。每张交付一份 9:16 完整 Markdown，固定正文及内嵌 98 字段 JSON 缺一不可。到提示词为止。只有用户另行明确要求才生成、审片或发布，生成不授权发布。库内 147 张精选图及裁剪、拼图、变体只供本地分析，永不上传。仅将本次用户指定的外部素材按职责和顺序列为附件。
 
@@ -23,11 +25,11 @@ metadata:
 | 2 看角色 | [图片反推与摄影设计](references/image-direction.md)、[服装造型](references/fashion-design.md) | 亲看角色图。单列身份、锁定项、造型价值、可改项。用户文字档案原样保留，仅有身份图时据可见特征填写第 4 节 |
 | 3 取六图 | [执行卡](references/execution-core.md) | 查近期记录，盲抽六张互异原图。独立多张每张新会话，用 --exclude 排除本批已用图。连续组图共用六图、拍法、原衣与主光 |
 | 4 反推 | [参考图学习](references/reference-learning.md)、[逐图反推](references/image-direction.md) | 按回执逐张打开原图，每图六项观察，明确删去会损失什么。写完再解锁，身份图另列 |
-| 5 导演取舍 | [导演综合创作](references/creative-direction.md)、[人物表现](references/character-performance.md) | 无方向比较 2–3 个候选，定向直接深化。明确主导关系、反差、原创取舍和观看者位置，保留六份独立贡献 |
+| 5 导演取舍 | [导演综合创作](references/creative-direction.md)、[人物表现](references/character-performance.md) | 无方向比较造型、姿态、交流三个候选，定向只深化指定方案。明确主导关系、反差、原创取舍和观看者位置，保留六份独立贡献 |
 | 6 定摄影 | [拍摄关系](references/image-direction.md)、[色彩](references/color-order.md)、[光影](references/lighting-finish-recipes.md)、[抖音节奏](references/douyin-rhythm.md) | 同图取动作和机位，落实支点、服装受力、双手职责、视线、四边、单套主光与安全区 |
 | 7 预检 | [审美验收](references/aesthetic-review.md)、[排错](references/troubleshooting.md) | 先写创作目的和逐张设计，执行 preflight。消除只靠颜值、道具或故事的方案，再填动作卡 |
 | 8 写整稿 | [图片输出](references/output-format.md#图片-prompt)、[固定正文](templates/prompt_template.md)、[完整动作卡](templates/mode_template.json)、[案例使用说明](references/examples/README.md) | 逐字段写本次画面。示例只校准，不套用角色或情节。非他拍在执行指令说明实际拍法和持机关系 |
-| 9 复核交付 | [审美验收](references/aesthetic-review.md)、[提交核对](references/execution-core.md#提交核对) | 逐张复核七项并填写 review，编译和严格检查，打开输出逐图对照。创意不成立回第 5 步，表达漏项回第 8 步。交付 P01.md 等后停止 |
+| 9 复核交付 | [审美验收](references/aesthetic-review.md)、[提交核对](references/execution-core.md#提交核对) | 逐张核对六图与六项标准，填写 retention、review 并检查五项否决，编译和严格检查，打开输出逐图对照。创意不成立回第 5 步，表达漏项回第 8 步。交付 P01.md 等后停止 |
 
 **特殊输入**。用户指定原图忠实复拍或局部审改时，沿用指定素材和修改范围，不强制另抽六图。需要完整提示词仍用相同模板，按执行卡末段检查。分析、方案任务在用户要求的阶段结束。缺图时区分 partial 与 empty，保留已找到的样本，按缺口放宽未锁定条件。禁止用猜测补身份。连续组图与独立单张的区别见[导演综合创作](references/creative-direction.md)。
 

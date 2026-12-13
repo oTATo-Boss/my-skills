@@ -36,6 +36,10 @@ OBS = [
 ]
 
 
+def option(axis, text, contrast):
+    return dict(侧重=axis, 方案=text, 同框依据=contrast, 否决项=[])
+
+
 def image_plan(folder):
     receipt = cli.draw(
         folder,
@@ -75,9 +79,13 @@ def image_plan(folder):
     example = cli.read(cli.ROOT / "scripts/fixtures/window.json")
     assert shot["action_json"] == cli.read(cli.ROOT / "templates/mode_template.json")
     shot["action_json"] = example
-    plan["brief"] = dict(方向="定向", 角色取舍="保留用户要求的长袖和肩线", 候选=["坐姿回眸"], 选择理由="侧向机位可以同时看见肩线与眼睛")
-    shot["direction"] = dict(主导图=plan["candidates_opened"][4], 预期="正装的距离感", 反差="身体背向镜头而眼神主动回应", 表达="克制地接住对方的目光", 保留关系="撑住扶手，肩先停而眼睛回转")
+    plan["brief"] = dict(方向="定向", 角色取舍="保留用户要求的长袖和肩线", 候选=[option("定向", "坐姿回眸", "回望和背身同时可见")], 选择理由="侧向机位可以同时看见肩线与眼睛")
+    shot["direction"] = dict(造型图=plan["candidates_opened"][1], 表现图=plan["candidates_opened"][3], 主导图=plan["candidates_opened"][4], 预期="正装的距离感", 反差="身体背向镜头而眼神主动回应", 表达="克制地接住对方的目光", 保留关系="撑住扶手，肩先停而眼睛回转")
     shot["review"] = dict(造型原句=OBS[1][-1], 表现原句=OBS[3][-1], 构图原句="右前方轻微俯拍", 去掉后损失="若头肩同时转正就看不出姿态差", 判定="通过")
+    shot["direction"].update(造型落点=OBS[1][-1], 姿态落点=OBS[4][-1], 表现落点=OBS[3][-1], 机位落点="右前方轻微俯拍")
+    shot["retention"] = {row["id"]: "保留了原图中的" + row["observed"]["视觉作用"]
+                         for row in plan["contributions"]}
+    shot["review"].update(造型原句="浅灰针织开衫内叠白棉衬衫", 轮廓原句="硬挺棉领从柔软前襟里翻出来", 否决项=[])
     return receipt, plan
 
 
@@ -88,24 +96,103 @@ class ImageDelivery(unittest.TestCase):
         self.path = Path(tmp.name).resolve()
         self.receipt, self.plan = image_plan(self.path)
         self.shot = self.plan["shots"][0]
+        self.evidence = deepcopy(self.shot["review"])
         self.card = self.shot["action_json"][ROOT]
 
     def compile(self, *attachments):
         (self.path / "设计卡.json").write_text(json.dumps(self.plan, ensure_ascii=False))
+        cli.record_preflight(self.path, self.plan)
         return cli.compile_and_lint(self.path, attachments)
+
+    def test_preflight_required_and_changes_need_fresh_check(self):
+        path = self.path / "设计卡.json"
+        path.write_text(json.dumps(self.plan))
+        with self.assertRaisesRegex(ValueError, "preflight"):
+            cli.compile_and_lint(self.path, [])
+        cli.record_preflight(self.path, self.plan)
+        self.shot["direction"]["保留关系"] = "改用落座瞬间的折线"
+        path.write_text(json.dumps(self.plan))
+        with self.assertRaisesRegex(ValueError, "preflight"):
+            cli.compile_and_lint(self.path, [])
+        self.compile()
 
     def test_intent_is_not_a_copy_of_visual_description(self):
         self.plan["alluring_intent"] = self.card["动态动作库"]["整体视觉"] + "。"
         with self.assertRaisesRegex(ValueError, "创作目的"):
             self.compile()
 
+    def test_preflight_needs_camera_mode(self):
+        self.plan["shooting_mode"] = ""
+        with self.assertRaisesRegex(ValueError, "shooting_mode"):
+            cli.image_prompt.preflight(self.plan)
+
     def test_brief_before_filling_json(self):
         self.shot["action_json"] = cli.image_prompt.schema()
-        self.plan["brief"]["方向"] = "探索"
+        brief = self.plan["brief"]
+        brief["方向"] = "探索"
+        brief["候选"][0]["侧重"] = "造型"
+        brief["候选"].append(option("姿态", "站在逆光处收肩", "转肩与光的切面"))
         with self.assertRaisesRegex(ValueError, "候选"):
             cli.image_prompt.preflight(self.plan)
-        self.plan["brief"]["候选"].append("站在逆光处收肩")
+        brief["候选"].append(option("交流", "视线贴着镜面", "镜缘让出近眼"))
         cli.image_prompt.preflight(self.plan)
+        for k, value in [("侧重", "造型"), ("方案", "站在逆光处收肩"), ("同框依据", "转肩与光的切面")]:
+            with self.subTest(k=k):
+                prev = brief["候选"][2][k]
+                brief["候选"][2][k] = value
+                with self.assertRaisesRegex(ValueError, "候选"):
+                    cli.image_prompt.preflight(self.plan)
+                brief["候选"][2][k] = prev
+
+    def test_veto_cannot_be_outvoted(self):
+        for target in [self.plan["brief"]["候选"][0], self.shot["review"]]:
+            for veto in [None, ["装饰替代"], ["常规通勤"], "通过"]:
+                target["否决项"] = veto
+                with self.assertRaisesRegex(ValueError, "否决"):
+                    self.compile()
+            target["否决项"] = []
+        self.compile()
+
+    def test_separate_leads_and_bound_evidence(self):
+        ids = self.plan["candidates_opened"]
+        for key, value in [("造型图", ids[4]), ("表现图", ids[1]), ("主导图", ids[0]),
+                           ("造型图", ids[0]), ("表现图", ids[2])]:
+            with self.subTest(key=key, value=value):
+                old = self.shot["direction"][key]
+                self.shot["direction"][key] = value
+                with self.assertRaisesRegex(ValueError, "主导图|分工|贡献"):
+                    self.compile()
+                self.shot["direction"][key] = old
+
+    def test_rejected_looks_even_with_new_paperwork(self):
+        clothing = self.card["角色与服装"]["服装"]
+        for quote in ["细密罗纹向腰间金扣斜收", "领边一线黑珠弯成短弧"]:
+            clothing["配饰"] = quote
+            self.shot["review"]["造型原句"] = quote
+            self.plan["contributions"][1]["quote_in_prompt"] = quote
+            with self.assertRaisesRegex(ValueError, "造型原句"):
+                self.compile()
+
+    def test_detail_cannot_replace_outline_or_performance(self):
+        for field, quote in [("轮廓原句", OBS[2][-1]), ("表现原句", OBS[4][-1])]:
+            self.shot["review"][field] = quote
+            with self.assertRaisesRegex(ValueError, field):
+                self.compile()
+            self.shot["review"][field] = self.evidence[field]
+
+    def test_lead_must_keep_its_design_through_compilation(self):
+        for field in ("造型落点", "姿态落点", "表现落点", "机位落点"):
+            with self.subTest(field=field):
+                before = self.shot["direction"][field]
+                self.shot["direction"][field] = "原来设计的主线已消失"
+                with self.assertRaisesRegex(ValueError, "落点"):
+                    self.compile()
+                self.shot["direction"][field] = before
+
+    def test_each_image_needs_own_retention_check(self):
+        self.shot["retention"].pop(self.plan["candidates_opened"][0])
+        with self.assertRaisesRegex(ValueError, "retention"):
+            self.compile()
 
     def test_review_must_be_specific_and_in_the_right_section(self):
         for k, value in [("表现原句", OBS[0][-1]), ("构图原句", OBS[1][-1]),
