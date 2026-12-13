@@ -16159,5 +16159,377 @@
       "live_moment_and_support": "背向画面，双臂屈肘收在腰侧",
       "light_physics": "暖光落在右臂，左侧帘布泛蓝"
     }
+  },
+  {
+    "id": "D442",
+    "pool": "pose_styling",
+    "title": "斜框白裙与叠戒",
+    "file": "assets/references/D442-斜框白裙与叠戒.jpg",
+    "source_origin": "user-local:2026-12-13:D442",
+    "source_sha256": "0a5358526df9ee9852d932300e7a3fb7c44d00f01fabdd0b3d82c1a7a1fe3b53",
+    "visual": {
+      "schema_version": 2,
+      "facets": {
+        "styling": {
+          "tags": [],
+          "observation": "象牙白细肩带裙，领口露出一层扇形花边，裙身有横向褶线",
+          "evidence": "observed"
+        },
+        "scene": {
+          "tags": [],
+          "observation": "室内靠木框软垫处",
+          "evidence": "observed"
+        },
+        "background": {
+          "tags": [],
+          "observation": "棕墙占左上，右下可见暗红坐垫与灰靠枕",
+          "evidence": "observed"
+        },
+        "expression": {
+          "tags": [],
+          "observation": "",
+          "evidence": "not_visible"
+        },
+        "pose": {
+          "tags": [],
+          "observation": "一手指尖搭在领缘，另一臂沿身侧放下，两肩一高一低",
+          "evidence": "observed"
+        },
+        "composition": {
+          "tags": [],
+          "observation": "倾斜竖幅近拍，从右上方嘴唇斜切到左下方裙摆",
+          "evidence": "observed"
+        },
+        "lighting": {
+          "tags": [],
+          "observation": "正面亮光照在浅色面料上，靠墙一侧手臂留有阴影",
+          "evidence": "observed"
+        },
+        "finish": {
+          "tags": [],
+          "observation": "高亮白裙与暗棕墙面分开，领口细花纹仍可见",
+          "evidence": "observed"
+        }
+      },
+      "transferable_mechanism": "领缘的弧线与指尖相接，倾斜取景让手镯和叠戒分落在画框两侧",
+      "limitations": [
+        "眼神不可判读，不推断视线"
+      ],
+      "review": {
+        "date": "2026-12-13",
+        "method": "visual-inspection",
+        "image_sha256": "0a5358526df9ee9852d932300e7a3fb7c44d00f01fabdd0b3d82c1a7a1fe3b53",
+        "luma16": "6262606060627fad712d110f56a9c8ef646262636469a4dbd5873d3f89d5eba46161606163729db7c8c3c0c8ddf5a1275a5b5c5d617ba0b9d7dfe6f4f5ef4f1455575a5e7bacc4dbf3f0f1f0f1e97a1754575b699ec9d8ececdedfcdcee5d2874d4b607ca0cbd7dbc4c8c69da3bdd7e43b508d7b90b6c9d2d6e0cfaec0d3d6cb51a59b8daabec1c7d8ede9cbedb97556c1c5bdbbc9e0e9dcc9d5bec8cf67504dbde2dadce3eff8f5846586796454524fc9f4efeaf1f9fdfc91292d3b4850504ddff5f3f1eff4fcfa80363126333f464aeff2f2f0eff3fad861524a2a242a3439fbdee2eef2f7d7785857543f2927252ff0a2c1f2f3e5945c5f5d5c55372b2a32"
+      },
+      "editorial": {
+        "vibe": [
+          "斜线",
+          "近拍",
+          "暖棕"
+        ],
+        "hook": [
+          "斜框白裙与叠戒"
+        ],
+        "palette_family": "白棕"
+      },
+      "design_notes": {
+        "clothing": "象牙白细肩带裙，领口露出一层扇形花边，裙身有横向褶线",
+        "grooming": "长黑发落在肩后，一手戴叠戒，另一腕有银色手镯",
+        "gaze": "",
+        "post": "高亮白裙与暗棕墙面分开，领口细花纹仍可见"
+      },
+      "frame": {
+        "eyes": false,
+        "crop": "倾斜竖幅近拍，从右上方嘴唇斜切到左下方裙摆",
+        "checked": "2026-12-13"
+      }
+    },
+    "quality_tier": "B",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "象牙白细肩带裙，领口露出一层扇形花边，裙身有横向褶线",
+      "micro_styling_echo": "长黑发落在肩后，一手戴叠戒，另一腕有银色手镯",
+      "live_moment_and_support": "一手指尖搭在领缘，另一臂沿身侧放下，两肩一高一低",
+      "light_physics": "正面亮光照在浅色面料上，靠墙一侧手臂留有阴影"
+    }
+  },
+  {
+    "id": "D443",
+    "pool": "pose_styling",
+    "title": "窗边红白蝴蝶结比耶",
+    "file": "assets/references/D443-窗边红白蝴蝶结比耶.jpg",
+    "source_origin": "user-local:2026-12-13:D443",
+    "source_sha256": "28332d766830556a458533716756f4c073ef8b750d437eb952c5e267ce4e20dc",
+    "visual": {
+      "schema_version": 2,
+      "facets": {
+        "styling": {
+          "tags": [],
+          "observation": "红白拼色两件套，蝴蝶结、荷叶边与白底红边腿环呼应",
+          "evidence": "observed"
+        },
+        "scene": {
+          "tags": [],
+          "observation": "窗边对镜自拍",
+          "evidence": "observed"
+        },
+        "background": {
+          "tags": [],
+          "observation": "左侧是带几何花纹的窗帘，右边可见白桌和浅色床角",
+          "evidence": "observed"
+        },
+        "expression": {
+          "tags": [],
+          "observation": "",
+          "evidence": "not_visible"
+        },
+        "pose": {
+          "tags": [],
+          "observation": "一手横举手机遮脸，另一手向画面左边伸出横向剪刀手",
+          "evidence": "observed"
+        },
+        "composition": {
+          "tags": [],
+          "observation": "横幅镜中正面，手机贴上缘，下缘截在腿环下方，人物略偏右",
+          "evidence": "observed"
+        },
+        "lighting": {
+          "tags": [],
+          "observation": "左侧窗光透帘照亮手掌，房间右侧较暗",
+          "evidence": "observed"
+        },
+        "finish": {
+          "tags": [],
+          "observation": "背景柔化，酒红布料和白色滚边轮廓清楚",
+          "evidence": "observed"
+        }
+      },
+      "transferable_mechanism": "剪刀手伸进浅色窗帘前的留白，横向手势与手机长边平行",
+      "limitations": [
+        "眼神不可判读，不推断视线"
+      ],
+      "review": {
+        "date": "2026-12-13",
+        "method": "visual-inspection",
+        "image_sha256": "28332d766830556a458533716756f4c073ef8b750d437eb952c5e267ce4e20dc",
+        "luma16": "dac1d4d5c8ac534bacbecdcacdafb1abdbc6cedac9b24d3f8f5e687cb586a7a7dbcac5e1cdbf5f4c948066378e649ca3ddd2bbe5cec46e444d63362487899c9adfd7b5e3cab59c5e4d3a3e38948d9496dfdcb7dcbda1833f5b7068368e8e848bdddbbacfa760544d466054397478747ed8d7bab3753b608cd1c7aa5e4a6d6f76d2cdb07b482e53b9dcc6a56b3a59585bc9b9835637273686aca6896d30383041bc784a41312335637e7c804061979ba58b532e332c1e48b979655c6593c5c5c14440262b251d3ab79377bb9f96bec3bf292d2527221d3099997fc59a90b3beb721272120252333798d7aac8282a4b4af1b211f1824293a649989976e819aa8a8"
+      },
+      "editorial": {
+        "vibe": [
+          "俏皮",
+          "对镜",
+          "窗光"
+        ],
+        "hook": [
+          "窗边红白蝴蝶结比耶"
+        ],
+        "palette_family": "酒红白"
+      },
+      "design_notes": {
+        "clothing": "红白拼色两件套，蝴蝶结、荷叶边与白底红边腿环呼应",
+        "grooming": "黑色长发分垂两侧，领结与腰带各有一枚心形金属扣",
+        "gaze": "",
+        "post": "背景柔化，酒红布料和白色滚边轮廓清楚"
+      },
+      "frame": {
+        "eyes": false,
+        "crop": "横幅镜中正面，手机贴上缘，下缘截在腿环下方，人物略偏右",
+        "checked": "2026-12-13"
+      }
+    },
+    "quality_tier": "B",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "红白拼色两件套，蝴蝶结、荷叶边与白底红边腿环呼应",
+      "micro_styling_echo": "黑色长发分垂两侧，领结与腰带各有一枚心形金属扣",
+      "live_moment_and_support": "一手横举手机遮脸，另一手向画面左边伸出横向剪刀手",
+      "light_physics": "左侧窗光透帘照亮手掌，房间右侧较暗"
+    }
+  },
+  {
+    "id": "D444",
+    "pool": "pose_styling",
+    "title": "木地板斜光俯拍",
+    "file": "assets/references/D444-木地板斜光俯拍.jpg",
+    "source_origin": "user-local:2026-12-13:D444",
+    "source_sha256": "ef392bad72da558386d97e78945b7365912e521b32fe0a27d6b10613d23f560d",
+    "visual": {
+      "schema_version": 2,
+      "facets": {
+        "styling": {
+          "tags": [],
+          "observation": "白衬衫配灰格百褶裙与带细亮线的浅色长袜",
+          "evidence": "observed"
+        },
+        "scene": {
+          "tags": [],
+          "observation": "木地板旁的棕色座椅",
+          "evidence": "observed"
+        },
+        "background": {
+          "tags": [],
+          "observation": "浅木地板横过画面上半部，右上角有深色家具边缘",
+          "evidence": "observed"
+        },
+        "expression": {
+          "tags": [],
+          "observation": "",
+          "evidence": "not_visible"
+        },
+        "pose": {
+          "tags": [],
+          "observation": "坐在椅面上，双腿向左上伸直，脚踝相靠，脚尖略错开",
+          "evidence": "observed"
+        },
+        "composition": {
+          "tags": [],
+          "observation": "竖幅高位俯拍，从右下方的衬衫沿对角线延伸到左上方的脚尖",
+          "evidence": "observed"
+        },
+        "lighting": {
+          "tags": [],
+          "observation": "斜射光在地板上切出明暗块，袜面形成两道窄亮线",
+          "evidence": "observed"
+        },
+        "finish": {
+          "tags": [],
+          "observation": "暖木色与灰格形成冷暖对比，硬边投影清晰",
+          "evidence": "observed"
+        }
+      },
+      "transferable_mechanism": "用袜面的两道亮线引向左上角，另一侧留出大片受光地板",
+      "limitations": [
+        "眼神不可判读，不推断视线"
+      ],
+      "review": {
+        "date": "2026-12-13",
+        "method": "visual-inspection",
+        "image_sha256": "ef392bad72da558386d97e78945b7365912e521b32fe0a27d6b10613d23f560d",
+        "luma16": "a3a89b8475787f7a67594238383a487aab9a918b8c928c80716562533c323033897f91a6a99b948b78706c656255372d7e70697c97abb5b2a2897c766d5e5a568a724e5f92a3acb6c1b494796e6c6d6c8c72689baf9aabababa190857b726e58956798a2bec5b8a49789877f6d6d665cb86aa4bba09fac7655565b545e627da8cf7680a9855a494c4c505045454066b1b47555575a4c3f618f71799cafbbb1a4ad6644424d589c9a91a1c6d4a1875f5290534c52545d909fc4dadcd09958423b4e59705938292377dce2dcddd399584836646a5935271d247cc0d6d8d4b587722c777a5f46342d281c346c91aaaf887c0855a39b7e675b54483723191b2f3331"
+      },
+      "editorial": {
+        "vibe": [
+          "俯拍",
+          "斜光",
+          "坐姿"
+        ],
+        "hook": [
+          "木地板斜光俯拍"
+        ],
+        "palette_family": "木色灰白"
+      },
+      "design_notes": {
+        "clothing": "白衬衫配灰格百褶裙与带细亮线的浅色长袜",
+        "grooming": "领口的灰格蝴蝶结与裙褶同纹，画面下缘可见深色长发",
+        "gaze": "",
+        "post": "暖木色与灰格形成冷暖对比，硬边投影清晰"
+      },
+      "frame": {
+        "eyes": false,
+        "crop": "竖幅高位俯拍，从右下方的衬衫沿对角线延伸到左上方的脚尖",
+        "checked": "2026-12-13"
+      }
+    },
+    "quality_tier": "B",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "白衬衫配灰格百褶裙与带细亮线的浅色长袜",
+      "micro_styling_echo": "领口的灰格蝴蝶结与裙褶同纹，画面下缘可见深色长发",
+      "live_moment_and_support": "坐在椅面上，双腿向左上伸直，脚踝相靠，脚尖略错开",
+      "light_physics": "斜射光在地板上切出明暗块，袜面形成两道窄亮线"
+    }
+  },
+  {
+    "id": "D445",
+    "pool": "pose_styling",
+    "title": "灰格领结正面坐姿",
+    "file": "assets/references/D445-灰格领结正面坐姿.jpg",
+    "source_origin": "user-local:2026-12-13:D445",
+    "source_sha256": "b09bc917df74acf7d9990f1dc15e8556f2054f0f977de39cf2e0eca1de043eb1",
+    "visual": {
+      "schema_version": 2,
+      "facets": {
+        "styling": {
+          "tags": [],
+          "observation": "白色翻领衬衫配灰格蝴蝶结和同纹百褶裙",
+          "evidence": "observed"
+        },
+        "scene": {
+          "tags": [],
+          "observation": "木地板旁的棕色座椅",
+          "evidence": "observed"
+        },
+        "background": {
+          "tags": [],
+          "observation": "棕色扶手分列两侧，右下角露出白色圆边",
+          "evidence": "observed"
+        },
+        "expression": {
+          "tags": [],
+          "observation": "",
+          "evidence": "not_visible"
+        },
+        "pose": {
+          "tags": [],
+          "observation": "正面坐姿，双膝相并，画面左侧手臂向外搭在扶手上",
+          "evidence": "observed"
+        },
+        "composition": {
+          "tags": [],
+          "observation": "竖幅略俯拍，从颈部截到膝上，领结、门襟和裙褶沿中线排列",
+          "evidence": "observed"
+        },
+        "lighting": {
+          "tags": [],
+          "observation": "画面左侧暖光在领结下投出清晰阴影，右侧衣料透出冷蓝色",
+          "evidence": "observed"
+        },
+        "finish": {
+          "tags": [],
+          "observation": "白衬衫保留冷暖两色，深发与浅色衣料分界清楚",
+          "evidence": "observed"
+        }
+      },
+      "transferable_mechanism": "用两束长发框住白衬衫，让领结和裙摆的格纹在上下两端呼应",
+      "limitations": [
+        "眼神不可判读，不推断视线"
+      ],
+      "review": {
+        "date": "2026-12-13",
+        "method": "visual-inspection",
+        "image_sha256": "b09bc917df74acf7d9990f1dc15e8556f2054f0f977de39cf2e0eca1de043eb1",
+        "luma16": "5d2c4372534564706b80764031142286912b375f678382504c819a8e6b140f384c1e5b884441424454a1c5c4a1230c271221a7bb5f54535073c8d4d1bb3e1037273bc0c6858c8e7899d1dce0d66015226b6083b6bdc0c9b9c1c8ced4c55a173393ac7e38627d8189848da09043191b30aeae752456726c7c888a9e791710252d34382932566c86919aa9afb1571d302b56454a50423f5b60426c74745c4e584f5d474e55544e46293c4953454e49545e6a5f85a5a198715868716b4a48594044898faaced3bb7b9ebbbba26a444b4a469c9ab4d3d3b091bcc9c2a06e656a769a9e9cbdd6d1a6b0c8c4a46c606f769ce1a89ac2d5c8a2c1c8b1765f6fa5abaab9"
+      },
+      "editorial": {
+        "vibe": [
+          "正面",
+          "坐姿",
+          "冷暖光"
+        ],
+        "hook": [
+          "灰格领结正面坐姿"
+        ],
+        "palette_family": "灰白"
+      },
+      "design_notes": {
+        "clothing": "白色翻领衬衫配灰格蝴蝶结和同纹百褶裙",
+        "grooming": "黑色长直发沿两肩垂下，领结两端在门襟上方展开",
+        "gaze": "",
+        "post": "白衬衫保留冷暖两色，深发与浅色衣料分界清楚"
+      },
+      "frame": {
+        "eyes": false,
+        "crop": "竖幅略俯拍，从颈部截到膝上，领结、门襟和裙褶沿中线排列",
+        "checked": "2026-12-13"
+      }
+    },
+    "quality_tier": "B",
+    "craft_source": "original-review",
+    "craft_dna": {
+      "cut_and_wear_tension": "白色翻领衬衫配灰格蝴蝶结和同纹百褶裙",
+      "micro_styling_echo": "黑色长直发沿两肩垂下，领结两端在门襟上方展开",
+      "live_moment_and_support": "正面坐姿，双膝相并，画面左侧手臂向外搭在扶手上",
+      "light_physics": "画面左侧暖光在领结下投出清晰阴影，右侧衣料透出冷蓝色"
+    }
   }
 ]
