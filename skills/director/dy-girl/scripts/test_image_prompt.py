@@ -47,10 +47,11 @@ def option(axis, text, contrast):
     return dict(侧重=axis, 方案=text, 同框依据=contrast, 否决项=[], **dict(zip(keys, looks.get(axis, chosen), strict=True)))
 
 
-def image_plan(folder):
+def image_plan(folder, version=8):
     receipt = cli.draw(
         folder,
         SimpleNamespace(
+            version=version,  # default to the frozen v8 compatibility fixture
             mode="image",
             engine="standard",
             seed=87,
@@ -446,7 +447,8 @@ class ImageDelivery(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.compile(self.receipt["references"][0]["file"])
         file = self.path / "user.png"
-        file.write_bytes(b"synthetic attachment")
+        from PIL import Image
+        Image.new("RGB", (32, 32), "green").save(file)
         self.assertEqual(self.compile(file)["files"], ["P01.md", "P02.md"])
         for name in ("P01.md", "P02.md"):
             text = (self.path / name).read_text()

@@ -7,7 +7,7 @@ Usage:
 Rules:
 - NO hardcoded wardrobe/accessory "safe answers": styling, accessories, and rich poses MUST be
   learned directly by opening and analyzing the drawn dy-girl reference images.
-- Walking ("边走边拍") is strictly restricted to outdoor/street spaces — NEVER indoor rooms/hallways.
+- Walking requires a clear path for both subject and operator. User constraints override suggestions.
 """
 
 from __future__ import annotations
@@ -176,7 +176,7 @@ def main() -> int:
         if arch["face"]:
             hook = face_hooks[idx % len(face_hooks)]
         else:
-            hook = "不露脸神秘留白（全程裁切在下颌/锁骨下方，纯靠真实步伐颠簸或呼吸起伏与曲线质感自然收尾）"
+            hook = "不露脸时按裁切与镜面遮挡，用支点、手势和身体朝向收尾。"
 
         plans.append(
             {
@@ -187,6 +187,7 @@ def main() -> int:
                 "space_lighting": SPACE_LABELS[space_key],
                 "action_guidance": arch["actions"],
                 "ending_hook": hook,
+                "review": "节奏仅供选择。主图决定视点和支点，关键帧检查身材展示、轮廓和衣物覆盖，画外不臆造眼神。",
             }
         )
 
@@ -203,7 +204,7 @@ def main() -> int:
         "hard_rules": [
             "禁止「安全高分标准答案」：不要从任何预设模板抄衣服/配饰/动作！先打开本次适用的用户参考或库图，直接从实图里学习具体穿搭层次、配饰、身体重心与丰富姿态（跪坐、低蹲、侧卧、俯趴、抱腿、倚靠等）。",
             "六图各有文字贡献。节奏候选仅供延展，运镜与动作必须适配同源姿态和视点，场景和光源从环境图读取；保留手机拍摄质感。",
-            "胸部露肤分寸：可以露事业线（乳沟），但整个胸球不能露得太狠（胸部主体必须被衣物稳妥包裹支撑，R2V 严禁写敞开开衫+蕾丝吊带/蕾丝抹胸）。",
+            "明确成年角色按共用审美标准安排身材展示。全程保持关键部位完整不透，核对运动中的衣缘、裁切和支点。",
             "拍法、路径与空间：优先采用用户指定的拍法与位移。室内外均核对实际空间、持机方和动作是否相容。",
             "用户未指定时采用随手拍、自然节奏与约 8 秒。单镜用 single-shot-prompt，多镜用 multi-shot-prompt。",
         ],

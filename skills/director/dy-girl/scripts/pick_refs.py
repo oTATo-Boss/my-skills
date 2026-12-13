@@ -47,6 +47,8 @@ ROLES = {
 
 def observation(record, key):
     visual = record["visual"]
+    if key in {"expression", "gaze"} and not visual.get("frame", {}).get("eyes", True):
+        return ""
     if key in visual["design_notes"]:
         return visual["design_notes"][key]
     facet = visual["facets"][key]
@@ -122,8 +124,8 @@ def format_item(r, *, brief=False):
             "expression": facets["expression"]["observation"],
         })
     else:
-        item["inspection_mandate"] = "已启用防剧透模式（--brief）：未输出文字观察，必须用看图工具亲眼打开 file 原图提取剪裁留沟几何、丝袜/织物勒肉受力、反差配饰与暗调光比。"
-    if r["visual"].get("editorial"):
+        item["inspection_mandate"] = "已启用防剧透模式（--brief）：未输出文字观察，亲看原图，分清可见内容和画外区域，找出真正支撑第一眼的关系。"
+    if not brief and r["visual"].get("editorial"):
         item["editorial"] = r["visual"]["editorial"]
     return item
 
@@ -142,6 +144,8 @@ def select_pool(records, pool_name, rng, limit, exclude, query, role=None, *,
         if r["id"] in used or record_pool not in POOL_KEYS or pool_name not in ("all", record_pool):
             continue
         if query and not soft_query and query not in record_text(r):
+            continue
+        if role == "场景与环境" and r["quality_tier"] != "S":
             continue
         if any(not observation(r, key) for key in required):
             continue

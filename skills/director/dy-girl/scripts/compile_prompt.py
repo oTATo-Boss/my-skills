@@ -81,6 +81,9 @@ def draw(folder, args):
         if args.avoid_recent
         else set()
     )
+    anchor = getattr(args, "anchor", None)
+    if anchor:
+        check(anchor in rows and anchor not in args.exclude, "主图不存在或已排除")
     selected = []
     for role in ROLES:
         # Six distinct contributions on Douyin. For the other libraries four
@@ -91,6 +94,7 @@ def draw(folder, args):
             for k, r in rows.items()
             if k not in selected
             and k not in args.exclude
+            and (not anchor or (k == anchor) == (role == "动作姿态与机位构图"))
             and (DY and not use_s or (r["quality_tier"] == "S") == use_s)
             and eligible(r, role)
         ]
@@ -126,6 +130,8 @@ def draw(folder, args):
         engine=args.engine,
         references=refs,
     )
+    if args.mode == "image":
+        receipt["version"] = getattr(args, "version", 9)
     create(folder / "抽图.json", receipt)
     create(
         session / "draw.json",
@@ -218,6 +224,11 @@ def unlock(folder):
     if DY:
         if not video:
             plan["brief"] = image_prompt.new_brief()
+            if receipt.get("version") == 9:
+                plan["version"] = 9
+                shot["frame"] = dict.fromkeys(image_prompt.FRAME, "")
+                for candidate in plan["brief"]["候选"]:
+                    candidate.update(展示范围="",主次关系="",覆盖方式="")
             shot["画面变化"] = {}
             shot["direction"] = dict.fromkeys(image_prompt.DIRECTION, "")
             shot["review"] = dict(dict.fromkeys(image_prompt.REVIEW, ""), 否决项=None)
@@ -278,7 +289,7 @@ def render_video(shot):
         "wear 需同时写穿法和受力边界，例如卷起袖口，肘弯堆起斜褶",
     )
     cues = re.findall(
-        "耳[钉环坠饰夹]|项链|发[夹带饰箍]|戒指|指环|手[链镯表]|腕[表带]|眼镜|腰带|领针|吊坠|美甲|甲面|唇|眼[影线尾]|腮红|眉|睫毛|雀斑|泪痣|丝巾|帽檐|胸针|鼻梁",
+        "发束|发丝|发尾|指甲|耳[钉环坠饰夹]|项链|发[夹带饰箍]|戒指|指环|手[链镯表]|腕[表带]|眼镜|腰带|领针|吊坠|美甲|甲面|唇|眼[影线尾]|腮红|眉|睫毛|雀斑|泪痣|丝巾|帽檐|胸针|鼻梁",
         slots["styling"],
     )
     check(len(set(cues)) >= 2, "styling 需两处不同妆面或配饰呼应")
@@ -287,7 +298,7 @@ def render_video(shot):
         "pose 需写清支点或重心",
     )
     check(
-        re.search("视|看|望|眼|眸|目光|遮脸|裁|画外|下巴|不露脸", slots["expression"]),
+        re.search("视|看|望|眼|眸|目光|遮脸|被遮|出框|框外|裁|画外|下巴|不露脸", slots["expression"]),
         "expression 缺视线或裁切",
     )
     check(
@@ -356,6 +367,8 @@ def validate_contributions(ids, contributions, texts, observations=None):
 
 
 def decision_digest(plan):
+    if plan.get("version") == 9:
+        return digest(json.dumps(plan, sort_keys=True, allow_nan=False).encode())
     decisions = {k: plan[k] for k in ("session_token", "brief", "vibe", "alluring_intent", "shooting_mode")}
     decisions["shots"] = [
         [s["id"], s["hook"], s["direction"], s.get("画面变化", {}), s["pose_camera"]["ref"]] for s in plan["shots"]
@@ -365,6 +378,9 @@ def decision_digest(plan):
 
 def record_preflight(folder, plan):
     image_prompt.preflight(plan)
+    if plan.get("version") == 9:
+        for shot in plan["shots"]:
+            image_prompt.render(plan, shot)
     checkpoint = folder / ".reference-session/preflight.sha256"
     check(not checkpoint.is_symlink(), "preflight 文件不能是链接")
     checkpoint.write_text(decision_digest(plan), encoding="ascii")
@@ -388,7 +404,12 @@ def build(folder, plan):
     check(lock["chosen"] == ids, "旧会话没有解锁全部维度，不能用于新设计")
     obs = read(folder / "观察.json")["observations"]
     if plan["mode"] == "image":
+        check(plan.get("version", 8) == receipt.get("version", 8), "设计卡版本不匹配")
         image_prompt.preflight(plan)
+        if plan.get("version") == 9:
+            checkpoint = folder / ".reference-session/preflight.sha256"
+            check(checkpoint.is_file() and checkpoint.read_text() == decision_digest(plan),
+                  "完整设计或动作卡已改变，请复核并重新 preflight")
     result = {}
     for n, shot in enumerate(plan["shots"], 1):
         key = ("P" if plan["mode"] == "image" else "V") + f"{n:02}"
@@ -476,11 +497,16 @@ def main():
     u = sub.add_parser("unlock")
     c = sub.add_parser("compile_and_lint")
     pre = sub.add_parser("preflight")
+    pre.add_argument("--draft", action="store_true", help="先审构图，暂不签定成稿")
+    swap = sub.add_parser("identity_diff")
+    swap.add_argument("original", type=Path)
+    swap.add_argument("replacement", type=Path)
     for command in (d, u, pre, c):
         command.add_argument("--session", type=Path, default=Path.cwd())
     d.add_argument("--blind", action="store_true", required=True)
     d.add_argument("--mode", choices=("image", "video"), default="image")
     d.add_argument("--engine", choices=("standard", "qwen") if X else ("standard",))
+    d.add_argument("--anchor", help="指定本地动作与机位主图，仍须读满六张")
     d.add_argument("--seed", type=int)
     d.add_argument("--avoid-recent", type=int, default=3)
     d.add_argument("--exclude", nargs="*", default=[])
@@ -490,8 +516,12 @@ def main():
     d.add_argument("--palette", default="")
     c.add_argument("--attachment", action="append", default=[])
     args = parser.parse_args()
-    folder = args.session.resolve()
     try:
+        if args.action == "identity_diff":
+            changes = image_prompt.identity_only(read(args.original), read(args.replacement))
+            print(json.dumps(changes, ensure_ascii=False, indent=2))
+            return 0
+        folder = args.session.resolve()
         if args.action == "draw":
             args.engine = args.engine or ("qwen" if X and args.mode == "image" else "standard")
             result = draw(folder, args)
@@ -502,7 +532,10 @@ def main():
             receipt, ids, _ = verify_draw(folder)
             check(receipt["mode"] == plan["mode"] == "image" and plan["candidates_opened"] == ids,
                   "预检只用于本次图片设计")
-            record_preflight(folder, plan)
+            if args.draft:
+                image_prompt.preflight(plan)
+            else:
+                record_preflight(folder, plan)
             result = {"设计记录": "完整，须另行判断创意是否成立", "选中方案": plan["brief"]["候选"][0],
                       "成稿短句": {s["id"]: image_prompt.intended_phrases(plan, s) for s in plan["shots"]}}
         else:

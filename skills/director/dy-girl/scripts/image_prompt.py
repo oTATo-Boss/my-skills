@@ -100,7 +100,7 @@ def validate_card(card, method=None):
     if len(modes) != 1 or (method is not None and modes != [method]):
         raise ValueError("拍摄方式须与全组 shooting_mode 一致")
     if modes[0] != "他拍" and modes[0] not in action["执行指令"]:
-        raise ValueError("固定正文第 3 节为他拍，须在执行指令明确本张实际拍法")
+        raise ValueError("须在执行指令明确本张实际拍法")
     return body
 
 
@@ -120,7 +120,7 @@ def normalized(text):
 
 def check_notes(row, keys, label):
     if not isinstance(row, dict):
-        raise ValueError(f"{label} 缺少记录，请使用 v8 设计卡")
+        raise ValueError(f"{label} 缺少记录，请使用本次解锁的设计卡")
     seen = set()
     for key in keys:
         value = normalized(require_text(row.get(key), f"{label}.{key}"))
@@ -169,21 +169,25 @@ def check_veto(row, label, selected=True):
         raise ValueError(f"{label} 命中否决项 {flags}，请重新设计")
 
 
-def check_options(brief):
+def check_options(brief, current=False):
     axes = {"探索": AXES, "定向": ("定向",)}.get(brief["方向"])
     options = brief.get("候选")
     if not axes or not isinstance(options, list) or len(options) != len(axes):
         raise ValueError("brief.候选：探索需造型、姿态、交流各一个方案，定向只写一个")
     limit = brief.get("用户限定", "")
+    if current and brief["方向"] == "定向" and not limit:
+        require_text(brief.get("测试方向"), "定向需要用户限定或本轮开发测试方向")
     if limit:
         require_text(limit, "用户限定")
-        if brief["方向"] != "定向" or len(normalized(limit)) < 6:
+        if brief["方向"] != "定向" or len(normalized(limit)) < (1 if current else 6):
             raise ValueError("用户限定仅记录明确的服装、露肤或构图要求，按定向处理")
     for index, option in enumerate(options):
         label = f"候选 {index + 1}"
         check_notes(option, ("侧重", "方案", "同框依据", *VISIBLE_PATHS), label)
         check_visible(option, label)
-        if not limit and not re.search(r"(?<![不未没遮])露(?:出)?[^，。；！、]{0,12}(?:肩|背|腰|腹|腿|锁骨|臂|颈|脐)", option["剪裁"]):
+        if current:
+            check_notes(option, ("展示范围", "主次关系", "覆盖方式"), label)
+        if not current and not limit and not re.search(r"(?<![不未没遮])露(?:出)?[^，。；！、]{0,12}(?:肩|背|腰|腹|腿|锁骨|臂|颈|脐)", option["剪裁"]):
             raise ValueError(f"{label}.剪裁 须写明露肤边界，受用户服装或画框限制时记录用户限定")
         check_veto(option, label, selected=index == 0)
     if sorted(o["侧重"] for o in options) != sorted(axes):
@@ -245,6 +249,10 @@ def check_roles(plan, shot):
     if not isinstance(pair, dict):
         raise ValueError("缺少 pose_camera 动作与机位分工")
     leads = (direction.get("造型图"), pair.get("ref"), direction.get("表现图"))
+    if plan.get("version") == 9:
+        if any(r not in plan["candidates_opened"] for r in (*leads, direction.get("主导图"))):
+            raise ValueError("主导关系及各落点必须取自当次六图")
+        return leads
     if any(r not in plan["candidates_opened"] for r in leads) or len(set(leads)) != 3:
         raise ValueError(f"{label} 分工须来自三张不同的本轮原图，姿态和机位同源")
     if direction.get("主导图") not in leads:
@@ -256,7 +264,7 @@ def preflight(plan):
     """Check creative decisions without requiring a filled action card."""
     brief = plan.get("brief")
     check_notes(brief, ("方向", "角色取舍", "选择理由"), "brief")
-    check_options(brief)
+    check_options(brief, plan.get("version") == 9)
     if plan.get("shooting_mode") not in MODES:
         raise ValueError("预检前须填写 shooting_mode")
     if len(normalized(require_text(plan.get("alluring_intent"), "创作目的"))) < 10:
@@ -267,6 +275,8 @@ def preflight(plan):
         raise ValueError("缺少逐张创作设计")
     for shot in plan["shots"]:
         key = shot["id"]
+        if plan.get("version") == 9:
+            check_frame(plan, shot)
         check_roles(plan, shot)
         if len(normalized(require_text(shot.get("hook"), f"{key}.hook"))) < 6:
             raise ValueError(f"{key}.hook 需写出第一眼看见的关系")
@@ -313,6 +323,21 @@ def verify_review(plan, shot, body):
     }
     if shot["direction"]["机位落点"] not in shot["pose_camera"]["camera_quote"]:
         raise ValueError(f"{key} 机位落点未在 camera_quote 兑现")
+    if plan.get("version") == 9:
+        by_id = {row["id"]: row for row in plan["contributions"]}
+        for rid, field, scope in zip((style, movement, expression), LANDMARKS,
+                                    (scopes["造型原句"] + scopes["轮廓原句"], [pose], scopes["表现原句"] + [pose])):
+            mark = shot["direction"][field]
+            if not any(contains(node, mark) for node in scope):
+                raise ValueError(f"{key} {rid} {field} 未兑现")
+            quote = by_id[rid]["quote_in_prompt"]
+            if isinstance(quote, dict):
+                quote = quote[key]
+            if (style, movement, expression).count(rid) == 1 and mark not in quote:
+                raise ValueError(f"{key} {rid} 贡献与落点不一致")
+        if shot["direction"]["姿态落点"] not in shot["pose_camera"]["pose_quote"]:
+            raise ValueError("动作和机位原句必须成对核实")
+        return
     fields = dict(zip(targets, LANDMARKS[:3], strict=True))
     for row in plan["contributions"]:
         rid = row["id"]
@@ -352,6 +377,8 @@ def render(plan, shot):
         raise ValueError("camera_quote 必须摘自镜头、机位或裁切")
     if not contains(body, shot["quote_in_prompt"]):
         raise ValueError("主视觉原句须出自动作卡")
+    if plan.get("version") == 9:
+        check_frame(plan, shot, body)
     verify_review(plan, shot, body)
     verify_translation(plan, shot, body)
     rules = plan["reference_rules"]
@@ -384,18 +411,24 @@ def render(plan, shot):
         "ACTION_JSON": json.dumps(card, ensure_ascii=False, indent=2, allow_nan=False),
     }
     template = (TEMPLATES / "prompt_template.md").read_text(encoding="utf-8")
+    if plan.get("version") == 9:
+        template = mode_template(plan["shooting_mode"])
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fields[m[1]], template).rstrip()
 
 
 def read_document(text):
     header, marker, payload = text.rpartition(MARKER)
     template = (TEMPLATES / "prompt_template.md").read_text(encoding="utf-8")
-    fixed = template.split(MARKER)[0].replace("{{RATIO}}", "9:16")
-    start, rest = fixed.split("{{REFERENCE_RULES}}")
-    middle, end = rest.split("{{PROFILE_PROMPT}}")
-    if not marker or not header.startswith(start) or not header.endswith(end) or middle not in header:
-        raise ValueError("请交付含固定正文与完整 JSON 动作卡的 9:16 Markdown")
-    return validate_card(json.loads(payload))
+    if marker:
+        body = validate_card(json.loads(payload))
+        mode = next(m for m in MODES if m in body[ACT]["镜头语言"]["拍摄方式"])
+        for variant in (mode_template(mode), template):
+            fixed = variant.split(MARKER)[0].replace("{{RATIO}}", "9:16")
+            start, rest = fixed.split("{{REFERENCE_RULES}}")
+            middle, end = rest.split("{{PROFILE_PROMPT}}")
+            if header.startswith(start) and header.endswith(end) and middle in header[len(start):]:
+                return body
+    raise ValueError("请交付符合拍法的完整 Markdown 固定正文与 JSON 动作卡")
 
 
 def visual_changes(body):
@@ -409,3 +442,107 @@ def visual_changes(body):
         framing["人物相对裁切"],
         framing["镜头相对人物与背景"],
     ]
+
+
+FRAME = ("可见性", "主视觉", "上界", "下界", "持机关系", "同源保留", "身份线索")
+CAPTURE = {
+    "前置自拍": "本人单手持手机前置镜头自拍，机身与握机手在画外，另一手自由。距离受臂长限制。",
+    "后置自拍": "本人单手将手机后置镜头朝向自己，机身与握机手在画外，另一手自由。距离受臂长限制。",
+    "固定支架": "手机固定在画外支架上，后置镜头定时拍摄。人物双手自由，视点固定。",
+    "对镜自拍": "本人用手机后置镜头拍镜中倒影。画内可见同一部手机的背面和握机手，另一手自由。镜中左右、遮挡和距离遵守反射关系。",
+}
+
+
+def mode_template(mode):
+    if mode not in MODES:
+        raise ValueError("未知拍法")
+    template = (TEMPLATES / "prompt_template.md").read_text(encoding="utf-8")
+    if mode == "前置自拍":
+        template = (template.replace("16 Pro Max 24mm 主摄", "16 Pro Max 前置镜头")
+                    .replace("手机主摄正常视角", "手机前置正常视角")
+                    .replace("后置主摄24–48mm等效焦段", "前置镜头的正常视野"))
+    if mode == "固定支架":
+        template = template.replace("轻微手持感、", "")
+    start = template.index("## 3.")
+    end = template.index("## 4.")
+    _, content = template[start:end].split("\n", 1)
+    if mode != "他拍":
+        content = CAPTURE[mode] + content[content.index("机位以"):]
+    content = re.sub("机位以[^。]+。", "视点高低、取景范围与动作依照下方动作卡。", content)
+    return template[:start] + f"## 3. {mode}拍摄规则\n" + content + template[end:]
+
+
+def check_frame(plan, shot, body=None):
+    f = shot.get("frame")
+    check_notes(f, FRAME, "frame")
+    if f["可见性"] not in {"露脸", "局部", "不露脸"}:
+        raise ValueError("可见性须为露脸、局部或不露脸")
+    if len(normalized(f["主视觉"])) < 6:
+        raise ValueError("主视觉须给出可观察的空间关系")
+    if shot["id"] == "P01" and f["主视觉"] != plan["brief"]["候选"][0]["主次关系"]:
+        raise ValueError("主视觉须兑现胜选方案的主次关系")
+    if body is None:
+        return
+    action = body[ACT]
+    cam = body["角色位置与构图模块"]
+    face = action["动作选项"]["人物表情神态"]
+    for key, value in (
+        ("主视觉", action["执行指令"]), ("主视觉", action["整体视觉"]),
+        ("主视觉", cam["多角色交互与排列"]["视觉重心分布"]),
+        ("上界", cam["人物相对裁切"]["上边界"]), ("下界", cam["人物相对裁切"]["下边界"]),
+        ("持机关系", action["镜头语言"]["拍摄方式"]),
+        ("同源保留", shot["pose_camera"]["pose_quote"]),
+    ):
+        if f[key] not in value:
+            raise ValueError(f"frame.{key} 与实际成稿不一致")
+    if [m for m in MODES if m in action["执行指令"]] != [plan["shooting_mode"]]:
+        raise ValueError("执行指令须明确拍法")
+    if plan["shooting_mode"] == "对镜自拍" and not (
+        "镜" in f["持机关系"] and "手机" in f["持机关系"] and "手" in f["持机关系"].replace("手机", "")
+    ):
+        raise ValueError("对镜自拍须写明镜面、手机和持机手")
+    if f["可见性"] == "不露脸":
+        for text in (face["眼神控制"], face["嘴部细节"], cam["角色姿态与朝向"]["视线焦点"]):
+            if not re.search("画外|出框|被遮|不可见|不入画|框外", text) or re.search("直视|眨眼|抿嘴|对视", text):
+                raise ValueError("不露脸须写明画外或遮挡，不虚构表情")
+
+
+def identity_only(before, after):
+    """Return a reviewable diff. Changes to non-identity choices fail closed."""
+    changes = []
+    def compare(a, b, path):
+        if a == b:
+            return
+        if path in {("profile_prompt",), ("identity_refs",), ("reference_rules",)} or (
+                len(path) == 6 and path[0] == "shots" and
+                path[2:] == ("action_json", ROOT_KEY, "角色与服装", "来源")) or (
+                len(path) == 7 and path[0] == "shots" and
+                path[2:6] == ("action_json", ROOT_KEY, "角色与服装", "角色") and
+                path[-1] in {"来源", "persona锚点", "年龄段感", "体型与骨架", "发型状态"}):
+            changes.append({"path": list(path), "before": a, "after": b})
+        elif isinstance(a, dict) and isinstance(b, dict) and a.keys() == b.keys():
+            for k in a:
+                compare(a[k], b[k], path + (k,))
+        elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+            for i, item in enumerate(a):
+                compare(item, b[i], path + (i,))
+        else:
+            raise ValueError("换角色改动了创作内容 " + ".".join(map(str, path)))
+    compare(before, after, ())
+    # Non-identity attachment instructions cannot be repurposed during a swap.
+    for p in (before, after):
+        if p.get("reference_rules") and not isinstance(p.get("identity_refs"), list):
+            raise ValueError("请明确身份附件序号")
+    def fixed_refs(p):
+        return [(i, rule) for i, rule in enumerate(p.get("reference_rules", []), 1)
+                if i not in (p.get("identity_refs") or [])]
+    # Keep roles unchanged when replacing an existing board. When adding the
+    # first board to a text-only identity, allow only the canonical instruction.
+    if before.get("reference_rules") != after.get("reference_rules"):
+        if before.get("identity_refs") or after.get("reference_rules", []) != [
+            *before.get("reference_rules", []), "只参考成年角色身份与体态，沿用原稿全部创作决定"
+        ]:
+            raise ValueError("仅换角色须保留原附件职责，新增身份板使用标准身份说明")
+    if fixed_refs(before) != fixed_refs(after):
+        raise ValueError("换角色不能改变非身份附件")
+    return changes

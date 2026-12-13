@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import pathlib
 import re
@@ -89,7 +90,20 @@ def check_assets_and_cli() -> list[str]:
         missing = [r["file"] for r in records if not (ROOT / r["file"]).exists()]
         if missing:
             errors.append(f"Missing {len(missing)} reference image(s), e.g. {missing[0]}")
+        if len({r["id"] for r in records}) != len(records):
+            errors.append("Duplicate library IDs")
         for r in records:
+            visual = r["visual"]
+            frame = visual.get("frame", {})
+            image = ROOT / r["file"]
+            if image.is_file() and hashlib.sha256(image.read_bytes()).hexdigest() != visual["review"]["image_sha256"]:
+                errors.append(f"Changed library image {r['id']}")
+            if not frame.get("crop") or type(frame.get("eyes")) is not bool:
+                errors.append(f"Unreviewed frame {r['id']}")
+            if not re.fullmatch("[0-9a-f]{512}", visual["review"].get("luma16", "")):
+                errors.append(f"Invalid attachment fingerprint {r['id']}")
+            if bool(visual["design_notes"].get("gaze")) != frame.get("eyes"):
+                errors.append(f"Inconsistent gaze {r['id']}")
             notes = r.get("visual", {}).get("design_notes", {})
             if not all(isinstance(notes.get(key), str) for key in ("clothing", "grooming", "gaze", "post")):
                 errors.append(f"Missing six-role design notes: {r.get('id')}")
@@ -107,6 +121,10 @@ def check_assets_and_cli() -> list[str]:
     for req in (
         "templates/prompt_template.md",
         "templates/mode_template.json",
+        "references/beauty-standard.md",
+        "references/visual-benchmarks.md",
+        "references/creative-fidelity.md",
+        "references/generation-review.md",
         "references/image-direction.md",
         "references/visual-contrast.md",
         "references/reference-learning.md",

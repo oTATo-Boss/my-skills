@@ -176,8 +176,8 @@ def lint_image(text, *, strict=False):
         fails.append("没有写背景或光影处理方式（如暗底直闪压暗、柔光光晕、留白或景深等）")
     if not (has_any(text, LIGHT) and has_any(text, DIRECTION)):
         fails.append("没有写光源以及它从哪个方向照来")
-    if not has_any(text, EYES):
-        fails.append("没有写眼睛看向哪里")
+    if not has_any(text, EYES + ("画外", "被遮", "不入画", "出框")):
+        fails.append("补充眼神方向或说明裁切")
     vague = [p for p in VAGUE_ZH if p in text]
     if vague:
         msg = "空泛套话必须换成具体可见描写：" + "、".join(vague)
@@ -205,7 +205,7 @@ def lint_image(text, *, strict=False):
         density_gaps.append("缺真实织物受力或皮脂高光")
 
     if strict and len(density_gaps) >= 2:
-        fails.append("严格模式拦截（画面细节马虎）：同时存在多项密度缺口 [" + "、".join(density_gaps) + "]，请对照本轮参考图补齐衣物边界、真实支点、织物受力与人物表现")
+        warns.append("按实际画框复核：同时存在多项密度缺口 [" + "、".join(density_gaps) + "]，请对照本轮参考图补齐衣物边界、真实支点、织物受力与人物表现")
 
     survey_hits = sorted(set(m.group(0) for m in SURVEY_METRIC_RE.finditer(text)))
     if survey_hits:
@@ -255,16 +255,16 @@ def lint_video(text, *, strict=False):
         fails.append("没有交代现场光线或环境明暗")
     elif not has_any(text, DIRECTION):
         (fails if strict else warns).append("需要补充光线来源方向或环境光性质（如侧光、顶光、门缝光、窗光）")
-    if not has_any(text, EYES):
+    if not has_any(text, EYES + ("画外", "被遮", "不入画", "出框", "框外")):
         fails.append("没有写视线互动或无脸裁切说明（如直视镜头、wink、或不露整脸／裁切在下巴以下）")
     if strict:
         video_gaps = []
         if count_hits(text, MATERIALS) < 2:
-            video_gaps.append("异质材质<2（视频严禁稀释图片美学地基）")
+            video_gaps.append("可核对不同材质的受光")
         if not has_any(text, HOOK_SYMBOLS) and not has_any(text, TACTILE_CUES):
-            video_gaps.append("缺反差配饰符号与织物肉感细节")
+            video_gaps.append("可核对动作中的衣物受力")
         if video_gaps:
-            fails.append("严格模式拦截（视频美学地基缩水）：" + "、".join(video_gaps))
+            warns.append("按画面范围复核：" + "、".join(video_gaps))
     return fails, warns
 
 
@@ -411,6 +411,20 @@ def check_attachments(paths):
         fingerprint = hashlib.sha256(path.read_bytes()).hexdigest()
         if path.is_relative_to(MANIFEST_PATH.parent) or fingerprint in hashes:
             errors.append(f"图库原图仅供本地分析，不能作为生成附件：{path.name}")
+        else:
+            from PIL import Image, ImageOps, UnidentifiedImageError
+            try:
+                with Image.open(path) as src:
+                    small = ImageOps.exif_transpose(src).convert("L").resize((16, 16))
+                    samples = (small.tobytes(), ImageOps.mirror(small).tobytes())
+                for row in json.loads(MANIFEST_PATH.read_text(encoding="utf-8")):
+                    target = bytes.fromhex(row["visual"]["review"]["luma16"])
+                    if any(sum(abs(a-b) for a,b in zip(s,target)) <= 5 * len(target) for s in samples):
+                        errors.append(f"附件近似图库 {row['id']}，停止提交并人工核对来源")
+                        break
+            except UnidentifiedImageError:
+                if path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+                    errors.append(f"图片附件无法读取：{path.name}")
         if fingerprint in seen:
             errors.append(f"请勿重复传入同一附件：{path.name}")
         seen.add(fingerprint)
@@ -473,7 +487,7 @@ def main():
                     message = f"{other} 与 {name} 动作、表情、镜头或裁切需至少两项有变化"
                     print("FAIL [组内差异]", message)
                     all_fails.append(message)
-            if "他拍" not in body["动态动作库"]["镜头语言"]["拍摄方式"]:
+            if "第三人称拍摄规则" in dict(named_texts)[name] and "他拍" not in body["动态动作库"]["镜头语言"]["拍摄方式"]:
                 print(f"WARN [{name}] 固定正文第 3 节保留他拍原文，请核对动作卡中本张实际拍法。")
                 any_warns = True
         # Exclude Markdown, keys and negative constraints from the visual checks.
