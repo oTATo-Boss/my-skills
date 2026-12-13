@@ -4,14 +4,16 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 9.0.0
+- version: 10.0.0
 - author: 用户确定创作方向并提供参考，Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
 - recorded_at: `2026-12-13`
-- evidence: [包版本](package.json)及 [147 张图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
+- evidence: [包版本](package.json)及 [图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
 
 ## 版本记录
+
+- 2026-12-13，v10.0.0。依据用户已确认方向，重写成年角色人像创作指导。参考本项目 v8（2b76ca9）的多案推演和光色方法、v9（45ae64b）的强度标杆与拍摄关系，吸收本地未发布摄影草稿中的现场观察。补写妆造、身体动态、手机真实感、提示词转译及动态教学。示范为原创文字推演，未作用户认可案例。图库、模板、程序与验收规则沿用 v9，无新增外部资源。
 
 - 2026-12-13，v9.0.0。按用户提供的 D054 对应标杆重做图片导演、拍法输出、完整成稿绑定和实图验收。原 JSON Prompt 模板与库图不变。核对 147 张预览，以画框、既有实图复核和可见事实统一检索，旧冲突单列存档。加入 Pillow 辅助识别本库近似附件。视频共享审美，保留独立时间轴与七槽。
 
