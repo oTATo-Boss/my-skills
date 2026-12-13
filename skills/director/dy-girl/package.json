@@ -1,6 +1,6 @@
 {
   "name": "dy-girl",
-  "version": "9.0.0",
+  "version": "9.1.0",
   "category": "director",
   "description": "Adult Douyin phone portraits and videos. Six local references, shot-aware Markdown with 98-field JSON, separate Flow image review and video timeline.",
   "entry": "SKILL.md"

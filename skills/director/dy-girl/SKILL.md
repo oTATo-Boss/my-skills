@@ -2,10 +2,10 @@
 name: dy-girl
 description: "Use when directing Douyin adult glamour portraits or phone videos. 抖音成年女性擦边人像、身材展示、自拍、对镜、他拍、角色换装、六图反推、随手拍短视频与 Flow 图片验收。"
 metadata:
-  version: "9.0.0"
+  version: "9.1.0"
 ---
 
-# dy-girl · 成年女性手机人像与短视频 v9.0.0
+# dy-girl · 成年女性手机人像与短视频 v9.1.0
 
 ## 开工先定交付
 
@@ -18,10 +18,10 @@ metadata:
 每阶段先读完所列资料。独立多张各自走一遍。同一连续组才沿用一套来源、原衣、拍法和主光。
 
 1. 读[导演方法](references/aesthetic-method.md)、[反差](references/visual-contrast.md)与[人物状态](references/vibe-and-hooks.md)。分清自由、定向、忠实复拍、仅换角色，列用户锁定项。只有角色板仍走自由创作。
-2. 读[图片导演](references/image-direction.md)和[造型](references/fashion-design.md)。看用户角色原图，区分可见身份、示范穿搭与允许改变的部分。人物档案据图填写。
-3. 读[执行卡](references/execution-core.md)、[逐图学习](references/reference-learning.md)。查近期，盲抽六图，逐张打开，先写观察再解锁。选一句能概括主图的可见关系。动作、支点、机位和裁切同源。
-4. 读[综合取舍](references/creative-direction.md)、[表演](references/character-performance.md)、[氛围](references/atmosphere.md)。比较完整设计，确认衣物边缘、身体曲线、视角和远近如何在同一画面发生作用。检查其余五图的贡献。
-5. 读[光](references/lighting-finish-recipes.md)、[色](references/color-order.md)、[竖屏取景](references/douyin-rhythm.md)。画出四边，确认能看到和必须放弃的东西，逐一分配双手、视线、左右和支撑。
+2. 读[图片导演与手机取景](references/image-direction.md)和[造型](references/fashion-design.md)。看用户角色原图，区分可见身份、示范穿搭与允许改变的部分。人物档案据图填写。
+3. 读[执行卡](references/execution-core.md)、[逐图学习](references/reference-learning.md)。查近期，盲抽六图，逐张打开，先写观察再解锁。选一句能概括主图的可见关系。动作、支点、机位和裁切同源。逐张留意哪些光影或衣料变化让这个动作成立，可以跨维取用。
+4. 读[综合取舍](references/creative-direction.md)、[表演](references/character-performance.md)、[氛围](references/atmosphere.md)。比较完整设计，确认衣物边缘、身体曲线、视角和远近如何在同一画面发生作用。把她主动展示的动作、衣料受力与可见神态定在同一瞬间。检查其余五图的贡献。
+5. 读[现场光与手机曝光](references/lighting-finish-recipes.md)、[色](references/color-order.md)、[竖屏取景](references/douyin-rhythm.md)。画出四边，确认能看到和必须放弃的东西，逐一分配双手、视线、左右和支撑。按手机实际位置确定近远大小，写出光在人物身上哪里转暗、手机测光优先保留哪一处细节。
 6. 读[审美检查](references/aesthetic-review.md)、[排错](references/troubleshooting.md)和[输出格式](references/output-format.md)。先审方案，再完整填[动作卡](templates/mode_template.json)，与[原始固定正文](templates/prompt_template.md)的对应拍法输出合成同一份提示词。每次都做，禁止省略或缩写。
 7. 按[提交核对](references/execution-core.md#提交核对)复核原句、附件和完整成稿，严格编译。交付提示词或继续[生成与审片](references/generation-review.md)。文字通过、实图符合、用户认可分别记录。
 
