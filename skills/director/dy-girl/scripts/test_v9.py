@@ -17,7 +17,7 @@ class Regression(unittest.TestCase):
             self.assertIn('frame', r['visual'])
             if not r['visual']['frame']['eyes']:
                 self.assertFalse(cli.eligible(r, "表情与眼神"))
-        for rid in ('D054','D065','D207','D243'):
+        for rid in ('D054', 'D207', 'D317', 'D327'):
             self.assertFalse(cli.selector.observation(rows[rid], "gaze"))
         self.assertTrue(cli.eligible(rows['D054'], '动作姿态与机位构图'))
         self.assertNotIn("直视", cli.selector.record_text(rows['D054']))

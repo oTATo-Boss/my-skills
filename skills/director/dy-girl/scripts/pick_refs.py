@@ -4,7 +4,7 @@ Run from the skill root:
     python3 scripts/pick_refs.py --group --brief --avoid-recent 3
     python3 scripts/pick_refs.py --group --brief --query 针织 --vibe 御姐 --avoid-recent 3
     python3 scripts/pick_refs.py --pool dark_indoor --query 镜 --limit 10
-    python3 scripts/pick_refs.py --show D001 D150
+    python3 scripts/pick_refs.py --show D054 D386
 
 Library images are for visual analysis only and are never uploaded to the image generator.
 """
