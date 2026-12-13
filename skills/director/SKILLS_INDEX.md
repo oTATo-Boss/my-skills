@@ -5,7 +5,7 @@
 [返回项目总索引](../../SKILLS_INDEX.md)
 
 - [direct-video](direct-video/SKILL.md) — 统筹视频创意、制作路线、分镜、节奏、声音和成片验收。
-- [dy-girl](dy-girl/SKILL.md) — 抖音成年女性身材展示与随手拍视频，168 张本地参考，主动展示身材第一眼标准、意图先行、20 字段防偷懒硬核 JSON、防误传保护与独立视频时间轴。v11.0.0。
+- [dy-girl](dy-girl/SKILL.md) — 抖音成人手机人像与短视频，168 张本地参考，服装十二项观察、原款与改款设计、逐张服装核对、20 字段动作卡、视频时间轴及防误传。v11.1.0。
 - [visual-creative-director](visual-creative-director/SKILL.md) — 为视频、人物、品牌、界面及 3D 建立统一视觉创意方向。
 - [x-girl](x-girl/SKILL.md) — 成人向人像与视频，465 张参考，八维八图，逐图提炼并融入每条提示词，盲抽解锁与七槽编译。v8.1.0。
 - [xhs-girl](xhs-girl/SKILL.md) — 小红书人像与视频，279 张参考，八维八图，逐图提炼并融入每条提示词，盲抽解锁与七槽编译。v6.1.0。

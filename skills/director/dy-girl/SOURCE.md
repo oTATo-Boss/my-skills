@@ -4,14 +4,16 @@
 - kind: `local`
 - status: `confirmed`
 - source: 2026-12-02 本地原创建立，开发目录为 `skills/director/dy-girl`。
-- version: 11.0.0
+- version: 11.1.0
 - author: 用户确定创作方向并提供参考，Antigravity 与 Codex 辅助编写。
 - license: unknown；随包参考未附统一许可。
 - collected_at: unknown；参考图来自本机提供的样本和两套同级参考库。
-- recorded_at: `2026-12-13`
+- recorded_at: `2026-12-14`
 - evidence: [包版本](package.json)及 [图库来源清单](assets/references/manifest.json)。清单保留每张图的来源标识和哈希。
 
 ## 版本记录
+
+- 2026-12-14，v11.1.0。依据用户对 D227 服装还原的反馈与本地原图对照，增加十二项观察、原款与局部调整及自主设计的取舍。图片、视频在观察中分别记录实见和设计，解锁后逐张核对服装关键短语。沿用原图、20 字段动作卡、七槽和防误传检查。示例为文字说明，未新增外部素材。
 
 - 2026-12-13，图库增补。按用户提供顺序新增 4 张原始 JPEG（D442 至 D445），共 168 张。逐图记录构图、穿搭、姿态与光线，补齐 SHA-256 和亮度指纹。四张均不提供眼神参考。
 

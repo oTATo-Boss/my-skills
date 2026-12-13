@@ -1,8 +1,10 @@
 # dy-girl
 
-抖音成年女性手机人像与短视频独立导演 Skill。当前版本为 11.0.0。
+抖音成年女性手机人像与短视频独立导演 Skill。当前版本为 11.1.0。
 
 ## 核心特点
+
+- [服装参考与设计](references/aesthetic-core.md#4-服装参考与设计)覆盖十二个观察角度。原款、局部调整、自主设计分开处理。图片与视频都在解锁前填写 [wardrobe](references/execution-core.md#服装记录)，逐张核对稳定特征，观察记录不会拼进成稿。已解锁的 v11.0 会话可以沿用，新解锁需要服装记录。
 
 - **极简高执行力结构**：仅 3 份核心文档（[导演心法与审美标准](references/aesthetic-core.md)、[执行卡](references/execution-core.md)、[视频执行卡](references/video-core.md)），让 Agent 把 90% 的注意力放在画面张力与审美，而不是应付繁琐表单。
 - **20 字段纯画面硬核 JSON 动作卡**：用 20 个零废话必填画面字段防止 AI 偷懒，同时砍掉冗余模板头与 98 字段噪声，单张成稿精简至约 2KB，把生图模型注意力 100% 锁在材质对比、配饰反差、曲线受力、拿捏眼神与暗调光比上。
@@ -34,11 +36,13 @@ dy-girl/
     ├── pick_refs.py              # 168 张图库检索与抽样
     ├── pick_video_plan.py        # 视频动态方案检索
     ├── history_memory.py         # 跨会话防重记忆
+    ├── test_wardrobe.py          # 服装来源与跨镜头一致性回归
     └── check_skill.py            # 包一致性与端到端冒烟自检
 ```
 
 ## 快速校验
 
 ```sh
-python3 scripts/check_skill.py
+python3 -B scripts/check_skill.py
+python3 -B scripts/test_wardrobe.py
 ```

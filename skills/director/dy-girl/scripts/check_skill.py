@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency & end-to-end smoke checker for dy-girl v11.0.0."""
+"""Consistency & end-to-end smoke checker for dy-girl v11.1.0."""
 
 from __future__ import annotations
 
@@ -137,6 +137,12 @@ def check_e2e_smoke() -> list[str]:
         (task / "观察.json").write_text(
             json.dumps({
                 "hero_refs": [hero],
+                "wardrobe": {
+                    "mode": "自主设计", "sources": [],
+                    "seen": "本测试只使用抽图编号验证流程，不推断图中服装。",
+                    "decision": "以暗酒红鱼骨蕾丝、心形抹胸和蓬松毛绒滑肩袖套表现软硬对比。",
+                    "keep": ["暗酒红鱼骨蕾丝", "心形抹胸", "蓬松毛绒滑肩袖套"],
+                },
                 "observations": {hero: "暗调室内落地镜前侧身顶胯，靠高反差近光打亮冷白肩颈与紧身曲线抓人。"},
             }, ensure_ascii=False, indent=2),
             encoding="utf-8",

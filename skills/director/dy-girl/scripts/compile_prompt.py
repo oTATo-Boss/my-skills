@@ -1,4 +1,4 @@
-"""Local-only reference sessions, anti-library-upload gate, and compact prompt compiler (v11.0.0)."""
+"""Local-only reference sessions, anti-library-upload gate, and compact prompt compiler (v11.1.0)."""
 
 from __future__ import annotations
 
@@ -170,12 +170,13 @@ def draw(folder: Path, args) -> dict:
         {
             "mode": args.mode,
             "references": refs,
-            "next_step": "亲眼打开候选原图，挑出 1–2 张最强主图，将观察写入 观察.json 后运行 unlock。",
+            "next_step": "逐张看原图，选主图，按执行卡记录服装来源、实见细节、设计取舍和保留短语，再运行 unlock。",
         },
     )
     obs_stub = {
         "hero_refs": [],
         "observations": {},
+        "wardrobe": {"mode": "", "sources": [], "seen": "", "decision": "", "keep": []},
     }
     write_json(folder / "观察.json", obs_stub)
     return receipt
@@ -187,6 +188,41 @@ def verify_draw(folder: Path):
     receipt = read_json(receipt_path)
     ids = [r["id"] for r in receipt["references"]]
     return receipt, ids, library()
+
+
+def validate_wardrobe(value, ids: list[str], rows: dict) -> dict:
+    check(isinstance(value, dict), "观察.json 缺少 wardrobe，请按执行卡记录服装")
+    mode = value.get("mode")
+    check(mode in ("原款", "局部调整", "自主设计"), "wardrobe.mode 应为原款、局部调整或自主设计")
+    sources = value.get("sources")
+    check(isinstance(sources, list) and (sources or mode == "自主设计"), "wardrobe.sources 缺少服装来源")
+    for source in sources:
+        check(isinstance(source, str) and (
+            source in ids
+            or (source.startswith("指定:") and source[3:] in rows)
+            or (source.startswith("用户:") and source[3:].strip() and not image_prompt.EMPTY_RE.search(source))
+        ), f"wardrobe.sources 无效来源 {source!r}，本轮以外的用户指定库图用 指定:D编号")
+    seen = image_prompt.require_text(value.get("seen"), "wardrobe.seen", min_units=8)
+    decision = image_prompt.require_text(value.get("decision"), "wardrobe.decision", min_units=6)
+    keep = value.get("keep")
+    check(isinstance(keep, list) and len(keep) >= 3, "wardrobe.keep 至少列出色款、材质工艺、结构或穿法三条识别短语")
+    evidence = seen if mode == "原款" else seen + "。" + decision
+    phrases = set()
+    for item in keep:
+        phrase = image_prompt.require_text(item, "wardrobe.keep", min_units=3)
+        check(phrase in evidence, f"wardrobe.keep「{phrase}」缺少依据，原款须摘自 seen，其余可摘自 decision")
+        check(phrase not in phrases, f"wardrobe.keep 重复短语「{phrase}」")
+        phrases.add(phrase)
+    return value
+
+
+def check_outfit(shot: dict, wardrobe: dict, video: bool) -> None:
+    if video:
+        fields = [shot["slots"][k] for k in ("wear", "styling")]
+    else:
+        fields = shot["action_json"][image_prompt.ROOT_KEY]["造型与材质对比"].values()
+    missing = [part for part in wardrobe["keep"] if not any(part.strip() in field for field in fields)]
+    check(not missing, f"{shot['id']} 服装缺少保留细节：{'、'.join(missing)}。对照原图核实后补入造型正文")
 
 
 def unlock(folder: Path) -> dict:
@@ -212,6 +248,7 @@ def unlock(folder: Path) -> dict:
             f"{rid} 观察需至少 10 个汉字，写清看到了什么以及为什么勾人",
         )
 
+    wardrobe = validate_wardrobe(notes.get("wardrobe"), ids, rows)
     video = receipt["mode"] == "video"
     if video:
         shot = {
@@ -235,6 +272,7 @@ def unlock(folder: Path) -> dict:
         "candidates_opened": ids,
         "hero_refs": hero_refs,
         "observations": obs,
+        "wardrobe": wardrobe,
         "alluring_intent": "",
         "shooting_mode": "" if not video else "手机随手拍",
         "profile_prompt": "",
@@ -244,7 +282,8 @@ def unlock(folder: Path) -> dict:
     check(not (folder / "设计卡.json").exists(), "禁止覆盖已有 设计卡.json")
     write_json(
         folder / ".reference-session" / "unlock.json",
-        {"token": plan["unlock_token"], "session": plan["session_token"], "hero_refs": hero_refs},
+        {"token": plan["unlock_token"], "session": plan["session_token"], "hero_refs": hero_refs,
+         "wardrobe": wardrobe},
     )
     write_json(folder / "设计卡.json", plan)
 
@@ -286,7 +325,11 @@ def compile_and_lint(folder: Path, attachments: list[str], ratio: str) -> dict:
     shots = plan.get("shots")
     check(isinstance(shots, list) and shots, "shots 不能为空")
 
-    written: list[Path] = []
+    # Pre-11.1 unlock receipts did not contain an outfit. Never silently drop a new lock.
+    wardrobe = unlock_rec.get("wardrobe")
+    if wardrobe is not None:
+        check(plan.get("wardrobe") == wardrobe, "设计卡 wardrobe 与解锁时不一致，请恢复原记录")
+    pending: dict[Path, str] = {}
     video = plan.get("mode") == "video"
     for idx, shot in enumerate(shots, 1):
         expected_id = f"{'V' if video else 'P'}{idx:02d}"
@@ -298,13 +341,17 @@ def compile_and_lint(folder: Path, attachments: list[str], ratio: str) -> dict:
         else:
             content = image_prompt.render(plan, shot, ratio=ratio)
             out_path = folder / f"{expected_id}.md"
+        if wardrobe is not None:
+            check_outfit(shot, wardrobe, video)
+        pending[out_path] = content
+
+    for out_path, content in pending.items():
         out_path.write_text(content, encoding="utf-8")
-        written.append(out_path)
 
     lint_cmd = [sys.executable, str(ROOT / "scripts" / "lint_prompt.py")]
     if video:
         lint_cmd += ["--mode", "video"]
-    lint_cmd += [str(p) for p in written]
+    lint_cmd += [str(p) for p in pending]
     res = subprocess.run(lint_cmd, capture_output=True, text=True, check=False)
     if res.returncode != 0:
         raise ValueError(f"lint_prompt 校验未通过：\n{res.stdout}\n{res.stderr}".strip())
@@ -312,13 +359,13 @@ def compile_and_lint(folder: Path, attachments: list[str], ratio: str) -> dict:
     return {
         "ok": True,
         "mode": plan["mode"],
-        "files": [str(p) for p in written],
+        "files": [str(p) for p in pending],
         "lint": res.stdout.strip(),
     }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="dy-girl v11.0.0 session & prompt compiler")
+    parser = argparse.ArgumentParser(description="dy-girl v11.1.0 session & prompt compiler")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_draw = sub.add_parser("draw")

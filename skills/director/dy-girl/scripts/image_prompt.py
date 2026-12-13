@@ -1,4 +1,4 @@
-"""Compact 20-field Markdown + JSON image prompt compiler and anti-laziness validator (v11.0.0)."""
+"""Compact 20-field Markdown + JSON image prompt compiler and anti-laziness validator (v11.1.0)."""
 
 from __future__ import annotations
 
