@@ -1,57 +1,60 @@
-# 执行卡
+# 执行卡（v11.0.0）
 
-在本包根目录执行，Python 3.10+，附件近似比对需要 Pillow。TASK 为新的绝对工作目录。图片默认 image，视频以 video 替换。保持已交付成稿和原始回执。
+在 `dy-girl` 包根目录执行（Python 3.10+，附件近似比对需 Pillow）。`$TASK` 为本次任务目录绝对路径。
 
-## 选图与解锁
+## 1. 查记忆并抽图
 
 ```sh
 python3 scripts/history_memory.py recent --limit 5
 python3 scripts/compile_prompt.py draw --blind --mode image --session "$TASK" --avoid-recent 3
 ```
 
-独立多张用 --exclude 后接本批已用编号。明确校准或指定本地主导图时才用 --anchor D054 等固定动作机位槽，仍只取六张。默认不设主图编号。不能用 --anchor 绕开排除项。场景从 S 池取，其他维度按真实可见性取。--query、--vibe、--hook、--palette 只作偏好。
+- 抽图默认从 168 张精选图库全库均匀抽 6 张候选（已移除旧 S 池亮房偏置，自动避开近期用过的图）。可用 `--query`、`--vibe`、`--hook`、`--palette` 表达偏好，`--exclude` 排除指定编号。
+- 用看图工具亲眼打开候选原图比较，优中选优挑出 **1–2 张最辣最色、最显胸腰腿张力的主图**（不要把主图的高尺度服装和姿势改保守，也不强行把 6 张全缝进同一张成片）。
 
-依抽图.json 的 file 顺序打开六张实图，按[逐图学习](reference-learning.md)填写观察.json 的 observations。图片每图六项，视频每图一条观察。每条可见事实至少十二个汉字，避免重复，然后解锁。
+## 2. 写精简观察并解锁
+
+在 `$TASK/观察.json` 中，为选中的主图（至少 1 张，建议 1–3 张）写清两件事：**看到了什么 + 它为什么勾人**（每张至少 10 个有效汉字）：
+
+```json
+{
+  "hero_refs": ["D054"],
+  "observations": {
+    "D054": "低角度暗调石材矮台侧倚，近腿斜伸占满左下角，头顶近光打亮肩胸与冷白长腿，靠纵深腿线与暗底高反差抓人。"
+  }
+}
+```
+
+运行解锁，生成轻量 `$TASK/设计卡.json`：
 
 ```sh
 python3 scripts/compile_prompt.py unlock --session "$TASK"
 ```
 
-保留设计卡.json 的会话、顺序与 observations 副本。写 vibe、alluring_intent、palette_4layer、lighting_recipe。每张 P01 或每条 V01 顺序编号。shots 每项写不同 hook、framing_angle、至少八字的 quote_in_prompt，以及同源 pose_camera 的 ref、pose_quote 和 camera_quote。六行 contributions 保留 id、role、observed。每图 quote_in_prompt 至少六个有效字，摘自实际内容，不能相同或互为子串。不同张用不同摘句时以成片编号为键。每份成稿用齐六图。
+## 3. 填写设计卡与 20 字段动作卡
 
-## 图片
+在 `$TASK/设计卡.json` 中填写：
+- `shooting_mode`：整组唯一拍法（`对镜自拍` / `前置自拍` / `固定支架` / `后置自拍` / `他拍`；按调用方要求约束，抖音号默认只选前三种本人自拍）。
+- `alluring_intent`：本组核心擦边意图。
+- `profile_prompt`：根据角色身份图如实填写的面部、发色与体态锚点。
+- `reference_rules`：用户实际附带的参考图职责列表（按附件顺序，无附件填 `[]`）。
+- `shots`：默认 3 张（`P01`、`P02`、`P03`，可按需增减），每张填 `id`、`hook`（一句话区分卖点）以及完整的 **20 字段 `action_json`**（见 [mode_template.json](../templates/mode_template.json)）。
+  - **防偷懒硬规则**：20 个字段全部必填、禁止留空或占位符、禁止写“同上”，每项都要用具体感官词写实画面。
+  - **组内差异**：同一种拍法下，靠站/坐/蹲/半躺重心、正侧角度或远近裁切拉开大轮廓变化，每张都能独立作封面。
 
-1. 写 shooting_mode、profile_prompt、reference_rules 和 identity_refs。角色附件从 1 编号，只有非身份素材填 []，无图不编造图号。每条职责对应一份实际用户附件。一张多视图板只附一次。
-2. brief 默认探索，三个候选逐项填写。定向只保留一案，侧重改定向。用户限定仅写真实要求，包括“不露脸”等短句。开发定向测试没有用户限定时，另填 brief.测试方向。候选第一项主次关系逐字写入 P01 的 frame.主视觉。候选第一项为胜者。比较展示范围、主次关系、覆盖方式与五项可见设计，写角色取舍、选择理由及实际命中的否决项，未命中填空数组。按[导演取舍](creative-direction.md)复核。
-3. direction 写造型图、表现图、主导图、预期、反差、表达、保留关系与四处落点。frame 按实际范围选露脸、局部、不露脸。主视觉写可见轮廓关系，上界与下界写切到哪里，持机关系写拍摄者和设备，同源保留写姿态核心，身份线索写保留下来的特征。执行草案预检。
-4. 保留[完整动作卡](../templates/mode_template.json)的八模块与全部 98 个末级字段。剪裁、身形、动作、神态、氛围原句分别进入衣物、版型或受力、骨架、人物表现和光影。画外时神态可以写肩手状态与不可见原因。vibe、alluring_intent、反差、hook 分别进气质与表情基调、直观视觉情绪、故事悬念与张力、关键词。后续组图用画面变化调整身形、动作、神态和氛围。
-5. 执行指令写实际拍法。frame 主视觉同时进入执行指令、整体视觉与视觉重心分布。上下界写入人物相对裁切，持机关系写进拍摄方式。同源保留和姿态落点写进 pose_quote，机位落点进 camera_quote。造型、姿态、表现原句在各自对应字段落地。主图承担多项时分开检查各项原句。
-6. 写每图 retention、review 的造型、轮廓、表现、构图原句、去掉后损失、否决项与判定。逐条做[审美检查](aesthetic-review.md)，未命中否决项且成稿通过才写通过。正式预检锁住全卡，改任何字段都须重审。
-
-```sh
-python3 scripts/compile_prompt.py preflight --draft --session "$TASK"
-# 填完动作卡并复核后
-python3 scripts/compile_prompt.py preflight --session "$TASK"
-```
-
-仅换角色时在原会话保留旧设计卡和输出，保持附件职责不变。原先无身份图时可在末尾追加一张，职责固定写“只参考成年角色身份与体态，沿用原稿全部创作决定”。先生成新卡副本，用以下命令逐项检查，再对新卡运行预检。保留原版后把新卡放入该会话的设计卡.json，原 P01.md 等移到本地原稿子目录防止冲突。禁止拿换角覆盖原稿。
-
-```sh
-python3 scripts/compile_prompt.py identity_diff "$TASK/原稿/设计卡.json" "$TASK/设计卡.json"
-```
-
-## 视频
-
-解锁后根据动态候选定时段，不运行图片预检。各条 shots 的 slots 完整填写 opening、pose、wear、styling、expression、light、background，依次写开场、支点、穿法与受力、两处妆发或配饰细节、可见表演或画外依据、光向与阴影、简短环境。背景不超过七槽总字数的 18%。video_prompt 按[视频格式](output-format.md)保留七槽逐字原句，按时段记录同源机位和动作。多镜按切点逐段核对，整条 V 文件须有时间轴。
-
-## 提交核对
+## 4. 编译校验与写回记忆
 
 ```sh
 python3 scripts/compile_prompt.py compile_and_lint --session "$TASK" --attachment "$ROLE"
 ```
 
-每个真实用户附件按提交顺序重复 --attachment，无附件省略。图库路径、哈希和本包近似指纹命中即拦截。近似检查只辅助识别常见重编码、缩放和镜像，无法判定所有裁剪、拼图或变体，必须人工核对来源。每个用户素材均有明确职责，Flow 实际 --ref 与清单一致。
+- 每个真实用户附件重复传一次 `--attachment`（无附件省略）。脚本自动执行：
+  1. **防库图误传拦截**：比对附件 SHA256 与 `luma16` 近似指纹，命中内置 168 张图库立即报错拦截。
+  2. **20 字段防偷懒校验**：缺字段、空值、占位符、字数敷衍或拍法冲突立即报错。
+  3. **成稿编译与避雷检查**：输出精简高密度的 `P01.md`、`P02.md`、`P03.md`（每份约 2KB），并自动跑 `lint_prompt.py` 拦截棚拍词、假长臂、空泛词及“厚实内衬/无走光/严密遮挡”等自我阉割词。
+- 打开编译后的 `P01.md` 等人工核对一遍，确认有 100 分冲击力后再提交生图。
+- 完成后记录防重记忆：
 
-打开 P01.md 等核对完整正文、对应拍法、六图 trace 与原句。原始模板不变，输出按拍法调整第 3 节和必要的相机冲突语句。旧成稿可读，旧设计卡不能冒充新会话。视频打开 V01.txt 等核对镜头与来源。按入口交付或继续实测，完成后通过 history_memory.py record 记录主题与实际来源，避免近期重复。
-
-仅在指定复拍或局部修改时免新抽图。保留原图依据，仍填完整模板，用 image_prompt.mode_template 取得对应拍法的正文并替换四个占位，执行 python3 scripts/lint_prompt.py P01.md 检查。此检查只验证成稿，不声称完成新创作六图流程。
+```sh
+python3 scripts/history_memory.py record --media image --theme "本次主题名" --refs D054 ...
+```

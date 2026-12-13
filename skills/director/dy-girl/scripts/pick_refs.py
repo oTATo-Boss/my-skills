@@ -145,8 +145,7 @@ def select_pool(records, pool_name, rng, limit, exclude, query, role=None, *,
             continue
         if query and not soft_query and query not in record_text(r):
             continue
-        if role == "场景与环境" and r["quality_tier"] != "S":
-            continue
+        # All 168 curated references are eligible for every facet without S-tier bright-room bias.
         if any(not observation(r, key) for key in required):
             continue
         base_pool.append(r)

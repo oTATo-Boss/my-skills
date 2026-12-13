@@ -1,7 +1,7 @@
 {
   "name": "dy-girl",
-  "version": "9.1.0",
+  "version": "11.0.0",
   "category": "director",
-  "description": "Adult Douyin phone portraits and videos. Six local references, shot-aware Markdown with 98-field JSON, separate Flow image review and video timeline.",
+  "description": "High-impact Douyin adult glamour phone portrait & video director skill (v11.0.0). Combines 168 curated references, body-led alluring intent, 20-field anti-laziness JSON prompt card, cross-session dedup memory, and library anti-upload protection.",
   "entry": "SKILL.md"
 }
