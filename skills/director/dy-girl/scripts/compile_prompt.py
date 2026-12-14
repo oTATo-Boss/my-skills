@@ -1,4 +1,4 @@
-"""Local-only reference sessions, anti-library-upload gate, and compact prompt compiler (v12.0.0)."""
+"""Local-only reference sessions, anti-library-upload gate, and compact prompt compiler (v13.0.0)."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import sys
 import history_memory
 import image_prompt
 import reference_lock
+import six_sources
 import pick_refs as selector
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,7 +120,7 @@ def draw(folder: Path, args) -> dict:
     )
     anchor = getattr(args, "anchor", None)
     if anchor:
-        check(anchor in rows and anchor not in args.exclude, "主图编号不存在或已在排除列表")
+        check(anchor in rows and anchor not in args.exclude, "动作机位参考编号不存在或已在排除列表")
 
     selected: list[str] = []
     for role in ROLES:
@@ -162,7 +163,7 @@ def draw(folder: Path, args) -> dict:
         for role, rid in zip(ROLES, selected)
     ]
     receipt = {
-        "version": 12,
+        "version": 13 if args.mode == "image" else 12,
         "session_token": token,
         "mode": args.mode,
         "allowed_changes": allowed,
@@ -171,7 +172,8 @@ def draw(folder: Path, args) -> dict:
     write_json(session / "draw.json", receipt)
     write_json(folder / "抽图.json", {
         "mode": args.mode, "references": refs, "allowed_changes": allowed,
-        "next_step": "逐张打开原图，按用户要求选相容主图。图片区分原貌和获准改动，拍法跟随主图。",
+        "next_step": ("逐张打开六图，为每个维度记录事实、关系和可见细节，动作与机位同源。"
+                      if args.mode == "image" else "按视频执行卡选择相容参考。"),
     })
     obs_stub = {
         "hero_refs": [],
@@ -179,7 +181,11 @@ def draw(folder: Path, args) -> dict:
         "wardrobe": {"mode": "", "sources": [], "seen": "", "decision": "", "keep": []},
     }
     if args.mode == "image":
-        obs_stub["reference"] = dict.fromkeys(("source", *reference_lock.FRAME), "")
+        del obs_stub["hero_refs"]
+        obs_stub["observations"] = six_sources.stub(refs)
+        roles = {r["role"]: r["id"] for r in refs}
+        obs_stub["reference"] = {"source": roles[six_sources.MOTION], **dict.fromkeys(reference_lock.FRAME, "")}
+        obs_stub["wardrobe"]["sources"] = [roles[six_sources.OUTFIT]]
         obs_stub["wardrobe"].update(mode="原款", seen=dict.fromkeys(reference_lock.CLOTHES, ""))
         obs_stub["changes"] = {key: ["", ""] for key in allowed}
     write_json(folder / "观察.json", obs_stub)
@@ -238,27 +244,27 @@ def unlock(folder: Path) -> dict:
     check(notes_path.is_file(), "缺少 观察.json")
     notes = read_json(notes_path)
     obs = notes.get("observations")
-    check(isinstance(obs, dict) and obs, "观察.json 缺少 observations")
-    hero_refs = notes.get("hero_refs") or list(obs.keys())
-    check(isinstance(hero_refs, list) and 1 <= len(hero_refs) <= len(ids), "hero_refs 须至少选 1 张本轮抽图")
-    for rid in hero_refs:
-        check(rid in ids, f"hero_refs 中的 {rid} 不在本轮抽图中")
-        check(rid in obs, f"缺少主图 {rid} 的观察记录")
-    for rid, text in obs.items():
-        check(rid in ids, f"observations 中的 {rid} 不在本轮抽图中")
-        if isinstance(text, dict):
-            text = "；".join(str(v) for v in text.values() if v)
-        check(isinstance(text, str), f"{rid} 观察须为文本")
-        zh = re.findall(r"[\u4e00-\u9fff]", text)
-        check(
-            len(zh) >= 10 and not image_prompt.EMPTY_RE.search(text),
-            f"{rid} 观察需至少 10 个汉字，写清看到了什么以及为什么勾人",
-        )
-
     wardrobe = validate_wardrobe(notes.get("wardrobe"), ids, rows)
     video = receipt["mode"] == "video"
-    binding = {}
     if video:
+        check(isinstance(obs, dict) and obs, "观察.json 缺少 observations")
+        hero_refs = notes.get("hero_refs") or list(obs.keys())
+        check(isinstance(hero_refs, list) and 1 <= len(hero_refs) <= len(ids), "hero_refs 须至少选 1 张本轮抽图")
+        for rid in hero_refs:
+            check(rid in ids, f"hero_refs 中的 {rid} 不在本轮抽图中")
+            check(rid in obs, f"缺少主图 {rid} 的观察记录")
+        for rid, text in obs.items():
+            check(rid in ids, f"observations 中的 {rid} 不在本轮抽图中")
+            if isinstance(text, dict):
+                text = "；".join(str(v) for v in text.values() if v)
+            check(isinstance(text, str), f"{rid} 观察须为文本")
+            zh = re.findall(r"[\u4e00-\u9fff]", text)
+            check(
+                len(zh) >= 10 and not image_prompt.EMPTY_RE.search(text),
+                f"{rid} 观察需至少 10 个汉字，写清看到了什么以及为什么勾人",
+            )
+
+        binding = {"hero_refs": hero_refs}
         shot = {
             "id": "V01",
             "hook": "",
@@ -266,11 +272,12 @@ def unlock(folder: Path) -> dict:
             "video_prompt": "",
         }
     else:
-        check(len(set(hero_refs)) == len(hero_refs) <= 2, "图片须选一至两张不同主图")
-        fields = reference_lock.bind(notes, hero_refs, rows, receipt.get("allowed_changes", {}))
-        binding = {"reference": notes["reference"], "changes": notes.get("changes", {})}
+        roles = six_sources.validate(notes, ids)
+        fields = reference_lock.bind(notes, roles[six_sources.MOTION], rows, receipt.get("allowed_changes", {}))
+        binding = {"observations": obs, "reference": notes["reference"], "changes": notes.get("changes", {})}
         shot = {
             "id": "P01",
+            "derivation": "",
             "hook": "",
             "action_json": image_prompt.schema(),
         }
@@ -279,13 +286,11 @@ def unlock(folder: Path) -> dict:
 
     plan = {
         **binding,
-        "version": 12,
+        "version": 12 if video else 13,
         "session_token": receipt["session_token"],
         "unlock_token": secrets.token_hex(16),
         "mode": receipt["mode"],
         "candidates_opened": ids,
-        "hero_refs": hero_refs,
-        "observations": obs,
         "wardrobe": wardrobe,
         "alluring_intent": "",
         "shooting_mode": "手机随手拍" if video else reference_lock.camera_mode(fields["camera"]),
@@ -293,16 +298,21 @@ def unlock(folder: Path) -> dict:
         "reference_rules": [],
         "shots": [shot],
     }
+    if video:
+        plan["observations"] = obs
     check(not (folder / "设计卡.json").exists(), "禁止覆盖已有 设计卡.json")
     write_json(
         folder / ".reference-session" / "unlock.json",
-        {"token": plan["unlock_token"], "session": plan["session_token"], "hero_refs": hero_refs,
+        {"token": plan["unlock_token"], "session": plan["session_token"],
          "wardrobe": wardrobe, **binding},
     )
     write_json(folder / "设计卡.json", plan)
 
-    out = {"unlocked": True, "hero_refs": hero_refs, "design_card": str(folder / "设计卡.json")}
-    if video:
+    out = {"unlocked": True, "design_card": str(folder / "设计卡.json")}
+    if not video:
+        out["sources"] = roles
+    else:
+        out["hero_refs"] = hero_refs
         raw = subprocess.check_output(
             [sys.executable, str(ROOT / "scripts" / "pick_video_plan.py"), "--refs", "0"],
             text=True,
@@ -347,13 +357,17 @@ def compile_and_lint(folder: Path, attachments: list[str], ratio: str) -> dict:
     check(plan.get("mode") == receipt["mode"], "禁止切换会话类型")
     video = receipt["mode"] == "video"
     if not video:
-        check("reference" in unlock_rec and wardrobe is not None,
-              "旧图片会话缺少 reference 约束，保留旧文件，按执行卡用原抽图重新解锁")
-        for key in ("hero_refs", "reference", "changes"):
+        check("reference" in unlock_rec and "observations" in unlock_rec and wardrobe is not None,
+              "旧图片会话缺少 reference 六维约束，保留旧文件，按执行卡用原抽图重新解锁")
+        for key in ("observations", "reference", "changes"):
             check(plan.get(key) == unlock_rec[key], f"{key} 与解锁记录不符")
-        fields = reference_lock.bind(plan, plan["hero_refs"], rows, receipt.get("allowed_changes", {}))
+        roles = six_sources.validate(plan, ids)
+        allowed = receipt.get("allowed_changes", {})
+        fields = reference_lock.bind(plan, roles[six_sources.MOTION], rows, allowed)
+        expressions = set()
+        contributions = {}
         check(plan.get("shooting_mode") == reference_lock.camera_mode(fields["camera"]),
-              "shooting_mode 与主图拍法不一致")
+              "shooting_mode 与首张观察拍法不一致")
     for idx, shot in enumerate(shots, 1):
         expected_id = f"{'V' if video else 'P'}{idx:02d}"
         check(shot.get("id") == expected_id, f"第 {idx} 项 id 须为 {expected_id}")
@@ -362,12 +376,22 @@ def compile_and_lint(folder: Path, attachments: list[str], ratio: str) -> dict:
             content = render_video(shot)
             out_path = folder / f"{expected_id}.txt"
         else:
-            content = image_prompt.render(plan, shot, ratio=ratio)
+            body = image_prompt.validate_card(shot.get("action_json"))
+            camera = body["拍摄与机位"]["自拍方式与物理"]
+            method = reference_lock.camera_mode(camera)
+            content = image_prompt.render(dict(plan, shooting_mode=method), shot, ratio=ratio)
+            check(not re.search(r"(?<![a-zA-Z0-9])D\d{3,}(?!\d)", content),
+                  f"{expected_id} 图库编号只留在本地")
             out_path = folder / f"{expected_id}.md"
         if wardrobe is not None:
             check_outfit(shot, wardrobe, video)
         if not video:
-            reference_lock.check_shot(shot, fields)
+            reference_lock.check_shot(shot, fields, allowed)
+            contributions[expected_id] = six_sources.check(shot, plan["observations"])
+            face = body["姿态与神态"]
+            expression = tuple(re.sub(r"\W+", "", face[k]) for k in ("眼神落点与冷艳掌控", "唇态与微情绪"))
+            check(expression not in expressions, f"{expected_id} 神态与前图完全重复，核对眼神落点及眉眼、唇颊变化")
+            expressions.add(expression)
         pending[out_path] = content
 
     for out_path, content in pending.items():
@@ -382,7 +406,7 @@ def compile_and_lint(folder: Path, attachments: list[str], ratio: str) -> dict:
         raise ValueError(f"lint_prompt 校验未通过：\n{res.stdout}\n{res.stderr}".strip())
 
     if not video:
-        prepare_review(folder, pending, plan)
+        prepare_review(folder, pending, plan, contributions)
     return {
         "ok": True,
         "mode": plan["mode"],
@@ -391,7 +415,7 @@ def compile_and_lint(folder: Path, attachments: list[str], ratio: str) -> dict:
     }
 
 
-def prepare_review(folder, pending, plan):
+def prepare_review(folder, pending, plan, contributions):
     """Preserve completed work on a repeat compile; invalidate reviews when inputs change."""
     path = folder / "验收.json"
     old = read_json(path) if path.exists() else {}
@@ -401,18 +425,22 @@ def prepare_review(folder, pending, plan):
         key = prompt.stem
         hashes[key] = digest(prompt.read_bytes())
         identity = {"reference": plan["reference"]["source"], "sources": plan["wardrobe"]["sources"],
+                    "contributions": contributions[key],
                     "prompt_sha256": hashes[key]}
         previous = old.get(key, {})
         checks[key] = previous if all(previous.get(k) == v for k, v in identity.items()) else {
-            **identity, "image": "", "camera": "", "pose": "", "wardrobe": "", "light": "", "status": "待看图"}
+            **identity, "image": "", "camera": "", "pose": "", "wardrobe": "", "light": "",
+            "checks": dict.fromkeys(contributions[key], ""), "status": "待看图"}
     write_json(path, checks, overwrite=True)
-    write_json(folder / ".reference-session" / "compiled.json", hashes, overwrite=True)
+    write_json(folder / ".reference-session" / "compiled.json",
+               {"prompts": hashes, "contributions": contributions}, overwrite=True)
 
 
 def review(folder):
     """Validate the human comparison record; never infer a visual match from file metadata."""
     session = folder / ".reference-session"
-    hashes = read_json(session / "compiled.json")
+    compiled = read_json(session / "compiled.json")
+    hashes = compiled.get("prompts", compiled)
     lock = read_json(session / "unlock.json")
     checks = read_json(folder / "验收.json")
     check(hashes and set(checks) == set(hashes), "验收须覆盖全部成稿")
@@ -424,6 +452,13 @@ def review(folder):
               and row.get("sources") == lock["wardrobe"]["sources"], f"{key} 验收来源不符")
         check(row.get("prompt_sha256") == expected == digest((folder / f"{key}.md").read_bytes()),
               f"{key} 成稿已改动，重新编译再核图")
+        if "observations" in lock:
+            sources = compiled["contributions"][key]
+            check(row.get("contributions") == sources and set(row.get("checks", {})) == set(lock["observations"]),
+                  f"{key} 六图验收来源不符")
+            evidence = {image_prompt.require_text(row["checks"][rid], f"{key} {rid} 实图对照")
+                        for rid in sources}
+            check(len(evidence) == len(sources), f"{key} 六图请分别写实图证据")
         check(row.get("status") in ("通过", "偏离"), f"{key} 仍待看图")
         observations = {image_prompt.require_text(row.get(k), f"{key}.{k}")
                         for k in ("camera", "pose", "wardrobe", "light")}
@@ -438,7 +473,7 @@ def review(folder):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="dy-girl v12.0.0 session & prompt compiler")
+    parser = argparse.ArgumentParser(description="dy-girl v13.0.0 session & prompt compiler")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_draw = sub.add_parser("draw")

@@ -260,13 +260,13 @@ def main():
     if args.group and (args.role or args.pool != "all"):
         parser.error("--group selects all six roles across both pools; omit --role and --pool")
     group = args.group or not (args.role or args.pool != "all" or args.limit is not None)
-    first_step = ("逐张打开六张原图，比较后选取最符合本次要求的主图。"
+    first_step = ("逐张打开六张原图，分别提炼本维度的可见细节、画面关系与取舍。"
                   if group else "打开返回的原图，分析所需细节。")
     out = {
         "seed": seed,
         "query": args.query,
         "library_size": len(records),
-        "selection_strategy": "六张候选逐一看图后选一至两张。图片机位、动作、环境和光线取自同一主图。",
+        "selection_strategy": "图片六维各取一图，每张成稿都要体现全部六图。动作与机位同源，表情和环境各自独立。",
         "next_steps": [
             first_step,
             "正式任务使用 compile_prompt.py draw 创建会话，按执行卡记录原图观察并解锁。",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency & end-to-end smoke checker for dy-girl v12.0.0."""
+"""Consistency & end-to-end smoke checker for dy-girl v13.0.0."""
 
 from __future__ import annotations
 
@@ -100,6 +100,7 @@ def check_assets_and_cli() -> list[str]:
         "scripts/compile_prompt.py",
         "scripts/image_prompt.py",
         "scripts/reference_lock.py",
+        "scripts/six_sources.py",
         "scripts/lint_prompt.py",
         "scripts/pick_refs.py",
         "scripts/pick_video_plan.py",
@@ -126,13 +127,13 @@ def check_e2e_smoke() -> list[str]:
         task = pathlib.Path(tmp) / "smoke_task"
         r1 = subprocess.run(
             [sys.executable, str(compiler), "draw", "--blind", "--mode", "image",
-             "--session", str(task), "--avoid-recent", "0", "--seed", "7", "--anchor", "D304"],
+             "--session", str(task), "--avoid-recent", "0", "--seed", "111", "--anchor", "D522"],
             capture_output=True, text=True, check=False,
         )
         if r1.returncode != 0:
             return [f"draw smoke failed: {r1.stderr.strip()}"]
         draw_rec = json.loads((task / "抽图.json").read_text(encoding="utf-8"))
-        hero_file = next(r["file"] for r in draw_rec["references"] if r["id"] == "D304")
+        library_file = next(r["file"] for r in draw_rec["references"] if r["id"] == "D304")
         guide = (ROOT / "references/execution-core.md").read_text(encoding="utf-8")
         example = guide.split("```json", 1)[1].split("```", 1)[0]
         (task / "观察.json").write_text(example, encoding="utf-8")
@@ -144,16 +145,16 @@ def check_e2e_smoke() -> list[str]:
             return [f"unlock smoke failed: {r2.stderr.strip()}"]
 
         plan = json.loads((task / "设计卡.json").read_text(encoding="utf-8"))
-        plan["alluring_intent"] = "暗墙前白衬衣的亮边和低垂的目光"
+        plan["alluring_intent"] = "交膝坐姿与眼镜上方微垂的视线"
         plan["profile_prompt"] = "成年女性，深棕半扎长发，眼尾一颗小痣。"
         shot = plan["shots"][0]
-        shot["hook"] = "手里的手机与白衣扣线对齐"
+        shot["hook"] = "手机上沿露出低垂的眼睛"
         body = shot["action_json"]["抖音手机人像动作卡"]
         body["视觉核心意图"].update(第一眼焦点="白色领口托起暗色镜框，发丝落到侧脸",
                                   剪裁露肤与反差亮点="收进裤腰的白衣和短裤平直底边相接")
-        body["人物与妆发"].update(身份与体态锚点=plan["profile_prompt"], 妆面与发丝状态="碎发贴脸，留住细眼线")
-        body["姿态与神态"]["唇态与微情绪"] = "浅红嘴唇微分开，嘴角放平"
-        body["空间光比与质感"].update(暗调氛围与色彩反差="深木墙旁只有小格亮光",
+        body["人物与妆发"].update(身份与体态锚点=plan["profile_prompt"], 妆面与发丝状态="深色长直发贴脸，发束在领边分开")
+        body["姿态与神态"]["唇态与微情绪"] = "手机遮住唇线，眉心松开，眼尾微收"
+        body["空间光比与质感"].update(暗调氛围与色彩反差="米棕地毯比背后低柜明亮",
                                       身材曲线与光影张力="腰侧几道斜褶落入阴影，领口亮一点")
         (task / "设计卡.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -167,7 +168,7 @@ def check_e2e_smoke() -> list[str]:
 
         # 2) Anti-library-upload gate MUST reject passing a library image as --attachment
         r4 = subprocess.run(
-            [sys.executable, str(compiler), "compile_and_lint", "--session", str(task), "--attachment", hero_file],
+            [sys.executable, str(compiler), "compile_and_lint", "--session", str(task), "--attachment", library_file],
             capture_output=True, text=True, check=False,
         )
         if r4.returncode == 0:

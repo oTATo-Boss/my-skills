@@ -15,7 +15,7 @@ class ReferenceTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        self.args = Namespace(mode="image", anchor="D304", seed=7, avoid_recent=0, exclude=[],
+        self.args = Namespace(mode="image", anchor="D522", seed=111, avoid_recent=0, exclude=[],
                               query="", vibe="", hook="", palette="", change=[])
         guide = (compiler.ROOT / "references/execution-core.md").read_text(encoding="utf-8")
         self.notes = json.loads(guide.split("```json", 1)[1].split("```", 1)[0])
@@ -33,11 +33,14 @@ class ReferenceTests(unittest.TestCase):
         plan = self.unlock()
         plan.update(alluring_intent="下垂的眼神与竖直的扣线", profile_prompt="成年女性，深棕长发半扎")
         shot = plan["shots"][0]
-        shot["hook"] = "暗墙前白衬衫与低眼"
+        shot["hook"] = "浅色沙发上交膝垂眼"
         for group in shot["action_json"][image_prompt.ROOT_KEY].values():
             for key in group:
                 if not group[key]:
                     group[key] = "眼镜映出侧面暖光，发丝落在脸侧"
+        body = shot["action_json"][image_prompt.ROOT_KEY]
+        body["人物与妆发"]["妆面与发丝状态"] = "深色长直发沿着肩侧落下，发束在领边分开"
+        body["姿态与神态"]["唇态与微情绪"] = "手机挡住唇线，眼睑稍垂，眉心放松"
         return plan
 
     def compile(self, plan):
@@ -48,12 +51,12 @@ class ReferenceTests(unittest.TestCase):
         del self.notes["reference"]
         w = self.notes["wardrobe"]
         w.update(mode="局部调整", seen="；".join(w["seen"].values()), decision="改露腰短衫、低腰牛仔短裤和一条细腰链")
-        with self.assertRaisesRegex(ValueError, "reference|授权"):
+        with self.assertRaisesRegex(ValueError, "reference|授权|wardrobe"):
             self.unlock()
 
     def test_manifest_excludes_invented_camera(self):
         self.notes["reference"]["camera"] = "前置自拍，在额头斜上方举机"
-        with self.assertRaisesRegex(ValueError, "D304.*对镜"):
+        with self.assertRaisesRegex(ValueError, "D522.*对镜"):
             self.unlock()
 
     def test_disallow_unrequested_restyle(self):
@@ -77,13 +80,15 @@ class ReferenceTests(unittest.TestCase):
         path = self.folder / "验收.json"
         review = compiler.read_json(path)
         row = review["P01"]
-        self.assertEqual(row["reference"], "D304")
+        self.assertEqual(row["reference"], "D522")
         self.assertEqual(row["status"], "待看图")
         with self.assertRaisesRegex(ValueError, "P01"):
             compiler.review(self.folder)
         from PIL import Image
         image = self.folder / "test.png"
         Image.new("RGB", (288, 512), "gray").save(image)
+        row["checks"] = dict(D539="米棕地毯铺到脚下", D304="白衬衣与猫耳相符", D383="长直发从领边分开",
+                             D208="目光向下压低", D522="交膝坐在靠垫前", D229="暗发软边保留")
         row.update(image=str(image), status="偏离", camera="手机位置偏高，比例不符",
                    pose="手臂落点正确，低头看屏幕", wardrobe="衣摆变成露腰短版",
                    light="暗墙被打亮，阴影丢失")
@@ -109,10 +114,17 @@ class ReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "P01.*腰链"):
             self.compile(plan)
 
-    def test_matching_method_cannot_hide_reversed_pose(self):
-        self.notes["reference"].update(hands="另一手抬起眼镜框", gaze="抬眼直视镜头")
-        with self.assertRaisesRegex(ValueError, "D304.*屏幕"):
-            self.unlock()
+    def test_gaze_is_governed_by_expression_source(self):
+        self.notes["observations"]["D304"]["role"] = "动作姿态与机位构图"
+        self.notes["observations"]["D522"]["role"] = "服装"
+        self.notes["wardrobe"]["sources"] = ["指定:D304"]
+        self.notes["reference"].update(source="D304", gaze="上眼皮压低，看向镜中自己的眼睛")
+        self.unlock()
+
+    def test_missing_expression_evidence_cannot_hide_behind_camera(self):
+        self.notes["reference"]["gaze"] = "瞪大眼睛直视镜头"
+        with self.assertRaisesRegex(ValueError, "D208.*表情"):
+            self.compile(self.plan())
 
     def test_different_method_and_unbound_legacy_are_blocked(self):
         plan = self.plan()
@@ -132,9 +144,10 @@ class ReferenceTests(unittest.TestCase):
         second = deepcopy(plan["shots"][0])
         second["id"] = "P02"
         plan["shots"].append(second)
+        second["action_json"][image_prompt.ROOT_KEY]["姿态与神态"]["唇态与微情绪"] = "眉尾略提起，眼尾随脸颊收紧"
         for group, fields in second["action_json"][image_prompt.ROOT_KEY].items():
             for name, original in fields.items():
-                if original.startswith("眼镜映出"):
+                if name not in {n for _, n in compiler.reference_lock.FIELDS.values()}:
                     continue
                 with self.subTest(field=name):
                     fields[name] = original + "，改成举高俯拍或另加腰链"
@@ -146,6 +159,7 @@ class ReferenceTests(unittest.TestCase):
         text = (self.folder / "P02.md").read_text()
         self.assertIn("单侧宽腿环与黑色过膝袜", text)
         self.assertNotIn("D304", text)
+        self.assertNotIn("D522", text)
         plan["reference"]["source"] = "D303"
         with self.assertRaisesRegex(ValueError, "reference"):
             self.compile(plan)

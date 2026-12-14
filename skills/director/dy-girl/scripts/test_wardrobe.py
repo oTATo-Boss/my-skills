@@ -25,7 +25,7 @@ class WardrobeTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         folder = Path(tmp.name)
         receipt = compiler.draw(folder, Namespace(
-            mode=mode, change=change, anchor="D304", seed=18, avoid_recent=0, exclude=["D227"], query="", vibe="", hook="", palette="",
+            mode=mode, change=change, anchor="D522", seed=111, avoid_recent=0, exclude=[], query="", vibe="", hook="", palette="",
         ))
         self.assertIn("wardrobe", compiler.read_json(folder / "观察.json"))
         hero = "D304"
@@ -34,9 +34,14 @@ class WardrobeTests(unittest.TestCase):
                  "wardrobe": outfit()}
         if mode == "image":
             guide = (compiler.ROOT / "references/execution-core.md").read_text(encoding="utf-8")
-            notes["reference"] = json.loads(guide.split("```json", 1)[1].split("```", 1)[0])["reference"]
+            example = json.loads(guide.split("```json", 1)[1].split("```", 1)[0])
+            notes = dict(example, wardrobe=outfit())
+            notes["observations"]["D304"].update(
+                seen="白色无袖翻领衬衫的前中扣线垂直落在腰头，腰侧有斜向细褶。",
+                why="保留前中扣线的方向和腰侧的受力，不改变指定的酒红款。",
+                keep=["前中扣线垂直", "腰侧有斜向细褶"])
             notes["wardrobe"]["seen"] = {
-                "top": "深酒红鱼骨抹胸，杯面花卉刺绣，前中金色交叉扣",
+                "top": "深酒红鱼骨抹胸，杯面花卉刺绣，前中金色交叉扣，前中扣线垂直",
                 "bottom": "同色短裙，裙摆叠着荷叶边，鞋在画外",
                 "accessories": "细金项链落在领口",
                 "wear": "滑肩长毛皮草堆在肘弯，金扣反光",
@@ -53,7 +58,7 @@ class WardrobeTests(unittest.TestCase):
         compiler.unlock(folder)
         plan = compiler.read_json(folder / "设计卡.json")
         self.assertEqual(plan.get("wardrobe"), notes["wardrobe"])
-        self.assertEqual(plan["hero_refs"], notes["hero_refs"])
+        self.assertEqual(plan["observations"], notes["observations"])
 
     def test_reject_missing_or_unsupported_observation(self):
         for value in (None, dict(outfit(), sources=["D227"]), dict(outfit(), sources=["指定:D99999"]),
@@ -84,7 +89,7 @@ class WardrobeTests(unittest.TestCase):
         _, notes = self.session()
         guide = (compiler.ROOT / "references/execution-core.md").read_text(encoding="utf-8")
         example = json.loads(guide.split("```json", 1)[1].split("```", 1)[0])
-        ids = notes["hero_refs"]
+        ids = list(notes["observations"])
         card = example["wardrobe"]
         for source in ("指定:D227", ids[0], "用户:服装附件一"):
             compiler.validate_wardrobe(dict(card, sources=[source]), ids, compiler.library())
@@ -127,6 +132,7 @@ class WardrobeTests(unittest.TestCase):
             for key in group:
                 if not group[key]:
                     group[key] = "暗帘前侧身微转，肩上留下一道近光。"
+        body["人物与妆发"]["妆面与发丝状态"] = "深色长直发垂在肩上"
         clothes = body["造型与材质对比"]
         first = next(iter(clothes))
         second = deepcopy(shot)
@@ -140,6 +146,8 @@ class WardrobeTests(unittest.TestCase):
             compiler.compile_and_lint(folder, [], "9:16")
         self.assertFalse((folder / "P01.md").exists())
         other["造型与材质对比"][first] = clothes[first]
+        other["人物与妆发"]["妆面与发丝状态"] = "发束在领边分开，露出小金扣"
+        other["姿态与神态"]["唇态与微情绪"] = "眼尾随着脸颊抬起，眉毛轻扬"
         self.save(folder / "设计卡.json", plan)
         compiler.compile_and_lint(folder, [], "9:16")
         text = (folder / "P02.md").read_text()

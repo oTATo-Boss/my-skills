@@ -66,10 +66,10 @@ def check_catalogue_outfit(rid, row, seen):
             raise ValueError(f"{rid} 请对照原图核实{label}，先记录实见，再处理授权改动")
 
 
-def bind(notes, heroes, rows, allowed):
+def bind(notes, motion_source, rows, allowed):
     ref = notes.get("reference")
-    if not isinstance(ref, dict) or set(ref) != {"source", *FRAME} or ref["source"] not in heroes:
-        raise ValueError("reference 须绑定一张主图并完整记录机位、构图、姿态、视线和光线")
+    if not isinstance(ref, dict) or set(ref) != {"source", *FRAME} or ref["source"] != motion_source:
+        raise ValueError("reference 须指定动作机位来源并填写各维度的画面描述")
     source = ref["source"]
     values = {k: image_prompt.require_text(ref[k], f"reference.{k}") for k in FRAME}
     original = camera_mode(values["camera"])
@@ -79,12 +79,9 @@ def bind(notes, heroes, rows, allowed):
         if cue in evidence and original != method:
             raise ValueError(f"{source} 图库记录为{method}，核实原图拍法后再写 reference.camera")
 
-    if "低头看屏幕" in evidence and not re.search("屏幕|手机|机屏", values["gaze"]):
-        raise ValueError(f"{source} 原图低头看屏幕，请核实视线")
+    # Gaze comes from the expression source, checked separately in every shot.
     outfit = notes["wardrobe"]
     sources = outfit["sources"]
-    if any(s in rows and s not in heroes for s in sources):
-        raise ValueError("wardrobe 抽样服装来源必须列为主图，用户指定来源独立保留")
     seen = outfit["seen"]
     if not isinstance(seen, dict) or set(seen) != set(CLOTHES):
         raise ValueError("图片 wardrobe.seen 须分 top、bottom、accessories、wear 记录原貌")
@@ -128,13 +125,22 @@ def seed(card, values):
         body[group][name] = values[key]
 
 
-def check_shot(shot, values):
+def check_shot(shot, values, allowed):
     body = shot["action_json"][image_prompt.ROOT_KEY]
-    for key, (group, name) in FIELDS.items():
-        if body[group][name] != values[key]:
-            raise ValueError(f"{shot['id']} 偏离主图 {key}（{name}），请还原解锁时的画面描述")
+    actual = {k: body[group][name] for k, (group, name) in FIELDS.items()}
+    different = {k for k in FIELDS if actual[k] != values[k]}
+    # The first picture establishes the series. Later frames can move as a unit.
+    moving = {"camera", "angle", "crop", "pose", "hands", "gaze"}
+    fixed = set(FIELDS) if shot["id"] == "P01" else (set(FIELDS) - moving) | set(allowed)
+    if fixed & different:
+        key = sorted(fixed & different)[0]
+        raise ValueError(f"{shot['id']} 偏离已确认的 {key}，请核实原图和用户约束")
+    if different & (moving - {"gaze"}):
+        image_prompt.require_text(shot.get("derivation"), f"{shot['id']} 动作与机位如何共同变化", 8)
+        if "pose" in different and not different & {"camera", "crop", "angle", "hands"}:
+            raise ValueError(f"{shot['id']} 姿势变化请同时核对手部、机位或裁切")
     authored = " ".join(v for _, v in image_prompt.field_values(body))
-    check_physics(camera_mode(values["camera"]), authored)
+    check_physics(camera_mode(actual["camera"]), authored)
     locked = " ".join(values.values())
     for label, pattern in ACCESSORIES.items():
         if re.search(pattern, authored, re.I) and not re.search(pattern, locked, re.I):
