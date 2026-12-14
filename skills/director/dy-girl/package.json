@@ -1,7 +1,7 @@
 {
   "name": "dy-girl",
-  "version": "13.0.0",
+  "version": "14.0.0",
   "category": "director",
-  "description": "High-impact Douyin adult glamour phone portrait & video director skill (v13.0.0). Combines 317 curated references, six distinct visual sources per photo, per-shot camera and expression, wardrobe continuity and manual output review, 20-field anti-laziness JSON prompt card, cross-session dedup memory, and library anti-upload protection.",
+  "description": "High-impact Douyin adult glamour phone portrait & video director skill (v14.0.0). Combines 317 curated references, independent visual readings before flexible six-source composition, per-shot camera and expression, wardrobe continuity and manual output review, 20-field anti-laziness JSON prompt card, cross-session dedup memory, and library anti-upload protection.",
   "entry": "SKILL.md"
 }

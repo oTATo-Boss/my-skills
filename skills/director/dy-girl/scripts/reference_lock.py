@@ -66,9 +66,9 @@ def check_catalogue_outfit(rid, row, seen):
             raise ValueError(f"{rid} 请对照原图核实{label}，先记录实见，再处理授权改动")
 
 
-def bind(notes, motion_source, rows, allowed):
+def bind(notes, rows, allowed):
     ref = notes.get("reference")
-    if not isinstance(ref, dict) or set(ref) != {"source", *FRAME} or ref["source"] != motion_source:
+    if not isinstance(ref, dict) or set(ref) != {"source", *FRAME} or ref["source"] not in rows:
         raise ValueError("reference 须指定动作机位来源并填写各维度的画面描述")
     source = ref["source"]
     values = {k: image_prompt.require_text(ref[k], f"reference.{k}") for k in FRAME}

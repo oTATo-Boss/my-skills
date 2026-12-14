@@ -25,9 +25,9 @@ class WardrobeTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         folder = Path(tmp.name)
         receipt = compiler.draw(folder, Namespace(
+            retain=["D539", "D304", "D383", "D208", "D522", "D229"] if mode == "image" else [],
             mode=mode, change=change, anchor="D522", seed=111, avoid_recent=0, exclude=[], query="", vibe="", hook="", palette="",
         ))
-        self.assertIn("wardrobe", compiler.read_json(folder / "观察.json"))
         hero = "D304"
         self.assertNotIn("D227", [ref["id"] for ref in receipt["references"]])
         notes = {"hero_refs": [hero], "observations": {hero: "光线从左侧进入，让肩线和侧腰有明显的明暗层次。"},
@@ -46,6 +46,11 @@ class WardrobeTests(unittest.TestCase):
                 "accessories": "细金项链落在领口",
                 "wear": "滑肩长毛皮草堆在肘弯，金扣反光",
             }
+            self.save(folder / "赏析.json", {
+                rid: {k: item[k] for k in compiler.six_sources.READING}
+                for rid, item in notes["observations"].items()})
+            compiler.compose(folder)
+        self.assertIn("wardrobe", compiler.read_json(folder / "观察.json"))
         self.save(folder / "观察.json", notes)
         return folder, notes
 

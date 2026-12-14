@@ -140,7 +140,7 @@ def main() -> int:
 
     ref_data = {}
     if args.refs != 0:
-        pick_cmd = [sys.executable, str(ROOT / "scripts" / "pick_refs.py"), "--seed", str(seed)]
+        pick_cmd = [sys.executable, str(ROOT / "scripts" / "pick_refs.py"), "--video", "--seed", str(seed)]
         if args.refs is not None:
             pick_cmd.extend(["--limit", str(args.refs)])
         else:

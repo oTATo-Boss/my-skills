@@ -203,8 +203,9 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
+    parser.add_argument("--video", action="store_true", help="Keep video planning facets")
     parser.add_argument("--group", action="store_true",
-                        help="Force full 6-facet orthogonal group draw (6 distinct images) even with --query/--limit")
+                        help="Draw six distinct candidates even with --query/--limit")
     parser.add_argument("--brief", action="store_true",
                         help="Omit text observations so the agent must open original image files via vision tools")
     parser.add_argument("--query", default="", help="Optional keyword filter/boost (e.g. 针织, 对镜, 眼镜, 丝袜)")
@@ -256,17 +257,16 @@ def main():
     rotate_vibes = {v.casefold() for v in recent_vibes[:2]}
     combined_exclude = list(args.exclude) + avoided_recent
 
-    # Fix 1-image collapse bug: passing --query without --role/--pool/--limit now stays in 6-facet group draw!
     if args.group and (args.role or args.pool != "all"):
-        parser.error("--group selects all six roles across both pools; omit --role and --pool")
+        parser.error("--group selects six images across both pools; omit --role and --pool")
     group = args.group or not (args.role or args.pool != "all" or args.limit is not None)
-    first_step = ("逐张打开六张原图，分别提炼本维度的可见细节、画面关系与取舍。"
+    first_step = ("逐张打开原图，先看全幅与局部，解释好看在哪里，再决定取材。"
                   if group else "打开返回的原图，分析所需细节。")
     out = {
         "seed": seed,
         "query": args.query,
         "library_size": len(records),
-        "selection_strategy": "图片六维各取一图，每张成稿都要体现全部六图。动作与机位同源，表情和环境各自独立。",
+        "selection_strategy": ("按视频执行卡选择相容参考。" if args.video else "先逐图赏析再取材，不给图片预分工。动作与机位同源。"),
         "next_steps": [
             first_step,
             "正式任务使用 compile_prompt.py draw 创建会话，按执行卡记录原图观察并解锁。",
@@ -279,7 +279,11 @@ def main():
         out["recent_vibes_to_rotate"] = recent_vibes
     pools = {key: [] for pool, key in POOL_KEYS.items() if args.pool in ("all", pool)}
     limit = 1 if args.limit is None else args.limit
-    if group:
+    if group and not args.video:
+        picks = select_pool(records, "all", rng, 6, combined_exclude, args.query,
+                            vibes=args.vibe, hooks=args.hook, palette=args.palette, soft_editorial=True,
+                            soft_query=True, rotate_vibes=rotate_vibes, brief=True)
+    elif group:
         picks = draw_group(
             records, rng, combined_exclude,
             vibes=args.vibe, hooks=args.hook, palette=args.palette,
@@ -303,8 +307,8 @@ def main():
         pools[POOL_KEYS[pick["pool"]]].append(pick)
     picked_roles = {pick.get("role") for pick in picks}
     if group:
-        expected_roles = tuple(GROUP_FACETS)
-        expected_count = len(expected_roles)
+        expected_roles = tuple(GROUP_FACETS) if args.video else ()
+        expected_count = 6
     else:
         expected_roles = (args.role,) if args.role and limit else ()
         expected_count = limit * len(pools) if not args.role else limit

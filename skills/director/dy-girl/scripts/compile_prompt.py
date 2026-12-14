@@ -1,4 +1,4 @@
-"""Local-only reference sessions, anti-library-upload gate, and compact prompt compiler (v13.0.0)."""
+"""Local-only reference sessions, anti-library-upload gate, and compact prompt compiler (v14.0.0)."""
 
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ def draw(folder: Path, args) -> dict:
     session = folder / ".reference-session"
     check(not session.exists(), "已有会话，请沿用本次抽图回执或使用新任务目录")
     check(
-        not any((folder / n).exists() for n in ("抽图.json", "观察.json", "设计卡.json")),
+        not any((folder / n).exists() for n in ("抽图.json", "赏析.json", "取舍.json", "观察.json", "设计卡.json")),
         "已有任务文件，禁止覆盖",
     )
     rows = library()
@@ -122,19 +122,27 @@ def draw(folder: Path, args) -> dict:
     if anchor:
         check(anchor in rows and anchor not in args.exclude, "动作机位参考编号不存在或已在排除列表")
 
-    selected: list[str] = []
-    for role in ROLES:
+    image = args.mode == "image"
+    selected = list(getattr(args, "retain", []))
+    check(image or not selected, "--retain 只用于图片")
+    check(len(set(selected)) == len(selected) and all(k in rows and k not in args.exclude for k in selected),
+          "保留编号重复、不存在或与排除列表冲突")
+    if image and anchor and anchor not in selected:
+        selected.append(anchor)
+    check(len(selected) <= 6, "含指定动作在内最多保留六图")
+    slots = [None] * (6 - len(selected)) if image else ROLES
+    for role in slots:
         pool = [
             r
             for k, r in rows.items()
             if k not in selected
             and k not in args.exclude
-            and (not anchor or (k == anchor) == (role == "动作姿态与机位构图"))
-            and eligible(r, role)
+            and (image or not anchor or (k == anchor) == (role == "动作姿态与机位构图"))
+            and (image or eligible(r, role))
         ]
         if not pool:
             pool = [r for k, r in rows.items() if k not in selected and k not in args.exclude]
-        check(pool, f"{role} 没有可用候选，请检查排除范围和图库")
+        check(pool, f"{role or '图片'} 没有可用候选，请检查排除范围和图库")
 
         def score(r):
             return (
@@ -158,12 +166,15 @@ def draw(folder: Path, args) -> dict:
     check(not allowed or args.mode == "image", "--change 仅用于图片任务")
     session.mkdir(mode=0o700)
     token = secrets.token_hex(16)
-    refs = [
-        {"id": rid, "role": role, "file": str((ROOT / rows[rid]["file"]).resolve())}
-        for role, rid in zip(ROLES, selected)
-    ]
+    if image:
+        rng.shuffle(selected)
+    refs = [{"id": rid, "file": str((ROOT / rows[rid]["file"]).resolve())} for rid in selected]
+    if not image:
+        for ref, role in zip(refs, ROLES):
+            ref["role"] = role
     receipt = {
-        "version": 13 if args.mode == "image" else 12,
+        "version": 14 if image else 12,
+        "anchor": anchor,
         "session_token": token,
         "mode": args.mode,
         "allowed_changes": allowed,
@@ -172,23 +183,16 @@ def draw(folder: Path, args) -> dict:
     write_json(session / "draw.json", receipt)
     write_json(folder / "抽图.json", {
         "mode": args.mode, "references": refs, "allowed_changes": allowed,
-        "next_step": ("逐张打开六图，为每个维度记录事实、关系和可见细节，动作与机位同源。"
+        "next_step": ("先逐张看全幅和局部，写赏析.json，六张看完运行 compose 后才选取材。"
                       if args.mode == "image" else "按视频执行卡选择相容参考。"),
     })
-    obs_stub = {
-        "hero_refs": [],
-        "observations": {},
-        "wardrobe": {"mode": "", "sources": [], "seen": "", "decision": "", "keep": []},
-    }
-    if args.mode == "image":
-        del obs_stub["hero_refs"]
-        obs_stub["observations"] = six_sources.stub(refs)
-        roles = {r["role"]: r["id"] for r in refs}
-        obs_stub["reference"] = {"source": roles[six_sources.MOTION], **dict.fromkeys(reference_lock.FRAME, "")}
-        obs_stub["wardrobe"]["sources"] = [roles[six_sources.OUTFIT]]
-        obs_stub["wardrobe"].update(mode="原款", seen=dict.fromkeys(reference_lock.CLOTHES, ""))
-        obs_stub["changes"] = {key: ["", ""] for key in allowed}
-    write_json(folder / "观察.json", obs_stub)
+    if image:
+        write_json(folder / "赏析.json", {rid: dict.fromkeys(six_sources.READING, "") for rid in selected})
+    else:
+        write_json(folder / "观察.json", {
+            "hero_refs": [], "observations": {},
+            "wardrobe": {"mode": "", "sources": [], "seen": "", "decision": "", "keep": []},
+        })
     return receipt
 
 
@@ -198,6 +202,49 @@ def verify_draw(folder: Path):
     receipt = read_json(receipt_path)
     ids = [r["id"] for r in receipt["references"]]
     return receipt, ids, library()
+
+
+def compose(folder: Path, reject=()):
+    receipt, ids, _ = verify_draw(folder)
+    check(receipt["mode"] == "image", "compose 仅用于图片")
+    path = folder / "赏析.json"
+    check(path.is_file(), "旧图片请另开目录用 draw --retain 保留原六图，再逐张赏析")
+    readings = read_json(path)
+    six_sources.validate_readings(readings, ids)
+    session = folder / ".reference-session"
+    check(not (folder / "取舍.json").exists(), "取舍已记录，请在新目录补抽")
+    check(not (folder / "观察.json").exists() and not (session / "readings.json").exists(),
+          "已进入取舍阶段，保留现有观察记录")
+    if reject:
+        reasons = {}
+        for rid, reason in reject:
+            check(rid in ids and rid not in reasons, f"{rid} 不在本组六图中或重复排除")
+            check(rid != receipt.get("anchor"), "保留指定动作机位图，请调整其他候选")
+            reasons[rid] = image_prompt.require_text(reason, f"{rid} 冲突原因", 8)
+        result = {"retain": [rid for rid in ids if rid not in reasons], "exclude": list(reasons),
+                  "reasons": reasons, "next_step": "新目录 draw，按 retain 和 exclude 补抽，沿用用户条件"}
+        write_json(folder / "取舍.json", result)
+        return result
+    notes = {
+        "observations": {rid: dict(item, transfer="", role="", keep=[]) for rid, item in readings.items()},
+        "fit": "",
+        "reference": {"source": "", **dict.fromkeys(reference_lock.FRAME, "")},
+        "wardrobe": {"mode": "原款", "sources": [], "seen": dict.fromkeys(reference_lock.CLOTHES, ""),
+                     "decision": "", "keep": []},
+        "changes": {key: ["", ""] for key in receipt["allowed_changes"]},
+    }
+    write_json(session / "readings.json", readings)
+    write_json(folder / "观察.json", notes)
+    return {"next_step": "对照全组选取材。相同方向可重复。冲突时保留相容图另抽。",
+            "targets": list(six_sources.TARGETS), "anchor": receipt.get("anchor")}
+
+
+def check_sources(folder, notes, receipt, ids):
+    path = folder / ".reference-session" / "readings.json"
+    check(path.is_file(), "请先完成六图赏析并运行 compose，旧图片用 draw --retain 在新目录重看")
+    readings = read_json(path)
+    check(readings == read_json(folder / "赏析.json"), "赏析已改变，请按新赏析重新分工")
+    return six_sources.validate(notes, ids, readings, receipt.get("anchor"))
 
 
 def validate_wardrobe(value, ids: list[str], rows: dict) -> dict:
@@ -272,9 +319,9 @@ def unlock(folder: Path) -> dict:
             "video_prompt": "",
         }
     else:
-        roles = six_sources.validate(notes, ids)
-        fields = reference_lock.bind(notes, roles[six_sources.MOTION], rows, receipt.get("allowed_changes", {}))
-        binding = {"observations": obs, "reference": notes["reference"], "changes": notes.get("changes", {})}
+        roles = check_sources(folder, notes, receipt, ids)
+        fields = reference_lock.bind(notes, rows, receipt.get("allowed_changes", {}))
+        binding = {"fit": notes["fit"], "observations": obs, "reference": notes["reference"], "changes": notes.get("changes", {})}
         shot = {
             "id": "P01",
             "derivation": "",
@@ -286,7 +333,7 @@ def unlock(folder: Path) -> dict:
 
     plan = {
         **binding,
-        "version": 12 if video else 13,
+        "version": 12 if video else 14,
         "session_token": receipt["session_token"],
         "unlock_token": secrets.token_hex(16),
         "mode": receipt["mode"],
@@ -357,13 +404,13 @@ def compile_and_lint(folder: Path, attachments: list[str], ratio: str) -> dict:
     check(plan.get("mode") == receipt["mode"], "禁止切换会话类型")
     video = receipt["mode"] == "video"
     if not video:
-        check("reference" in unlock_rec and "observations" in unlock_rec and wardrobe is not None,
-              "旧图片会话缺少 reference 六维约束，保留旧文件，按执行卡用原抽图重新解锁")
-        for key in ("observations", "reference", "changes"):
+        check("reference" in unlock_rec and "observations" in unlock_rec and "fit" in unlock_rec and wardrobe is not None,
+              "旧图片会话缺少 reference 或独立赏析，保留旧文件，按执行卡用原抽图重新解锁")
+        for key in ("observations", "reference", "changes", "fit"):
             check(plan.get(key) == unlock_rec[key], f"{key} 与解锁记录不符")
-        roles = six_sources.validate(plan, ids)
+        check_sources(folder, plan, receipt, ids)
         allowed = receipt.get("allowed_changes", {})
-        fields = reference_lock.bind(plan, roles[six_sources.MOTION], rows, allowed)
+        fields = reference_lock.bind(plan, rows, allowed)
         expressions = set()
         contributions = {}
         check(plan.get("shooting_mode") == reference_lock.camera_mode(fields["camera"]),
@@ -473,7 +520,7 @@ def review(folder):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="dy-girl v13.0.0 session & prompt compiler")
+    parser = argparse.ArgumentParser(description="dy-girl v14.0.0 session & prompt compiler")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_draw = sub.add_parser("draw")
@@ -488,9 +535,14 @@ def main() -> int:
     p_draw.add_argument("--change", action="append", nargs=2, default=[], metavar=("FIELD", "QUOTE"),
                         help="图片仅按用户明确要求修改对应字段，逐项附原话")
     p_draw.add_argument("--anchor", default=None)
+    p_draw.add_argument("--retain", nargs="+", default=[], help="保留相容图片编号，只补抽空位")
     p_draw.add_argument("--exclude", nargs="*", default=[])
     p_draw.add_argument("--seed", type=int, default=None)
 
+    p_compose = sub.add_parser("compose")
+    p_compose.add_argument("--session", required=True, type=Path)
+    p_compose.add_argument("--reject", action="append", nargs=2, default=[], metavar=("ID", "REASON"),
+                           help="组合不成立时记录冲突，返回保留和排除编号")
     p_unlock = sub.add_parser("unlock")
     p_unlock.add_argument("--session", required=True, type=Path)
 
@@ -504,6 +556,8 @@ def main() -> int:
     try:
         if args.cmd == "draw":
             res = draw(args.session, args)
+        elif args.cmd == "compose":
+            res = compose(args.session, args.reject)
         elif args.cmd == "unlock":
             res = unlock(args.session)
         elif args.cmd == "review":

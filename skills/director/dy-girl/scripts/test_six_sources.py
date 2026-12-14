@@ -17,9 +17,84 @@ class SixSources(unittest.TestCase):
 
     def test_draw_requests_all_six(self):
         result = cp.draw(self.folder, self.case.args)
+        self.assertTrue(all(set(r) == {"id", "file"} for r in result["references"]))
+        self.assertFalse((self.folder / "观察.json").exists())
+        raw = cp.read_json(self.folder / "赏析.json")
+        self.assertEqual(set(raw), {r["id"] for r in result["references"]})
+        self.assertTrue(all(set(row) == {"seen", "detail", "why"} for row in raw.values()))
+
+    def test_legacy_shortcut_cannot_unlock(self):
+        cp.draw(self.folder, self.case.args)
+        cp.write_json(self.folder / "观察.json", self.case.notes, overwrite=True)
+        with self.assertRaisesRegex(ValueError, "赏析"):
+            cp.unlock(self.folder)
+
+    def test_replace_one_keeps_the_other_five(self):
+        self.case.args.retain = ["D424", "D319", "D412", "D420", "D343"]
+        self.case.args.anchor = None
+        self.case.args.exclude = ["D522"]
+        ids = {r["id"] for r in cp.draw(self.folder, self.case.args)["references"]}
+        self.assertEqual(len(ids), 6)
+        self.assertTrue(set(self.case.args.retain) < ids)
+        self.assertNotIn("D522", ids)
+
+    def test_analysis_before_choice(self):
+        cp.draw(self.folder, self.case.args)
+        data = self.case.readings()
+        path = self.folder / "赏析.json"
+        for key in ("detail", "why", "seen"):
+            broken = deepcopy(data)
+            broken["D522"][key] = ""
+            cp.write_json(path, broken, overwrite=True)
+            with self.assertRaisesRegex(ValueError, "D522"):
+                cp.compose(self.folder)
+            self.assertFalse((self.folder / "观察.json").exists())
+        cp.write_json(path, data, overwrite=True)
+        cp.compose(self.folder)
         notes = cp.read_json(self.folder / "观察.json")
-        self.assertEqual(set(notes["observations"]), {r["id"] for r in result["references"]})
-        self.assertNotIn("hero_refs", notes)
+        self.assertFalse(notes["wardrobe"]["sources"])
+        self.assertFalse(notes["reference"]["source"])
+        self.assertTrue(all(not row["role"] for row in notes["observations"].values()))
+
+    def test_analysis_cannot_be_rewritten_to_fit(self):
+        self.case.draw()
+        self.case.notes["observations"]["D522"]["why"] = "直接替换原有的观察随意决定"
+        cp.write_json(self.folder / "观察.json", self.case.notes, overwrite=True)
+        with self.assertRaisesRegex(ValueError, "D522"):
+            cp.unlock(self.folder)
+
+    def test_fit_and_transfers_are_required(self):
+        self.case.notes["fit"] = ""
+        with self.assertRaisesRegex(ValueError, "组合"):
+            self.case.unlock()
+
+    def test_rejected_mix_never_creates_assignment(self):
+        cp.draw(self.folder, self.case.args)
+        cp.write_json(self.folder / "赏析.json", self.case.readings(), overwrite=True)
+        result = cp.compose(self.folder, [("D383", "发丝贴肩的效果与当前画面冲突")])
+        self.assertEqual(set(result["retain"]), set(self.case.args.retain) - {"D383"})
+        self.assertEqual(result["exclude"], ["D383"])
+        self.assertFalse((self.folder / "观察.json").exists())
+        with self.assertRaisesRegex(ValueError, "取舍"):
+            cp.compose(self.folder)
+
+    def test_empty_transfer_blocks_unlock(self):
+        self.case.notes["observations"]["D383"]["transfer"] = ""
+        with self.assertRaisesRegex(ValueError, "D383"):
+            self.case.unlock()
+
+    def test_user_motion_anchor_cannot_be_reassigned(self):
+        self.case.args.anchor = "D304"
+        with self.assertRaisesRegex(ValueError, "指定机位"):
+            self.case.unlock()
+
+    def test_borrowed_why_is_rejected(self):
+        cp.draw(self.folder, self.case.args)
+        data = self.case.readings()
+        data["D208"]["why"] = data["D304"]["why"]
+        cp.write_json(self.folder / "赏析.json", data, overwrite=True)
+        with self.assertRaisesRegex(ValueError, "重复"):
+            cp.compose(self.folder)
 
     def test_missing_observation(self):
         self.case.notes["observations"].pop("D383", None)
@@ -71,10 +146,15 @@ class SixSources(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "P01.*" + rid):
                     six_sources.check(shot, plan["observations"])
 
-    def test_cannot_reassign_two_roles_to_one_photo(self):
-        self.case.notes["observations"]["D383"]["role"] = "服装"
-        with self.assertRaisesRegex(ValueError, "六图"):
-            self.case.unlock()
+    def test_two_sources_can_contribute_distinct_lighting_and_space(self):
+        item = self.case.notes["observations"]["D229"]
+        item.update(role="场景与环境", transfer="只借地面亮部的暖色并放在左边受光处")
+        self.case.notes["reference"]["light"] += "，亮处略偏暖"
+        self.case.compile(self.case.plan())
+        ledger = cp.read_json(self.folder / "验收.json")["P01"]["contributions"]
+        self.assertIn("light", ledger["D229"]["fields"])
+        self.assertIn("scene", ledger["D539"]["fields"])
+        self.assertEqual(len(ledger), 6)
 
     def test_keywords_must_be_observed(self):
         self.case.notes["observations"]["D229"]["keep"][0] = "没有记录的灯光"

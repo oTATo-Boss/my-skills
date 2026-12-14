@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency & end-to-end smoke checker for dy-girl v13.0.0."""
+"""Consistency & end-to-end smoke checker for dy-girl v14.0.0."""
 
 from __future__ import annotations
 
@@ -127,7 +127,7 @@ def check_e2e_smoke() -> list[str]:
         task = pathlib.Path(tmp) / "smoke_task"
         r1 = subprocess.run(
             [sys.executable, str(compiler), "draw", "--blind", "--mode", "image",
-             "--session", str(task), "--avoid-recent", "0", "--seed", "111", "--anchor", "D522"],
+             "--session", str(task), "--avoid-recent", "0", "--retain", "D539", "D304", "D383", "D208", "D522", "D229"],
             capture_output=True, text=True, check=False,
         )
         if r1.returncode != 0:
@@ -136,6 +136,13 @@ def check_e2e_smoke() -> list[str]:
         library_file = next(r["file"] for r in draw_rec["references"] if r["id"] == "D304")
         guide = (ROOT / "references/execution-core.md").read_text(encoding="utf-8")
         example = guide.split("```json", 1)[1].split("```", 1)[0]
+        readings = {rid: {k: row[k] for k in ("seen", "detail", "why")}
+                    for rid, row in json.loads(example)["observations"].items()}
+        (task / "赏析.json").write_text(json.dumps(readings), encoding="utf-8")
+        stage = subprocess.run([sys.executable, str(compiler), "compose", "--session", str(task)],
+                               capture_output=True, text=True, check=False)
+        if stage.returncode:
+            return [f"compose smoke failed: {stage.stderr.strip()}"]
         (task / "观察.json").write_text(example, encoding="utf-8")
         r2 = subprocess.run(
             [sys.executable, str(compiler), "unlock", "--session", str(task)],

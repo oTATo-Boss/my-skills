@@ -15,13 +15,22 @@ class ReferenceTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        self.args = Namespace(mode="image", anchor="D522", seed=111, avoid_recent=0, exclude=[],
+        self.args = Namespace(mode="image", anchor=None, seed=111, avoid_recent=0, exclude=[],
                               query="", vibe="", hook="", palette="", change=[])
         guide = (compiler.ROOT / "references/execution-core.md").read_text(encoding="utf-8")
         self.notes = json.loads(guide.split("```json", 1)[1].split("```", 1)[0])
 
+        self.args.retain = list(self.notes["observations"])
+        self.original = deepcopy(self.notes["observations"])
+
+    def readings(self):
+        return {rid: {k: item[k] for k in compiler.six_sources.READING}
+                for rid, item in self.original.items()}
+
     def draw(self):
         compiler.draw(self.folder, self.args)
+        compiler.write_json(self.folder / "赏析.json", self.readings(), overwrite=True)
+        compiler.compose(self.folder)
         compiler.write_json(self.folder / "观察.json", self.notes, overwrite=True)
 
     def unlock(self):

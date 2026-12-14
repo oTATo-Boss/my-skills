@@ -1,4 +1,4 @@
-"""Lightweight anti-laziness and quality-gate linter for dy-girl v13.0.0 prompts. Exit 1 on FAIL."""
+"""Lightweight anti-laziness and quality-gate linter for dy-girl v14.0.0 prompts. Exit 1 on FAIL."""
 
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ def lint_video(text: str, label: str) -> tuple[list[str], list[str]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="dy-girl v13.0.0 prompt linter")
+    parser = argparse.ArgumentParser(description="dy-girl v14.0.0 prompt linter")
     parser.add_argument("--mode", choices=("image", "video"), default="image")
     parser.add_argument("files", nargs="+")
     args = parser.parse_args()
