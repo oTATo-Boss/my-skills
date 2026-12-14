@@ -165,12 +165,21 @@ def draw(folder: Path, args) -> dict:
         "references": refs,
     }
     write_json(session / "draw.json", receipt)
+    recent_modes = [
+        e.get("shooting_mode")
+        for e in history_memory.recent_entries(limit=3)
+        if e.get("media_type", "image") == "image" and e.get("shooting_mode")
+    ]
+    selfie_modes = ["前置自拍", "固定支架", "对镜自拍"]
+    suggested_modes = [m for m in selfie_modes if m not in recent_modes[:1]] or selfie_modes
     write_json(
         folder / "抽图.json",
         {
             "mode": args.mode,
+            "recent_shooting_modes": recent_modes,
+            "suggested_shooting_modes": suggested_modes,
             "references": refs,
-            "next_step": "逐张看原图，选主图，按执行卡记录服装来源、实见细节、设计取舍和保留短语，再运行 unlock。",
+            "next_step": "逐张看原图，选主图，优先按 suggested_shooting_modes 轮换拍法（避免连续撞对镜），按执行卡记录观察与服装决策，再运行 unlock。",
         },
     )
     obs_stub = {

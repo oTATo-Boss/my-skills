@@ -70,6 +70,7 @@ def record_entry(
     *,
     theme,
     media_type="image",
+    shooting_mode="",
     vibes=(),
     hooks=(),
     scene="",
@@ -87,6 +88,7 @@ def record_entry(
         "timestamp": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "media_type": media_type,
         "theme": theme_text,
+        "shooting_mode": str(shooting_mode).strip(),
         "vibes": _clean_list(vibes),
         "hooks": _clean_list(hooks),
         "scene_class": str(scene).strip(),
@@ -141,6 +143,7 @@ def main():
     rec = sub.add_parser("record", help="Record one completed image set or video to global memory")
     rec.add_argument("--media", choices=("image", "video"), default="image")
     rec.add_argument("--theme", required=True, help="Short shoot theme")
+    rec.add_argument("--shooting-mode", default="", help="Shooting mode used (e.g. 前置自拍/固定支架/对镜自拍)")
     rec.add_argument("--vibe", nargs="*", default=[], help="Vibe/persona tags used")
     rec.add_argument("--hooks", nargs="*", default=[], help="Visual hooks used across the set")
     rec.add_argument("--scene", default="", help="Primary scene class (室内/室外/车内)")
@@ -163,6 +166,7 @@ def main():
         entry, saved_to = record_entry(
             theme=args.theme,
             media_type=args.media,
+            shooting_mode=args.shooting_mode,
             vibes=args.vibe,
             hooks=args.hooks,
             scene=args.scene,
