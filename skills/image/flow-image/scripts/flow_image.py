@@ -120,53 +120,86 @@ def choice(snapshot_text,name,*,required=True):
         if uid:return uid
     if required:raise ValueError('Flow setting is missing: '+name)
 
+class DownloadMenuOpen(RuntimeError):pass
+
+def settings_snapshot(page):
+    snap=snapshot(page)
+    if re.search(r'uid=\S+ menuitem "(?:下载|Download|2K (?:已高清重塑|原始大小|Upscaled|Original size)[^"]*)"',snap,re.I):
+        raise DownloadMenuOpen('Flow download menu is open; waiting for the composer')
+    return snap
+
+def open_settings(page,snap,trigger,ready):
+    # A backdrop can consume the first click. Allow a late panel to settle
+    # before clicking again, always using the current trigger UID.
+    for _ in range(2):
+        run_cli('click',page,control(snap,'button',trigger))
+        for delay in (0,.1,.2,.3):
+            if delay:time.sleep(delay)
+            snap=settings_snapshot(page)
+            if ready(snap):return snap
+    raise RuntimeError('Flow settings panel did not open; aspect ratio could not be checked')
+
+def verify_selection(page,aspect):
+    icons={'1:1':'crop_square','3:4':'crop_portrait','4:3':'crop_landscape'}
+    expected={aspect,'crop_'+aspect.replace(':','_'),icons.get(aspect,aspect)}
+    for delay in (0,.15,.3,.5):
+        if delay:time.sleep(delay)
+        state=evaluate(page,STATE_JS)
+        validate_state(state)
+        labels=set(state['model_text'].split())
+        if expected & labels and 'x1' in labels:return
+    raise ValueError(f'Flow did not confirm {aspect} and x1; observed {state["model_text"]!r}')
+
 def prepare(page,aspect):
     state=evaluate(page,STATE_JS);validate_state(state,require_model=False)
-    snap=snapshot(page)
+    snap=settings_snapshot(page)
     settings_trigger=r'^设置触发器$|^Settings'
     if not re.search(MODEL_LABEL,state.get('model_text',''),re.MULTILINE):
         model_family=r'^选择模型系列$|^Select model family$'
         family=control(snap,'button',model_family,required=False)
         if not family:
-            run_cli('click',page,control(snap,'button',settings_trigger))
-            snap=snapshot(page)
+            snap=open_settings(page,snap,settings_trigger,lambda s:control(s,'button',model_family,required=False))
             family=control(snap,'button',model_family)
         model=control(snap,'menuitem',MODEL_LABEL,required=False)
         if not model:
             run_cli('click',page,family)
             model=control(snapshot(page),'menuitem',MODEL_LABEL)
         run_cli('click',page,model)
-        snap=snapshot(page)
+        snap=settings_snapshot(page)
     # Clear leftover reference chips only when there is no unfinished prompt.
     try:clear=control(snap,'button',r'^清除提示$|^Clear prompt$')
     except ValueError:clear=None
-    if clear:run_cli('click',page,clear);snap=snapshot(page)
+    if clear:run_cli('click',page,clear);snap=settings_snapshot(page)
     aspect_trigger=r'^(?:宽高比|Aspect ratio)[：:]\s*\d+:\d+$'
     aspect_menu=control(snap,'button',aspect_trigger,required=False)
     ratio=choice(snap,aspect,required=False)
     if not (aspect_menu or ratio):
-        trigger=control(snap,'button',settings_trigger)
-        run_cli('click',page,trigger);snap=snapshot(page)
+        def panel_ready(s):
+            return control(s,'button',aspect_trigger,required=False) or choice(s,aspect,required=False)
+        snap=open_settings(page,snap,settings_trigger,panel_ready)
         aspect_menu=control(snap,'button',aspect_trigger,required=False)
     if aspect_menu:
         ratio_name=r'^'+re.escape(aspect)+r'(?:\s|$)'
         ratio=control(snap,'menuitemradio',ratio_name,required=False)
         if not ratio:
-            run_cli('click',page,aspect_menu);snap=snapshot(page)
-            ratio=control(snap,'menuitemradio',ratio_name)
+            run_cli('click',page,aspect_menu)
+            for delay in (0,.1,.2,.3):
+                if delay:time.sleep(delay)
+                snap=settings_snapshot(page)
+                ratio=control(snap,'menuitemradio',ratio_name,required=False)
+                if ratio:break
+            if not ratio:raise ValueError('Flow aspect menu did not offer '+aspect)
     elif not ratio:
         ratio=choice(snap,aspect)
-    run_cli('click',page,ratio);snap=snapshot(page)
-    try:
-        count=choice(snap,'x1')
-    except ValueError:
+    run_cli('click',page,ratio);snap=settings_snapshot(page)
+    count=choice(snap,'x1',required=False)
+    if not count:
         # Clicking a ratio can close the settings popover; reopen it for the count.
-        trigger=control(snap,'button',settings_trigger)
-        run_cli('click',page,trigger);snap=snapshot(page)
+        snap=open_settings(page,snap,settings_trigger,lambda s:choice(s,'x1',required=False))
         count=choice(snap,'x1')
     run_cli('click',page,count)
     run_cli('press_key',page,'Escape')
-    validate_state(evaluate(page,STATE_JS))
+    verify_selection(page,aspect)
     return snapshot(page)
 
 REFS_JS="() => {"+IMAGE_ID_JS+r"""return [...document.querySelectorAll('button[aria-label="素材"],button[aria-label="Asset"]')]
@@ -639,19 +672,32 @@ def find_ui_result(job):
                 else:run_cli('press_key',page,'Escape')
         return choose_ui_result(matches,job['prompt_sha256'])
 
+@contextlib.contextmanager
+def prepared_composer(output,aspect):
+    deadline=time.monotonic()+30
+    while True:
+        with composer_lock():
+            if PENDING.exists():raise RuntimeError('A legacy submitted job is unresolved; let it finish before switching')
+            jobs=active_jobs()
+            if any(j['state'] in ('submitting','unconfirmed') for j in jobs):raise RuntimeError('An earlier submission is unconfirmed; inspect its job before resubmitting')
+            if any(output.with_suffix(ext).exists() for ext in ('.jpg','.png','.webp')):raise FileExistsError('Output already exists')
+            if any(Path(j['output']).with_suffix('')==output.with_suffix('') for j in jobs):raise FileExistsError('Output is reserved by an unfinished job')
+            daemon=ensure_daemon();page=page_id();run_cli('select_page',page)
+            try:snap=prepare(page,aspect)
+            except DownloadMenuOpen:
+                if time.monotonic()>=deadline:raise RuntimeError('Flow download menu is still open; no submission made')
+            else:
+                yield daemon,page,snap
+                return
+        # download-2k needs this same lock to click the open menu.
+        time.sleep(.5)
+
 def submit_job(prompt,output,aspect,reference=None):
     if not prompt.strip():raise ValueError('Prompt must not be empty')
     if not output.is_absolute():raise ValueError('Use an absolute output path')
     references=[] if reference is None else ([reference] if isinstance(reference,Path) else list(reference))
     for path in references:validate_reference(path)
-    with composer_lock():
-        if PENDING.exists():raise RuntimeError('A legacy submitted job is unresolved; let it finish before switching')
-        jobs=active_jobs()
-        if any(j['state'] in ('submitting','unconfirmed') for j in jobs):raise RuntimeError('An earlier submission is unconfirmed; inspect its job before resubmitting')
-        if any(output.with_suffix(ext).exists() for ext in ('.jpg','.png','.webp')):raise FileExistsError('Output already exists')
-        if any(Path(j['output']).with_suffix('')==output.with_suffix('') for j in jobs):raise FileExistsError('Output is reserved by an unfinished job')
-        daemon=ensure_daemon();page=page_id();run_cli('select_page',page)
-        snap=prepare(page,aspect)
+    with prepared_composer(output,aspect) as (daemon,page,snap):
         attached=[]
         for count,path in enumerate(references,start=1):attached.append(attach_reference(page,path,expected_count=count))
         if references:snap=snapshot(page)

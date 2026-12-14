@@ -103,6 +103,48 @@ class DriverTests(unittest.TestCase):
      self.assertEqual(m.prepare(8,'3:4'),trigger)
      self.assertEqual([call.args for call in cli.call_args_list],actions+[
       ('click',8,'aspect'),('click',8,'ratio'),('click',8,'count'),('press_key',8,'Escape')])
+ def test_prepare_waits_for_late_panel_or_consumed_settings_click(self):
+  m=self.load()
+  trigger='uid=settings button "设置触发器"'
+  panel=trigger+'\nuid=aspect button "宽高比：1:1"\nuid=count radio "x1"'
+  menu=panel+'\nuid=ratio menuitemradio "9:16 纵向"'
+  state={'url':m.PROJECT_URL,'account_ok':True,'model_text':'Nano Banana 3\ncrop_9_16\nx1'}
+  for missed in (1,4):
+   snaps=[trigger]*(1+missed)+[panel,panel,menu,panel,trigger]
+   with patch.object(m,'snapshot',side_effect=snaps), patch.object(m,'evaluate',return_value=state), patch.object(m,'run_cli') as cli, patch.object(m.time,'sleep'):
+    self.assertEqual(m.prepare(8,'9:16'),trigger)
+    self.assertEqual([c.args[2] for c in cli.call_args_list],['settings']*(1 if missed==1 else 2)+['aspect','ratio','count','Escape'])
+ def test_prepare_never_clicks_through_download_menu(self):
+  m=self.load()
+  snap='uid=settings button "设置触发器"\nuid=d menuitem "下载" expandable expanded'
+  state={'url':m.PROJECT_URL,'account_ok':True,'model_text':'Nano Banana 3\ncrop_9_16\nx1'}
+  with patch.object(m,'snapshot',return_value=snap), patch.object(m,'evaluate',return_value=state), patch.object(m,'run_cli') as cli:
+   with self.assertRaisesRegex(RuntimeError,'download menu'):m.prepare(8,'9:16')
+   cli.assert_not_called()
+ def test_download_can_acquire_composer_while_submission_waits(self):
+  import fcntl
+  m=self.load()
+  with tempfile.TemporaryDirectory() as d:
+   m.ROOT=Path(d);m.PENDING=m.ROOT/'pending.json'
+   def download(_):
+    with (m.ROOT/'generation.lock').open('a') as lock:
+     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+   with patch.object(m,'ensure_daemon',return_value='daemon'), patch.object(m,'page_id',return_value=8), patch.object(m,'run_cli'), patch.object(m.time,'sleep',side_effect=download) as pause, patch.object(m,'prepare',side_effect=[m.DownloadMenuOpen(),'ready']):
+    with m.prepared_composer(m.ROOT/'out.jpg','9:16') as prepared:
+     self.assertEqual(prepared,('daemon',8,'ready'))
+    pause.assert_called_once()
+ def test_selection_accepts_actual_flow_crop_icons(self):
+  m=self.load()
+  for aspect,icon in [('1:1','square'),('3:4','portrait'),('4:3','landscape'),('9:16','9_16'),('16:9','16_9')]:
+   state={'url':m.PROJECT_URL,'account_ok':True,'model_text':f'Nano Banana 3\ncrop_{icon}\nx1'}
+   with patch.object(m,'evaluate',return_value=state):m.verify_selection(8,aspect)
+ def test_prepare_rejects_unapplied_selection(self):
+  m=self.load()
+  panel='uid=ratio radio "9:16"\nuid=count radio "x1"'
+  for label in ('crop_16_9\nx1','crop_9_16\nx2'):
+   state={'url':m.PROJECT_URL,'account_ok':True,'model_text':'Nano Banana 3\n'+label}
+   with patch.object(m,'snapshot',return_value=panel), patch.object(m,'evaluate',return_value=state), patch.object(m,'run_cli'), patch.object(m.time,'sleep'):
+    with self.assertRaisesRegex(ValueError,'9:16.*x1'):m.prepare(8,'9:16')
  def test_upload_reference_accepts_current_and_legacy_button_labels(self):
   for label in ('上传媒体','上传媒体内容','Upload media'):
    with self.subTest(label=label), tempfile.TemporaryDirectory() as directory:
