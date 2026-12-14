@@ -20,18 +20,27 @@ def outfit():
 
 
 class WardrobeTests(unittest.TestCase):
-    def session(self, mode="image"):
+    def session(self, mode="image", change=()):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         folder = Path(tmp.name)
         receipt = compiler.draw(folder, Namespace(
-            mode=mode, seed=18, avoid_recent=0, exclude=["D227"], query="", vibe="", hook="", palette="",
+            mode=mode, change=change, anchor="D304", seed=18, avoid_recent=0, exclude=["D227"], query="", vibe="", hook="", palette="",
         ))
         self.assertIn("wardrobe", compiler.read_json(folder / "观察.json"))
-        hero = receipt["references"][0]["id"]
+        hero = "D304"
         self.assertNotIn("D227", [ref["id"] for ref in receipt["references"]])
         notes = {"hero_refs": [hero], "observations": {hero: "光线从左侧进入，让肩线和侧腰有明显的明暗层次。"},
                  "wardrobe": outfit()}
+        if mode == "image":
+            guide = (compiler.ROOT / "references/execution-core.md").read_text(encoding="utf-8")
+            notes["reference"] = json.loads(guide.split("```json", 1)[1].split("```", 1)[0])["reference"]
+            notes["wardrobe"]["seen"] = {
+                "top": "深酒红鱼骨抹胸，杯面花卉刺绣，前中金色交叉扣",
+                "bottom": "同色短裙，裙摆叠着荷叶边，鞋在画外",
+                "accessories": "细金项链落在领口",
+                "wear": "滑肩长毛皮草堆在肘弯，金扣反光",
+            }
         self.save(folder / "观察.json", notes)
         return folder, notes
 
@@ -59,10 +68,14 @@ class WardrobeTests(unittest.TestCase):
     def test_design_and_authorized_change(self):
         for mode, sources in (("自主设计", []), ("局部调整", ["指定:D227"])):
             with self.subTest(mode=mode):
-                folder, notes = self.session()
+                keys = ["wear"] if mode == "局部调整" else ["top", "bottom", "wear", "accessories"]
+                folder, notes = self.session(change=[[key, "重新设计整套服装" if not sources else "换黑色短外套"] for key in keys])
                 notes["wardrobe"].update(mode=mode, sources=sources,
-                    decision="改用黑色短外套，保留杯面花卉刺绣和前中金色交叉扣，透出袖口层次。",
-                    keep=["黑色短外套", "杯面花卉刺绣", "前中金色交叉扣"])
+                    decision="以黑色短外套配白色翻领衬衫、细银项链和蓝色长裤",
+                    keep=["黑色短外套", "白色翻领衬衫", "细银项链"] if not sources else
+                         ["黑色短外套", "杯面花卉刺绣", "前中金色交叉扣"])
+                target = dict(top="白色翻领衬衫", bottom="蓝色长裤", wear="黑色短外套", accessories="细银项链")
+                notes["changes"] = {k: [notes["wardrobe"]["seen"][k], target[k]] for k in keys}
                 self.save(folder / "观察.json", notes)
                 compiler.unlock(folder)
                 self.assertEqual(compiler.read_json(folder / "设计卡.json")["wardrobe"]["mode"], mode)
@@ -112,11 +125,10 @@ class WardrobeTests(unittest.TestCase):
         body = shot["action_json"]["抖音手机人像动作卡"]
         for group in body.values():
             for key in group:
-                group[key] = "暗帘前侧身微转，肩上留下一道近光。"
-        body["拍摄与机位"]["自拍方式与物理"] = "右手对镜自拍，手机避开眼睛"
+                if not group[key]:
+                    group[key] = "暗帘前侧身微转，肩上留下一道近光。"
         clothes = body["造型与材质对比"]
         first = next(iter(clothes))
-        clothes[first] = "深酒红鱼骨抹胸，杯面花卉刺绣，前中金色交叉扣，滑肩长毛皮草"
         second = deepcopy(shot)
         second["id"] = "P02"
         plan["shots"].append(second)
@@ -138,12 +150,13 @@ class WardrobeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wardrobe"):
             compiler.compile_and_lint(folder, [], "9:16")
 
-        # Existing v11.0 receipts and cards did not store this field.
+        # A missing receipt must not disable wardrobe checks.
         receipt = folder / ".reference-session" / "unlock.json"
         legacy = compiler.read_json(receipt)
         del legacy["wardrobe"]
         self.save(receipt, legacy)
-        compiler.compile_and_lint(folder, [], "9:16")
+        with self.assertRaisesRegex(ValueError, "reference"):
+            compiler.compile_and_lint(folder, [], "9:16")
 
 
 if __name__ == "__main__":

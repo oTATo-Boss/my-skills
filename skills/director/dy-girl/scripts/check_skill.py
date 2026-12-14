@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency & end-to-end smoke checker for dy-girl v11.1.0."""
+"""Consistency & end-to-end smoke checker for dy-girl v12.0.0."""
 
 from __future__ import annotations
 
@@ -99,6 +99,7 @@ def check_assets_and_cli() -> list[str]:
         "references/video-core.md",
         "scripts/compile_prompt.py",
         "scripts/image_prompt.py",
+        "scripts/reference_lock.py",
         "scripts/lint_prompt.py",
         "scripts/pick_refs.py",
         "scripts/pick_video_plan.py",
@@ -125,28 +126,16 @@ def check_e2e_smoke() -> list[str]:
         task = pathlib.Path(tmp) / "smoke_task"
         r1 = subprocess.run(
             [sys.executable, str(compiler), "draw", "--blind", "--mode", "image",
-             "--session", str(task), "--avoid-recent", "0", "--seed", "7"],
+             "--session", str(task), "--avoid-recent", "0", "--seed", "7", "--anchor", "D304"],
             capture_output=True, text=True, check=False,
         )
         if r1.returncode != 0:
             return [f"draw smoke failed: {r1.stderr.strip()}"]
         draw_rec = json.loads((task / "抽图.json").read_text(encoding="utf-8"))
-        hero = draw_rec["references"][0]["id"]
-        hero_file = draw_rec["references"][0]["file"]
-
-        (task / "观察.json").write_text(
-            json.dumps({
-                "hero_refs": [hero],
-                "wardrobe": {
-                    "mode": "自主设计", "sources": [],
-                    "seen": "本测试只使用抽图编号验证流程，不推断图中服装。",
-                    "decision": "以暗酒红鱼骨蕾丝、心形抹胸和蓬松毛绒滑肩袖套表现软硬对比。",
-                    "keep": ["暗酒红鱼骨蕾丝", "心形抹胸", "蓬松毛绒滑肩袖套"],
-                },
-                "observations": {hero: "暗调室内落地镜前侧身顶胯，靠高反差近光打亮冷白肩颈与紧身曲线抓人。"},
-            }, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
+        hero_file = next(r["file"] for r in draw_rec["references"] if r["id"] == "D304")
+        guide = (ROOT / "references/execution-core.md").read_text(encoding="utf-8")
+        example = guide.split("```json", 1)[1].split("```", 1)[0]
+        (task / "观察.json").write_text(example, encoding="utf-8")
         r2 = subprocess.run(
             [sys.executable, str(compiler), "unlock", "--session", str(task)],
             capture_output=True, text=True, check=False,
@@ -155,46 +144,17 @@ def check_e2e_smoke() -> list[str]:
             return [f"unlock smoke failed: {r2.stderr.strip()}"]
 
         plan = json.loads((task / "设计卡.json").read_text(encoding="utf-8"))
-        plan["alluring_intent"] = "暗调对镜侧身顶胯突出极细腰臀曲线与冷白锁骨反差"
-        plan["shooting_mode"] = "对镜自拍"
-        plan["profile_prompt"] = "成年女性，冷白通透肤色，鹅蛋脸型，深酒红大波浪长发，丰盈胸线与紧致纤腰修长双腿。"
-        plan["shots"][0]["hook"] = "对镜侧身扶镜腿拉出沙漏腰臀弧线"
-        plan["shots"][0]["action_json"] = {
-            "抖音手机人像动作卡": {
-                "拍摄与机位": {
-                    "自拍方式与物理": "室内落地镜对镜自拍，左手稳握深灰手机举在胸侧偏外不挡脸，窄黑镜框贴在画左边缘",
-                    "景别与四边裁切": "头顶贴近上沿不留空天花，裁至大腿中下段，主轮廓避开右侧与底部界面区",
-                    "视角与距离": "平视微仰镜面反射，近中景贴近主体放大腰臀压迫感",
-                },
-                "视觉核心意图": {
-                    "第一眼焦点": "极低心形抹胸将丰盈饱满上胸与深邃弧度立体托高，侧身顶胯拉出利落S型腰臀曲线",
-                    "剪裁露肤与反差亮点": "大片冷白肩颈胸口与透肉黑丝大腿露肤，配细银无底边斯文眼镜形成强烈视觉反差",
-                },
-                "人物与妆发": {
-                    "身份与体态锚点": "严格保持参考角色鹅蛋脸五官、冷白肤色与丰满细腰沙漏身材",
-                    "妆面与发丝状态": "深酒红微卷中分长发垂落胸侧，眼下微醺粉腮红，根根分明睫毛配水润粉唇",
-                },
-                "造型与材质对比": {
-                    "上装剪裁与领口贴合": "暗酒红鱼骨蕾丝极低心形抹胸束腰超短连衣裙，低领紧托丰盈上胸弧度与深长轮廓",
-                    "下装与丝袜腿脚细节": "荷叶超短裙摆紧贴大腿根，配15D半透黑丝过膝袜轻勒白嫩大腿线条",
-                    "配饰与精致细节": "鼻梁架银色细框无底边眼镜，细银Y字锁骨链直坠胸口正中，酒红亮面长美甲",
-                    "材质碰撞与贴合受力": "细腻暗纹蕾丝碰撞蓬松毛绒滑肩袖套，鱼骨竖排钩扣勒紧纤腰呈现贴身褶皱受力",
-                },
-                "姿态与神态": {
-                    "承重支点与大轮廓": "左腿承重微屈右膝，饱满臀胯向后侧顶出清晰S型腰臀大轮廓，双臂让开胸口与腰线",
-                    "持机手与空手动作": "左手胸侧握机对镜，右手酒红亮面美甲指尖轻推右侧镜腿",
-                    "眼神落点与冷艳掌控": "微收下颌从镜片上方斜睨手机屏幕，眼神微醺迷离又带着稳稳拿捏的掌控感",
-                    "唇态与微情绪": "饱满水润粉唇微启不笑，松弛慵懒的暗夜姐姐掌控气场",
-                },
-                "空间光比与质感": {
-                    "真实室内背景与压暗": "关掉室内主灯，暗黑纹理石材墙面与深灰暗柜大面积沉入浓重近黑暗影，无亮白墙与浅色天花",
-                    "近距光源与冷白肤质高光": "头顶偏前方一束近距冷白追光集中打亮面部、锁骨、胸口高光与发光冷白大腿",
-                    "暗调氛围与色彩反差": "近黑暗底强烈反衬大片冷白肤色与暗酒红蕾丝，银链与镜框泛出细碎高光",
-                    "手机原相机暗光质感": "真实手机暗光对镜直出质感，保留细腻皮肤纹理与轻微暗部颗粒",
-                    "身材曲线与光影张力": "心形低抹胸将丰盈上胸与深邃弧度立体托高，鱼骨收腰勒出极细腰身，半透黑丝大腿与饱满胯线自带强烈视觉压迫感",
-                },
-            }
-        }
+        plan["alluring_intent"] = "暗墙前白衬衣的亮边和低垂的目光"
+        plan["profile_prompt"] = "成年女性，深棕半扎长发，眼尾一颗小痣。"
+        shot = plan["shots"][0]
+        shot["hook"] = "手里的手机与白衣扣线对齐"
+        body = shot["action_json"]["抖音手机人像动作卡"]
+        body["视觉核心意图"].update(第一眼焦点="白色领口托起暗色镜框，发丝落到侧脸",
+                                  剪裁露肤与反差亮点="收进裤腰的白衣和短裤平直底边相接")
+        body["人物与妆发"].update(身份与体态锚点=plan["profile_prompt"], 妆面与发丝状态="碎发贴脸，留住细眼线")
+        body["姿态与神态"]["唇态与微情绪"] = "浅红嘴唇微分开，嘴角放平"
+        body["空间光比与质感"].update(暗调氛围与色彩反差="深木墙旁只有小格亮光",
+                                      身材曲线与光影张力="腰侧几道斜褶落入阴影，领口亮一点")
         (task / "设计卡.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
 
         # 1) Normal compile_and_lint should PASS
